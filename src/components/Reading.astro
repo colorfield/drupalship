@@ -1,0 +1,14 @@
+---
+import { roles } from '../i18n/en'
+import type { Role } from '../lib/guides'
+
+interface Props {
+  for: Role
+}
+const { for: role } = Astro.props
+---
+
+<section data-for={role}>
+  <h2 class="reading-title">{roles[role].reading}</h2>
+  <slot />
+</section>

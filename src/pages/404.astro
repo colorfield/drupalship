@@ -1,0 +1,24 @@
+---
+import GuideList from '../components/GuideList.astro'
+import { ui } from '../i18n/en'
+import Page from '../layouts/Page.astro'
+---
+
+<Page title={ui.notFoundTitle} description={ui.notFound} noindex>
+  <div class="wrap">
+    <h1>{ui.notFoundTitle}</h1>
+    <p>{ui.notFound}</p>
+    <h2 class="visually-hidden">{ui.allGuides}</h2>
+    <GuideList />
+  </div>
+</Page>
+
+<style>
+  .wrap {
+    padding-top: 3rem;
+  }
+  p {
+    max-width: 40rem;
+    margin: 1rem 0 2.5rem;
+  }
+</style>

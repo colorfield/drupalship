@@ -1,0 +1,40 @@
+---
+import type { ComponentProps } from 'astro/types'
+import Footer from '../components/Footer.astro'
+import Header from '../components/Header.astro'
+import { ui } from '../i18n/en'
+import type { Section } from '../lib/guides'
+import Base from './Base.astro'
+
+type Props = ComponentProps<typeof Base> & { section?: Section }
+const { section, ...head } = Astro.props
+---
+
+<Base {...head}>
+  <a class="skip" href="#content">
+    {ui.skip}
+  </a>
+  <Header section={section} />
+  <main id="content" tabindex="-1">
+    <slot />
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .skip {
+    position: absolute;
+    z-index: 10;
+    left: 1rem;
+    top: -4rem;
+    padding: 0.6rem 1rem;
+    background: var(--surface);
+    border-radius: 0 0 0.5rem 0.5rem;
+  }
+  .skip:focus {
+    top: 0;
+  }
+  main:focus {
+    outline: none;
+  }
+</style>

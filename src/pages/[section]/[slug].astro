@@ -1,0 +1,239 @@
+---
+import { render } from 'astro:content'
+import Reading from '../../components/Reading.astro'
+import { formatDate, sections, ui } from '../../i18n/en'
+import Page from '../../layouts/Page.astro'
+import { guideUrl } from '../../lib/guides'
+import { publishedGuides, type PublishedGuide } from '../../lib/published'
+
+export async function getStaticPaths() {
+  return (await publishedGuides()).map((guide) => {
+    const [section, slug] = guide.id.split('/')
+    return { params: { section, slug }, props: { guide } }
+  })
+}
+
+interface Props {
+  guide: PublishedGuide
+}
+const { id, section, entry } = Astro.props.guide
+const { title, short, roles, sources, related, checked } = entry.data
+const { Content } = await render(entry)
+const guides = await publishedGuides()
+const siblings = guides.filter((g) => g.section === section)
+const next = related.flatMap((r) => guides.filter((g) => g.id === r))
+---
+
+<Page title={title} description={short} canonical={guideUrl(id)} section={section}>
+  <article>
+    <div class="band">
+      <div class="wrap columns">
+        <header>
+          <h1>{title}</h1>
+          <p class="short">{short}</p>
+          {roles.length === 1 && roles[0] === 'build' && <p class="only">{ui.developersOnly}</p>}
+        </header>
+      </div>
+    </div>
+    <div class="wrap columns">
+      <div class="body">
+        <div class="prose">
+          <Content components={{ Reading }} />
+        </div>
+        {next.length > 0 && (
+          <section class="next">
+            <h2>{ui.related}</h2>
+            <ul>
+              {next.map((g) => (
+                <li>
+                  <a href={guideUrl(g.id)}>{g.entry.data.title}</a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+        <section class="sources">
+          <h2>{ui.sources}</h2>
+          <ul>
+            {sources.map(({ label, url, vendor }) => (
+              <li>
+                <a href={url}>{label}</a>
+                {vendor && <> ({ui.vendor})</>}
+              </li>
+            ))}
+          </ul>
+          <p>
+            {ui.checked} <time datetime={checked.toISOString().slice(0, 10)}>{formatDate(checked)}</time>
+          </p>
+        </section>
+      </div>
+      <nav class="siblings" aria-label={ui.sectionNav(sections[section].name)}>
+        <ul>
+          {siblings.map((g) => (
+            <li>
+              <a href={guideUrl(g.id)} aria-current={g.id === id ? 'page' : undefined}>
+                {g.entry.data.menu}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+  </article>
+</Page>
+
+<style>
+  .band {
+    background: linear-gradient(var(--sky-top), var(--sky-bottom));
+    padding-block: 2.5rem 3rem;
+  }
+  .columns {
+    display: grid;
+    grid-template-columns: 13rem minmax(0, 42rem);
+    column-gap: 3.5rem;
+  }
+  .band header,
+  .body {
+    grid-column: 2;
+  }
+  .siblings {
+    grid-area: 1 / 1;
+    padding-top: 2.75rem;
+  }
+  .short {
+    margin: 1rem 0 0;
+    font-size: clamp(1.2rem, 1.1rem + 0.5vw, 1.4rem);
+    line-height: 1.4;
+  }
+  .only {
+    display: inline-block;
+    margin: 1.25rem 0 0;
+    padding: 0.25rem 0.75rem;
+    border-radius: 0.5rem;
+    background: var(--sun);
+    color: #14234b;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  .siblings ul {
+    position: sticky;
+    top: 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 1rem;
+    line-height: 1.3;
+  }
+  .siblings a {
+    display: block;
+    padding: 0.45rem 0.75rem;
+    margin-left: -0.75rem;
+    border-radius: 0.5rem;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .siblings a:hover {
+    background: var(--sky-bottom);
+  }
+  .siblings a[aria-current] {
+    background: var(--panel);
+    color: var(--on-panel);
+  }
+  .body {
+    padding-top: 2.5rem;
+  }
+  .next,
+  .sources {
+    margin-top: 3rem;
+  }
+  .next h2,
+  .sources h2 {
+    font-size: 1.2rem;
+  }
+  .next ul {
+    margin: 0.5rem 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 1.15rem;
+  }
+  .next li {
+    padding-block: 0.3rem;
+  }
+  .sources {
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.97rem;
+  }
+  .sources ul {
+    margin: 0.5rem 0;
+    padding-left: 1.1rem;
+  }
+  .sources p {
+    margin: 1rem 0 0;
+    color: var(--soft);
+  }
+  @media (max-width: 60rem) {
+    .columns {
+      grid-template-columns: minmax(0, 42rem);
+    }
+    .band header,
+    .body {
+      grid-column: 1;
+    }
+    .siblings {
+      grid-area: auto;
+      padding-top: 3rem;
+    }
+    .siblings ul {
+      position: static;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--line);
+    }
+  }
+</style>
+
+<style is:global>
+  .prose > :first-child,
+  .prose [data-for] > :nth-child(2) {
+    margin-top: 0;
+  }
+  .prose p,
+  .prose ul,
+  .prose ol,
+  .prose table {
+    margin: 1rem 0 0;
+  }
+  .prose h2,
+  .prose h3 {
+    margin-top: 2.25rem;
+  }
+  .prose [data-for]:first-child > .reading-title {
+    margin-top: 0;
+  }
+  .prose h3 {
+    font-size: 1.3rem;
+  }
+  .prose li + li {
+    margin-top: 0.35rem;
+  }
+  .prose pre {
+    margin: 1rem 0 0;
+    padding: 1rem 1.2rem;
+    border-radius: var(--radius);
+    overflow-x: auto;
+  }
+  .prose .table {
+    overflow-x: auto;
+  }
+  .prose table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .prose th,
+  .prose td {
+    padding: 0.6rem 1rem 0.6rem 0;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+  }
+</style>

@@ -1,0 +1,99 @@
+---
+import { SECTIONS, type Section } from '../lib/guides'
+import { sections, ui } from '../i18n/en'
+import Logo from './Logo.astro'
+
+interface Props {
+  section?: Section
+}
+const { section } = Astro.props
+---
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="/" aria-label={ui.home}>
+      <Logo />
+      <span>Drupalship</span>
+    </a>
+    <nav aria-label={ui.mainNav}>
+      <ul>
+        {SECTIONS.map((id) => (
+          <li>
+            <a href={`/${id}`} aria-current={id === section ? 'true' : undefined}>
+              {sections[id].name}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <div class="tools">
+      <slot name="tools" />
+    </div>
+    <div class="role">
+      <slot name="role" />
+    </div>
+  </div>
+</header>
+
+<style>
+  header {
+    background: var(--sky-top);
+  }
+  .bar {
+    display: grid;
+    grid-template-columns: auto 1fr auto auto;
+    align-items: center;
+    gap: 0.5rem 1.5rem;
+    padding-block: 0.8rem;
+  }
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  ul {
+    display: flex;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  nav a {
+    display: block;
+    padding: 0.35rem 0.7rem;
+    border-radius: 0.5rem;
+    color: var(--ink);
+    font-weight: 500;
+    text-decoration: none;
+  }
+  nav a:hover {
+    background: color-mix(in srgb, var(--surface) 55%, transparent);
+  }
+  nav a[aria-current] {
+    background: var(--surface);
+    font-weight: 700;
+  }
+  .tools {
+    display: flex;
+    gap: 0.25rem;
+  }
+  @media (max-width: 52rem) {
+    .bar {
+      grid-template-columns: 1fr auto;
+    }
+    .role {
+      grid-area: 1 / 2;
+    }
+    nav {
+      margin-left: -0.5rem;
+    }
+    nav a {
+      padding-inline: 0.5rem;
+    }
+  }
+</style>

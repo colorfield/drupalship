@@ -1,0 +1,67 @@
+---
+import { sections } from '../../i18n/en'
+import Page from '../../layouts/Page.astro'
+import { guideUrl, SECTIONS, type Section } from '../../lib/guides'
+import { publishedGuides } from '../../lib/published'
+
+export function getStaticPaths() {
+  return SECTIONS.map((section) => ({ params: { section } }))
+}
+
+const section = Astro.params.section as Section
+const { name, intro } = sections[section]
+const guides = (await publishedGuides()).filter((g) => g.section === section)
+---
+
+<Page title={name} description={intro} canonical={`/${section}`} section={section}>
+  <div class="band">
+    <div class="wrap">
+      <h1>{name}</h1>
+      <p>{intro}</p>
+    </div>
+  </div>
+  <ul class="wrap">
+    {guides.map(({ id, entry }) => (
+      <li>
+        <h2>
+          <a href={guideUrl(id)}>{entry.data.title}</a>
+        </h2>
+        <p>{entry.data.short}</p>
+      </li>
+    ))}
+  </ul>
+</Page>
+
+<style>
+  .band {
+    background: linear-gradient(var(--sky-top), var(--sky-bottom));
+    padding-block: 2.5rem 3rem;
+  }
+  .band p {
+    margin: 0.75rem 0 0;
+    max-width: 40rem;
+    font-size: 1.2rem;
+  }
+  ul {
+    margin-block: 1rem 0;
+    list-style: none;
+  }
+  li {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 0.5rem 2.5rem;
+    padding-block: 1.75rem;
+    border-bottom: 1px solid var(--line);
+  }
+  li p {
+    margin: 0;
+  }
+  h2 {
+    font-size: 1.35rem;
+  }
+  @media (max-width: 44rem) {
+    li {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
