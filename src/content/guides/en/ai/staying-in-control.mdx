@@ -1,0 +1,98 @@
+---
+title: How do I keep control of AI?
+menu: Staying in control
+short: Drupal lets you choose the provider, the tasks and who may use them. Someone on your side remains responsible for what is published.
+sources:
+  - label: AI module
+    url: https://www.drupal.org/project/ai
+  - label: Agents, security considerations
+    url: https://project.pages.drupalcode.org/ai/1.5.x/agents/security/
+  - label: Guardrails
+    url: https://project.pages.drupalcode.org/ai/1.5.x/developers/guardrails/
+  - label: AI Logging
+    url: https://www.drupal.org/project/ai_logging
+  - label: AI Metering
+    url: https://www.drupal.org/project/ai_metering
+  - label: AI Image Alt Text
+    url: https://www.drupal.org/project/ai_image_alt_text
+  - label: Ollama provider
+    url: https://www.drupal.org/project/ai_provider_ollama
+  - label: AI Context
+    url: https://www.drupal.org/project/ai_context
+related:
+  - ai/ai-in-drupal
+  - ai/building-with-ai
+  - understand/languages-and-review
+projects: [ai, ai_logging, ai_metering, ai_provider_ollama, ai_context]
+checked: 2026-12-17
+---
+
+<Reading for="decide">
+
+### Where does the data go?
+
+To the provider you choose, each time a feature is used: the text being reworded, the image to describe, the page to translate. The module pages we read do not say how long a provider keeps it. Ask the provider, in writing:
+
+- Is our data kept, and for how long?
+- Is it used to train models?
+- In which country is it processed?
+
+A model on your own servers avoids the question. It needs a capable machine and someone to run it.
+
+Do not send personal data until you have those answers.
+
+### Who approves?
+
+With alternative texts, the editor sees the suggestion and decides before saving, unless you turn on automatic generation. Other features can run on their own too. Leave that off for anything the public will read, and keep your usual [review step](/understand/languages-and-review).
+
+Write down who answers for a published mistake. It is never the machine.
+
+### What does it cost?
+
+Providers usually charge by the amount of text or images processed. A small test tells you little about a full year, so set a limit. The contributed module AI Metering counts usage by person and can apply a monthly quota.
+
+### Tell your visitors
+
+If a page was translated by a machine, or if a chat window is not a person, say so. Rules on this differ from country to country. Check yours.
+
+### A short policy
+
+One page is enough: what AI is used for, what it is never used for, who approves, which provider, and when you will look at it again.
+
+</Reading>
+
+<Reading for="build">
+
+### Change provider without rewriting
+
+Modules call the AI module, which passes the request to a provider. You choose one for each kind of task, and can replace it in the settings. Compare the results before you switch: the same request does not give the same answer everywhere.
+
+### Local models
+
+The Ollama provider connects Drupal to models on your own server. <Maturity of="ai_provider_ollama" /> Version <Version of="ai_provider_ollama" />.
+
+### Permissions come first
+
+The documentation of AI Agents is clear: instructions given to an agent are not a security measure. An agent should only reach what the current user may reach. Check access in each tool you write, and give agents the smallest role that works.
+
+Anything written by a visitor can contain instructions for the model. Treat it as untrusted, as you would in a form.
+
+The roles in AI Context are a filter, not access control. Do not store secrets there.
+
+### Guardrails
+
+The AI module can check requests and answers: length, patterns, allowed topics, moderation. They reduce risks and do not remove them.
+
+### Logs
+
+**AI Logging** stores requests and answers in the database. It is useful for finding out why an answer was wrong. It also keeps whatever people typed, so set a maximum age and number of entries, and include it in your privacy notice.
+
+### Cost
+
+**AI Metering** records usage, sets monthly quotas, and can block a call or send it to a local model once the limit is reached. Version <Version of="ai_metering" /> runs on <RunsOn of="ai_metering" />. Set a limit with the provider as well.
+
+### When the provider is down
+
+Make every AI feature optional in the interface. An editor must be able to write, save and publish without it.
+
+</Reading>

@@ -1,0 +1,73 @@
+---
+title: Can AI help me build with Drupal?
+menu: Building with AI
+short: Yes, if you give it Drupal's conventions and a safe place to work, and if you can review what it writes.
+roles: [build]
+sources:
+  - label: AI Best Practices
+    url: https://www.drupal.org/project/ai_best_practices
+  - label: Tool API
+    url: https://www.drupal.org/project/tool
+  - label: MCP Server
+    url: https://www.drupal.org/project/mcp_server
+  - label: Agents, security considerations
+    url: https://project.pages.drupalcode.org/ai/1.5.x/agents/security/
+  - label: Policy on the use of AI when contributing
+    url: https://www.drupal.org/docs/develop/issues/issue-procedures-and-etiquette/policy-on-the-use-of-ai-when-contributing-to-drupal
+related:
+  - try/developer-tools
+  - try/development-concepts
+  - ai/staying-in-control
+projects: [mcp_server, tool]
+checked: 2026-12-17
+---
+
+This guide is about coding assistants, whichever one you use.
+
+## Give it the conventions
+
+Assistants have read a lot of old Drupal code. Left alone, they tend to mix versions: annotations where attributes are expected, procedural hooks, services called statically.
+
+Write a short instructions file at the root of your project: your version of core, how to run the tests, your coding standard, the modules you already use. [AI Best Practices](https://www.drupal.org/project/ai_best_practices) collects such guidance for Drupal. It has no stable release yet.
+
+## Give it a safe place
+
+Let it work on a local copy, with made-up or anonymized content. With DDEV and Drush, an assistant can clear the cache, run the tests and read the logs by itself. Commit before each session, so that you can go back.
+
+Never give it access to the live site or its database.
+
+## Give it a way to check
+
+An assistant that can run PHPStan, PHP_CodeSniffer and your tests corrects many of its own mistakes. Ask for a failing test first, then for the code.
+
+## Connecting it to a site
+
+<div class="table">
+
+| Project    | What it is for                                 | Status                       |
+| ---------- | ---------------------------------------------- | ---------------------------- |
+| MCP Server | Lets an assistant work with a Drupal site      | <Maturity of="mcp_server" /> |
+| Tool API   | Describes actions, with typed input and output | <Maturity of="tool" />       |
+
+</div>
+
+The AI module's security page advises against using MCP tools on critical websites. That advice dates from 2025, and nothing newer has replaced it. Keep them for local work.
+
+## What to review yourself
+
+- **Access:** does every route, query and entity load check what the user may see?
+- **Output:** is text escaped, and is nothing marked as safe without a reason?
+- **Cache:** are cache tags and contexts right? A page that looks fine for you may show your data to someone else.
+- **Packages:** does each one exist, and is it the one you think? Assistants invent names.
+- **Need:** would a contributed module or a setting do the same?
+- **Updates:** do changes to configuration and data come with an update function?
+
+If you cannot explain a line, do not merge it.
+
+## When you contribute to Drupal
+
+The project has a policy. AI tools are allowed, and you are responsible for what you submit: you must understand it, be able to explain it, and make sure that it is compatible with the GPL. "The AI wrote it" closes the discussion, not in your favor.
+
+## Where it helps least
+
+Choosing a content model, or deciding between a module and custom code, takes knowledge of your organization. Ask for options if you like, and decide with the people concerned.

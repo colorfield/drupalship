@@ -1,0 +1,120 @@
+---
+title: What can AI do in Drupal today?
+menu: What AI can do today
+short: It helps authors with alternative texts, translations and rewording, and a person approves. More ambitious uses exist, and are still being tested.
+sources:
+  - label: AI module
+    url: https://www.drupal.org/project/ai
+  - label: AI 1.5.0 release notes
+    url: https://www.drupal.org/project/ai/releases/1.5.0
+  - label: AI Image Alt Text
+    url: https://www.drupal.org/project/ai_image_alt_text
+  - label: AI Translate
+    url: https://www.drupal.org/project/ai_translate
+  - label: AI Content Suggestions
+    url: https://www.drupal.org/project/ai_content_suggestions
+  - label: AI Deep Chat
+    url: https://www.drupal.org/project/ai_deepchat
+  - label: AI Agents
+    url: https://www.drupal.org/project/ai_agents
+  - label: AI Search
+    url: https://www.drupal.org/project/ai_search
+  - label: Drupal CMS user guide, AI tools
+    url: https://project.pages.drupalcode.org/drupal_cms/customize/ai-tools/
+related:
+  - ai/staying-in-control
+  - ai/building-with-ai
+  - understand/languages-and-review
+projects:
+  [
+    ai,
+    ai_image_alt_text,
+    ai_translate,
+    ai_content_suggestions,
+    ai_ckeditor,
+    ai_deepchat,
+    ai_agents,
+    ai_context,
+    ai_search,
+    mcp_server,
+  ]
+checked: 2026-12-17
+---
+
+<div class="table">
+
+| What it does                                 | Status                                   |
+| -------------------------------------------- | ---------------------------------------- |
+| Suggest alternative texts for images         | <Maturity of="ai_image_alt_text" />      |
+| Translate a page, as a first version         | <Maturity of="ai_translate" />           |
+| Suggest titles, summaries and tags           | <Maturity of="ai_content_suggestions" /> |
+| Reword or shorten text in the editor         | <Maturity of="ai_ckeditor" />            |
+| Answer in a chat window                      | <Maturity of="ai_deepchat" />            |
+| Set up fields and content types on request   | <Maturity of="ai_agents" />              |
+| Follow your tone and your rules              | <Maturity of="ai_context" />             |
+| Search by meaning, not only by word          | <Maturity of="ai_search" />              |
+| Let an outside assistant work with your site | <Maturity of="mcp_server" />             |
+| Agents included in the AI module itself      | <Maturity level="announced" />           |
+
+</div>
+
+"Stable" describes the software: a stable release, covered by the security team's policy. It says nothing about the quality of the answers.
+
+<Reading for="decide">
+
+### Where to start
+
+Begin with alternative texts. The need is real, the result is checked at a glance, and a mistake does little harm. Translation comes next, if someone on your side reads both languages.
+
+### What to leave for later
+
+Agents that change the site, and chat windows that answer the public. Both work, and both can be wrong with confidence. Try them on a copy of your site first.
+
+### It is optional
+
+Nothing is active by default. In Drupal CMS, AI is an add-on that you install, then connect to a provider. Most providers charge by use, so the license is free and the answers are not.
+
+### A test that tells you enough
+
+Take twenty images and ten pages of yours. Let AI suggest, and count how many suggestions an editor accepts unchanged. If it is fewer than half, you are moving work around rather than saving it.
+
+Then read [how to keep control](/ai/staying-in-control).
+
+</Reading>
+
+<Reading for="build">
+
+### One base, many modules
+
+The AI module is the common layer: providers, settings and an API that the others use. Version <Version of="ai" /> runs on <RunsOn of="ai" />. Check that line before you start a site on the latest version of core.
+
+It includes **AI Automators**, which fill a field from others, at once, in a batch or when an editor asks.
+
+### What has moved
+
+Features that were part of the AI module now live in their own projects. Old tutorials often miss this.
+
+<div class="table">
+
+| Feature     | Project                                                  |
+| ----------- | -------------------------------------------------------- |
+| Translation | `ai_translate`, since AI 1.4                             |
+| Logging     | `ai_logging`                                             |
+| Suggestions | `ai_content_suggestions`                                 |
+| Text editor | `ai_ckeditor`, the old submodule is deprecated in AI 1.5 |
+| Search      | `ai_search`, the old submodule is deprecated in AI 1.5   |
+| Chat        | `ai_deepchat`, starting with its version 1.6             |
+
+</div>
+
+AI Search has no stable release as its own project yet. Plan for changes if you use it.
+
+### What is announced
+
+For AI 2.0, the maintainers plan to bring AI Agents into the main module and to require Tool API, which describes the actions an agent may take. No date is given on the project page.
+
+### Before you write your own
+
+Look at AI Automators and at ECA first. Many requests, such as filling in a summary when a page is saved, need configuration and no code.
+
+</Reading>
