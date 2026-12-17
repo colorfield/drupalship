@@ -197,8 +197,15 @@ const next = related.flatMap((r) => guides.filter((g) => g.id === r))
 
 <style is:global>
   .prose > :first-child,
-  .prose [data-for] > :nth-child(2) {
+  .js .prose .reading-title + * {
     margin-top: 0;
+  }
+  .prose .reading-title + * {
+    margin-top: 1rem;
+  }
+  /* A reading that follows a common introduction. */
+  .prose > :not([data-for]) ~ [data-for] {
+    margin-top: 2.25rem;
   }
   .prose p,
   .prose ul,

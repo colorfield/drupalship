@@ -1,25 +1,88 @@
 ---
 title: Drupal CMS or Drupal core?
 menu: Drupal CMS or core
-short: They answer two different needs. Drupal CMS gives you common features ready to use, core gives you only what you add.
+short: They answer two different needs. Drupal CMS gives you common features ready to use. Core gives you the foundations, and you choose everything else.
 sources:
-  - label: Drupal CMS
-    url: https://www.drupal.org/drupal-cms
+  - label: Drupal CMS, project page
+    url: https://www.drupal.org/project/cms
+  - label: Drupal CMS 2.3.1, required packages
+    url: https://git.drupalcode.org/project/cms/-/blob/2.3.1/composer.json
+  - label: Drupal CMS base recipe, modules it installs
+    url: https://git.drupalcode.org/project/drupal_cms_site_template_base/-/blob/2.3.1/composer.json
+  - label: Drupal CMS user guide, updating core
+    url: https://project.pages.drupalcode.org/drupal_cms/updates/core/
+  - label: Drupal CMS user guide, modules
+    url: https://project.pages.drupalcode.org/drupal_cms/customize/modules/
+  - label: Applying a recipe
+    url: https://www.drupal.org/docs/extending-drupal/drupal-recipes/how-to-download-and-apply-drupal-recipes
+  - label: Modules included in core 12
+    url: https://git.drupalcode.org/project/drupal/-/tree/12.0.1/core/modules
 related:
   - decide/is-drupal-right-for-me
   - understand/recipes-and-site-templates
+  - understand/modules-and-project-browser
 projects: [drupal, cms]
 checked: 2026-12-17
 ---
 
+Both are Drupal. Drupal CMS is core plus a selection of contributed modules, installed and configured for you. Once it is installed, you have a regular Drupal site.
+
 <Reading for="decide">
 
-Placeholder, written in Task 7.
+### Choose Drupal CMS for ready features
+
+It suits a site whose needs are common: pages composed visually, a media library, scheduled publishing, search engine settings, cookie consent. You start from a site template and adjust. AI features are optional.
+
+### Choose core for a smaller set
+
+It suits a project with its own content structure, a separate front end, or a team that wants to pick each part. Core already covers content types, media, roles, editorial workflow, several languages and an API. The rest is your choice, and your work.
+
+### What each one asks of you
+
+Drupal CMS brings more than 30 contributed modules. Each has its own maintainers, releases and security updates. Core alone has far fewer parts to follow, but every feature you add later joins the list. Either way, plan who applies the updates.
+
+### The version you start on
+
+Drupal CMS <Version of="cms" /> runs on Drupal 11, which is supported until <EndOfLife major={11} />. Core is available in version <Version of="drupal" />, supported until <EndOfLife major={12} />. Starting with Drupal CMS today means planning the move to Drupal 12 within that time.
+
+### Can you change your mind?
+
+Partly. You can add features to core later, and remove modules from a Drupal CMS site. Removing takes more care than adding, so if you expect to drop most of what Drupal CMS brings, start from core.
 
 </Reading>
 
 <Reading for="build">
 
-Placeholder, written in Task 7.
+### Two starting points
+
+```sh
+composer create-project drupal/cms
+composer create-project drupal/recommended-project
+```
+
+The first requires core `^11.5`, so it does not install on Drupal 12 yet. The second gives you the current version of core, <Version of="drupal" />.
+
+### Nothing called Drupal CMS to update
+
+Drupal CMS is a set of recipes applied during installation. A recipe installs modules and writes configuration once, then it is done. The configuration is yours to change, and a newer Drupal CMS release does not alter your site. You update core and each module, as on any Drupal site.
+
+The update screen handles patch releases of core only. Minor and major updates go through Composer.
+
+### Recipes work on core too
+
+```sh
+composer require drupal/some_recipe
+drush recipe ../recipes/some_recipe
+```
+
+Core ships a few of its own, such as the editorial workflow and the media types. You can therefore start from core and add only the features you want. There is no command to undo a recipe: export your configuration, commit it and back up the database before you apply one.
+
+### Removing what you do not use
+
+You can uninstall the modules that came with Drupal CMS. Read the confirmation screen first: it lists the configuration that goes with the module, and the deletion is final. Uninstall and deploy that change before you remove the package with Composer.
+
+### Check what core 12 no longer includes
+
+Search and Contact were modules of core 11. They are not in core 12, so a site built on core needs a contributed module for either one.
 
 </Reading>
