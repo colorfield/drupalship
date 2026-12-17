@@ -41,3 +41,18 @@ test('no stylesheet loads anything from another host', () => {
   for (const file of css)
     expect(readFileSync(join(DIST, file), 'utf8')).not.toMatch(/url\(["']?(https?:)?\/\//)
 })
+
+const guides = pages.filter(({ file }) => /^(decide|understand|ai|try)\//.test(file))
+
+test.each(guides)('$file holds both readings, or is marked for developers', ({ root }) => {
+  const readings = root.querySelectorAll('section[data-for]').map((e) => e.getAttribute('data-for'))
+  const developersOnly = root.querySelector('.only')?.text.trim() === 'Written for developers'
+  expect(readings).toEqual(developersOnly ? [] : ['decide', 'build'])
+})
+
+test.each(pages)('$file sets the role and the theme before the first stylesheet', ({ root }) => {
+  const head = root.querySelector('head')!.toString()
+  const script = head.indexOf('dataset.role')
+  expect(script).toBeGreaterThan(0)
+  expect(script).toBeLessThan(head.search(/<link[^>]+rel="?stylesheet|<style/))
+})

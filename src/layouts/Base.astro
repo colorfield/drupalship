@@ -22,6 +22,32 @@ const fullTitle = title === 'Drupalship' ? title : `${title} | Drupalship`
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      // Before the first paint: same rules as src/lib/role.ts. A role given by a
+      // link is kept for the next pages, unless the visitor already chose one.
+      ;(function (root) {
+        const read = function (key) {
+          try {
+            return localStorage.getItem(key)
+          } catch {
+            return null
+          }
+        }
+        const given = /[?&]role=(decide|build)(&|$)/.exec(location.search)
+        const role = given ? given[1] : read('role')
+        const theme = read('theme')
+        root.classList.add('js')
+        root.dataset.role = role === 'build' ? 'build' : 'decide'
+        if (theme === 'dark' || theme === 'light') root.dataset.theme = theme
+        if (given && !read('role')) {
+          try {
+            localStorage.setItem('role', given[1])
+          } catch {
+            // storage blocked
+          }
+        }
+      })(document.documentElement)
+    </script>
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={url} />

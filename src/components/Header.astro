@@ -2,6 +2,8 @@
 import { SECTIONS, type Section } from '../lib/guides'
 import { sections, ui } from '../i18n/en'
 import Logo from './Logo.astro'
+import RoleSwitch from './RoleSwitch.astro'
+import ThemeSwitch from './ThemeSwitch.astro'
 
 interface Props {
   section?: Section
@@ -27,10 +29,10 @@ const { section } = Astro.props
       </ul>
     </nav>
     <div class="tools">
-      <slot name="tools" />
+      <ThemeSwitch />
     </div>
     <div class="role">
-      <slot name="role" />
+      <RoleSwitch />
     </div>
   </div>
 </header>
@@ -84,13 +86,21 @@ const { section } = Astro.props
   }
   @media (max-width: 52rem) {
     .bar {
-      grid-template-columns: 1fr auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      column-gap: 0.5rem;
     }
     .role {
-      grid-area: 1 / 2;
+      order: 1;
     }
     nav {
+      order: 2;
+      flex-basis: calc(100% - 6rem);
       margin-left: -0.5rem;
+    }
+    .tools {
+      order: 3;
     }
     nav a {
       padding-inline: 0.5rem;

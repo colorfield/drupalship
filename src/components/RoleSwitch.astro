@@ -1,0 +1,56 @@
+---
+import { roles, ui } from '../i18n/en'
+---
+
+<div class="switch" role="group" aria-label={ui.roleSwitch}>
+  <button type="button" data-value="decide">
+    {roles.decide.choice}
+  </button>
+  <button type="button" data-value="build">
+    {roles.build.choice}
+  </button>
+</div>
+
+<script>
+  import { applyRole, readRole } from '../lib/role'
+  import type { Role } from '../lib/guides'
+
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.switch button')
+  const show = (role: Role) =>
+    buttons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.value === role)))
+
+  show(readRole(location.search, () => localStorage))
+  buttons.forEach((button) =>
+    button.addEventListener('click', () => {
+      applyRole(button.dataset.value as Role, window)
+      show(button.dataset.value as Role)
+    }),
+  )
+</script>
+
+<style>
+  .switch {
+    display: none;
+    padding: 3px;
+    border-radius: 99px;
+    background: var(--surface);
+  }
+  :global(.js) .switch {
+    display: inline-flex;
+  }
+  button {
+    border: 0;
+    border-radius: 99px;
+    padding: 0.3rem 0.85rem;
+    background: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  /* From the page's role and not aria-pressed, so it is right at first paint. */
+  :global([data-role='decide']) [data-value='decide'],
+  :global([data-role='build']) [data-value='build'] {
+    background: var(--ink);
+    color: var(--paper);
+  }
+</style>

@@ -26,6 +26,8 @@ export const ui = {
   mainNav: 'Main',
   sectionNav: (section: string) => `Guides in ${section}`,
   home: 'Drupalship, home',
+  roleSwitch: 'Your role',
+  darkMode: 'Dark mode',
   sources: 'Sources',
   vendor: 'vendor',
   related: 'Read next',
