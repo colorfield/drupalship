@@ -1,0 +1,118 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+section{margin:0 0 44px}section:last-child{margin-bottom:0}
+.cap{margin:0 0 12px;color:var(--foreground)}
+.cap b{font-size:17px;display:block;margin-bottom:2px}.cap span{font-size:14px;color:var(--muted-foreground)}
+.win{--ink:#14234b;--soft:#4a5b86;--sky:#d9ecff;--deep:#0b5cad;--flame:#ff7a2f;--sun:#ffc93c;--paper:#f6faff;
+ font-family:Gabarito,system-ui,sans-serif;color:var(--ink);background:var(--paper);border-radius:14px;overflow:hidden;font-size:15px;line-height:1.45}
+.win h3{font-weight:800;font-size:28px;line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.win p{margin:0}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:17px;display:flex;gap:7px;align-items:center}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--flame);outline-offset:2px}
+.seg{display:inline-flex;background:#fff;border-radius:99px;padding:3px;box-shadow:inset 0 0 0 1.5px #bcd3ee}
+.seg button{border:0;background:none;border-radius:99px;padding:5px 13px;font-size:14px;white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+/* A */
+.a{display:grid;grid-template-columns:1fr 1fr}
+.a .q{padding:8px 18px 22px}.a h3{margin-bottom:18px}
+.q h4{font-size:15px;font-weight:700;margin:16px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chips button{border:0;background:#fff;box-shadow:inset 0 0 0 1.5px #bcd3ee;border-radius:10px;padding:8px 12px;font-size:14px}
+.chips button[aria-pressed=true]{background:var(--deep);color:#fff;box-shadow:none}
+.pad{background:linear-gradient(#bfe0ff,#eaf5ff 75%);display:flex;flex-direction:column}
+.pad svg{display:block;width:100%;height:250px}
+.part{opacity:0;transform:translateY(14px);transition:.35s cubic-bezier(.2,.8,.3,1)}.part.on{opacity:1;transform:none}
+.plan{background:var(--ink);color:#fff;padding:16px 18px 20px;flex:1;min-height:232px}
+.plan strong{display:block;font-size:20px;line-height:1.15;margin-bottom:6px;font-weight:700}
+.plan p{font-size:14px;color:#cfdcf7}
+.plan ul{margin:12px 0 0;padding:0;list-style:none;font-size:14px}
+.plan li{display:flex;gap:9px;padding:5px 0}.plan li::before{content:"";flex:none;width:8px;height:8px;margin-top:6px;border-radius:0 50% 50% 50%;transform:rotate(45deg);background:var(--sun)}
+/* B */
+.b{background:#163a7d;color:#fff}
+.map{position:relative;height:390px;overflow:hidden}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.pl{position:absolute;transform:translate(-50%,-50%);border:0;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;line-height:1.1;text-align:center;color:#14234b;padding:4px;transition:transform .2s}
+.pl:hover{transform:translate(-50%,-50%) scale(1.06)}
+.pl[aria-pressed=true]{box-shadow:0 0 0 4px #163a7d,0 0 0 8px #fff}
+.info{background:#fff;color:var(--ink);padding:16px 18px 20px;min-height:138px}
+.info strong{font-size:20px;display:block;margin-bottom:4px}
+.b .seg{box-shadow:none}.b .seg button{color:#14234b}.b .seg button[aria-pressed=true]{color:#fff}
+/* C */
+.c{background:#ffd75e}
+.c .body{display:grid;grid-template-columns:230px 1fr;min-height:350px}
+.idx{padding:6px 8px 18px 18px}
+.idx input{width:100%;border:0;border-radius:10px;background:#fff;padding:9px 12px;font-size:14px;margin-bottom:8px}
+.idx button{display:block;width:100%;text-align:left;border:0;background:none;border-radius:9px;padding:8px 10px;font-size:14px;line-height:1.25}
+.idx button[aria-pressed=true]{background:var(--ink);color:#fff}
+.entry{background:#fff;border-radius:16px 0 0 0;padding:26px 24px 22px;display:flex;flex-direction:column;gap:14px}
+.short{font-size:18px;line-height:1.35;color:var(--deep);font-weight:500}
+.entry small{margin-top:auto;font-size:13px;color:var(--soft)}
+.none{font-size:14px;padding:8px 10px}
+@media(max-width:600px){.a,.c .body{grid-template-columns:1fr}.entry{border-radius:0}.idx{padding:6px 18px 14px}.win h3{font-size:24px}.pl{font-size:11px;scale:.8}}
+@media(prefers-reduced-motion:reduce){.part,.pl{transition:none}}
+</style></head><body>
+
+<section><div class="cap"><b>A. Le plan de vol</b><span>On décrit son projet, le vaisseau s'assemble et le site rend un avis argumenté. Choisis des besoins.</span></div>
+<div class="win" id="A"><div class="bar"><span class="logo">Drupalship</span><div class="seg" data-lens><button aria-pressed="true">Je décide</button><button aria-pressed="false">Je développe</button></div></div>
+<div class="a"><div class="q"><h3>Où va ton projet ?</h3>
+<h4>Sa taille</h4><div class="chips" id="size"><button>Quelques pages</button><button aria-pressed="true">Site éditorial</button><button>Plateforme</button></div>
+<h4>Ce qu’il doit savoir faire</h4><div class="chips" id="needs"><button data-n="lang" aria-pressed="true">Plusieurs langues</button><button data-n="flow" aria-pressed="true">Relecture avant publication</button><button data-n="api">Parler à d’autres systèmes</button><button data-n="ai" aria-pressed="true">Aide de l’IA</button></div>
+<h4>Ton équipe</h4><div class="chips" id="team"><button aria-pressed="true">Avec développeur</button><button>Sans développeur</button></div></div>
+<div class="pad"><svg viewBox="0 0 360 250" role="img" aria-label="Vaisseau qui s'assemble selon les besoins choisis">
+<circle cx="52" cy="52" r="20" fill="#fff"/><ellipse cx="180" cy="262" rx="240" ry="42" fill="#7fb2e5"/><ellipse cx="180" cy="272" rx="240" ry="42" fill="#4d8ccb"/>
+<g class="part" data-p="api"><path d="M92 118h52v34H92zM216 118h52v34h-52z" fill="#0b5cad"/><path d="M109 118v34M126 118v34M234 118v34M251 118v34M92 135h52M216 135h52" stroke="#9ccbfa" stroke-width="2"/></g>
+<path d="M146 176l-30 38 40-10zM214 176l30 38-40-10z" fill="#ff7a2f"/><path d="M164 202h32l-16 36z" fill="#ffc93c"/><path d="M171 202h18l-9 20z" fill="#ff7a2f"/>
+<path d="M180 22c14 32 52 62 52 112 0 42-24 70-52 70s-52-28-52-70c0-50 38-80 52-112z" fill="#fff"/><path d="M180 22c14 32 52 62 52 112 0 42-24 70-52 70z" fill="#d5e5f7"/>
+<circle cx="180" cy="112" r="20" fill="#14234b"/><circle cx="180" cy="112" r="14" fill="#7cc4ff"/>
+<g class="part" data-p="flow"><rect x="146" y="150" width="68" height="13" rx="6.5" fill="#14234b"/><circle cx="158" cy="156.500" r="3.500" fill="#ffc93c"/><circle cx="180" cy="156.500" r="3.500" fill="#ffc93c"/><circle cx="202" cy="156.500" r="3.500" fill="#7ee0a8"/></g>
+<g class="part" data-p="lang"><path d="M214 84V44" stroke="#14234b" stroke-width="3"/><path d="M215 44h32l-8 8 8 8h-32z" fill="#ff7a2f"/><path d="M146 84V52" stroke="#14234b" stroke-width="3"/><path d="M145 52h-28l7 7-7 7h28z" fill="#0b5cad"/></g>
+<g class="part" data-p="ai"><ellipse cx="180" cy="134" rx="104" ry="24" fill="none" stroke="#14234b" stroke-width="2" stroke-dasharray="3 6"/><circle cx="284" cy="134" r="13" fill="#ffc93c"/><circle cx="280" cy="132" r="2.200" fill="#14234b"/><circle cx="288" cy="132" r="2.200" fill="#14234b"/></g>
+</svg><div class="plan" id="plan" aria-live="polite"></div></div></div></div></section>
+
+<section><div class="cap"><b>B. Le système Drupal</b><span>Une carte à explorer, où chaque planète est un concept. Clique sur une planète, puis change de rôle.</span></div>
+<div class="win b" id="B"><div class="bar"><span class="logo">Drupalship</span><div class="seg" data-lens><button aria-pressed="true">Je décide</button><button aria-pressed="false">Je développe</button></div></div>
+<div class="map" id="map"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#5d86cf" stroke-width="1.200"><ellipse vector-effect="non-scaling-stroke" cx="50" cy="50" rx="25" ry="27"/><ellipse vector-effect="non-scaling-stroke" cx="50" cy="50" rx="41" ry="42"/></g></svg></div><div class="info" id="info" aria-live="polite"></div></div></section>
+
+<section><div class="cap"><b>C. Le guide du voyageur</b><span>Des questions franches et des réponses courtes. Cherche un mot, ou change de rôle.</span></div>
+<div class="win c" id="C"><div class="bar"><span class="logo">Drupalship</span><div class="seg" data-lens><button aria-pressed="true">Je décide</button><button aria-pressed="false">Je développe</button></div></div>
+<div class="body"><div class="idx"><input id="s" type="search" placeholder="Chercher, p. ex. IA" aria-label="Chercher dans le guide"><div id="list"></div></div><div class="entry" id="entry" aria-live="polite"></div></div></div></section>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const on=b=>b.getAttribute('aria-pressed')==='true';
+const lens=id=>on($$('#'+id+' [data-lens] button')[1])?1:0;
+const pick=(bs,b)=>bs.forEach(x=>x.setAttribute('aria-pressed',x===b));
+const single=(sel,cb)=>{const bs=$$(sel);bs.forEach(b=>{if(!b.hasAttribute('aria-pressed'))b.setAttribute('aria-pressed',false);b.onclick=()=>{pick(bs,b);cb()}})};
+const N={lang:['Traduction des contenus et de l’interface, sans extension payante','Content Translation, dans le core'],flow:['Brouillon, relecture, publication : chacun son rôle','Workflows et Content Moderation, dans le core'],api:['Tes contenus alimentent une app ou un CRM','JSON:API, dans le core'],ai:['L’IA propose, un humain valide','Module AI, fournisseur au choix']};
+function A(){const l=lens('A'),size=$$('#size button').findIndex(on),dev=on($$('#team button')[0]);const n=$$('#needs button').filter(on).map(b=>b.dataset.n);
+$$('.part').forEach(p=>p.classList.toggle('on',n.includes(p.dataset.p)));let t,d;
+if(size===0&&!n.length){t='Autre destination conseillée';d='Pour quelques pages sans besoin particulier, un outil plus léger suffit.'}
+else if(size===2&&!dev){t='Décollage à préparer';d='Drupal convient, mais une plateforme demande une équipe technique ou une agence.'}
+else if(size===2){t='Cap sur Drupal core';d=l?'Pars du core et compose ton architecture avec des recipes.':'Ton projet justifie une architecture sur mesure.'}
+else{t='Cap sur Drupal CMS';d=l?'Un modèle de site, puis des recipes pour chaque besoin.':'Un modèle de site prêt à adapter, et des pages composées visuellement avec Canvas.'}
+$('#plan').innerHTML=`<strong>${t}</strong><p>${d}</p><ul>${n.map(k=>`<li>${N[k][l]}</li>`).join('')}</ul>`}
+single('#size button',A);single('#team button',A);$$('#needs button').forEach(b=>{if(!b.hasAttribute('aria-pressed'))b.setAttribute('aria-pressed',false);b.onclick=()=>{b.setAttribute('aria-pressed',!on(b));A()}});
+const P=[['Core',50,50,104,'#ffc93c','Le socle commun, maintenu par la communauté. Les versions et leurs dates de fin de vie sont annoncées à l’avance.','PHP, Symfony, Composer. Entités, champs, Views et configuration exportable.'],
+['Drupal CMS',27,40,86,'#9ed2ff','Drupal prêt à l’emploi : le point de départ pour évaluer.','Le core, des modules choisis et des recipes. Tout reste modifiable.'],
+['Canvas',72,38,74,'#ffb38a','Composer des pages visuellement, sans écrire de code.','Un éditeur de pages qui assemble les composants de ton thème.'],
+['Recipes',60,78,74,'#a9ecc5','Ajouter une fonction complète en une fois, comme un blog ou un formulaire.','Modules et configuration appliqués ensemble, sans dépendance durable.'],
+['Modules',13,70,82,'#cfc3ff','Des milliers d’extensions libres. Project Browser les trouve et les installe depuis l’administration.','Project Browser dans l’interface, Composer en ligne de commande.'],
+['Thèmes',84,73,66,'#ffd3e2','L’apparence du site, indépendante du contenu.','Twig et Single Directory Components.'],
+['IA',80,16,66,'#fff','Rédaction, traduction, recherche : l’IA aide, avec des règles et une validation humaine.','Module AI, agents, MCP et choix du fournisseur.']];let pi=1;
+P.forEach((p,i)=>{const b=document.createElement('button');b.className='pl';b.textContent=p[0];b.style.cssText=`left:${p[1]}%;top:${p[2]}%;width:${p[3]}px;height:${p[3]}px;background:${p[4]}`;b.onclick=()=>{pi=i;B()};$('#map').append(b)});
+function B(){pick($$('#map .pl'),$$('#map .pl')[pi]);const p=P[pi];$('#info').innerHTML=`<strong>${p[0]}</strong><p>${p[5+lens('B')]}</p>`}
+const G=[['Drupal est-il trop gros pour moi ?','Parfois, oui.','Pour quelques pages sans évolution prévue, prends plus léger. Dès que plusieurs personnes, langues ou systèmes s’en mêlent, Drupal devient rentable.','Si tu n’as ni modèle de contenu ni intégration à gérer, tu n’utiliseras presque rien de ce qu’il apporte.'],
+['Drupal CMS ou Drupal core ?','Commence par Drupal CMS.','Il est prêt à l’emploi, donc tu juges sur un vrai site plutôt que sur une page vide.','C’est le core avec des recipes déjà appliquées. Pars du core seul si ton architecture est déjà décidée.'],
+['C’est quoi, une recipe ?','Une fonction complète, ajoutée en une fois.','Un blog, des événements, un formulaire : le travail de base est déjà fait, tu paies l’adaptation.','Elle applique modules et configuration, puis s’efface. Tu modifies le résultat librement.'],
+['Que fait l’IA dans Drupal ?','Elle assiste, tu valides.','Textes alternatifs, traduction, recherche. Demande quel fournisseur reçoit tes données et combien coûte l’usage.','Le module AI sépare la fonction du fournisseur. MCP ouvre le site aux agents externes.'],
+['Combien de temps dure une version ?','Plusieurs années, avec une date de fin connue.','La fin de vie de Drupal 11 est annoncée pour début décembre 2028. Prévois la mise à jour au budget.','Drupal 12 s’installe depuis Drupal 11.5 ou plus. Vérifie d’abord tes modules.']];let gi=0;
+function C(){const q=$('#s').value.toLowerCase(),l=lens('C'),L=$('#list');L.innerHTML='';G.forEach((g,i)=>{if(!g.join(' ').toLowerCase().includes(q))return;const b=document.createElement('button');b.textContent=g[0];b.setAttribute('aria-pressed',i===gi);b.onclick=()=>{gi=i;C()};L.append(b)});if(!L.children.length)L.innerHTML='<p class="none">Aucune question ne contient ce mot.</p>';
+const g=G[gi];$('#entry').innerHTML=`<h3>${g[0]}</h3><p class="short">${g[1]}</p><p>${g[2+l]}</p><small>Exemple de contenu, à vérifier avant publication</small>`}
+$('#s').oninput=C;
+['A','B','C'].forEach((id,i)=>single('#'+id+' [data-lens] button',[A,B,C][i]));A();B();C();
+</script></body></html>
