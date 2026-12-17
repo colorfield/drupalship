@@ -1,0 +1,95 @@
+---
+import { system } from '../i18n/en'
+import { guideUrl } from '../lib/guides'
+
+// Core in the center, the six other parts evenly spaced on one orbit.
+const [core, ...parts] = system
+const FILLS = ['#8cc4ff', '#ff7a2f', '#bdeccd', '#ffffff', '#ffb3a0', '#c9b8ff']
+const planets = parts.map(({ name }, i) => {
+  const angle = ((i * 60 - 90) * Math.PI) / 180
+  return {
+    name,
+    fill: FILLS[i],
+    x: Math.round(200 + 146 * Math.cos(angle)),
+    y: Math.round(170 + 124 * Math.sin(angle)),
+  }
+})
+---
+
+<div class="system">
+  <svg viewBox="24 0 352 340" aria-hidden="true">
+    <ellipse class="orbit" cx="200" cy="170" rx="146" ry="124"></ellipse>
+    <circle cx="200" cy="170" r="52" fill="#ffc93c"></circle>
+    <text class="core" x="200" y="170">
+      {core.name}
+    </text>
+    {planets.map(({ name, fill, x, y }) => (
+      <>
+        <circle cx={x} cy={y} r="39" fill={fill} />
+        {name.split(' ').map((word, line, words) => (
+          <text x={x} y={y + (line - (words.length - 1) / 2) * 18}>
+            {word}
+          </text>
+        ))}
+      </>
+    ))}
+  </svg>
+  <dl>
+    {system.map(({ name, text, guide }) => (
+      <div>
+        <dt>{guide ? <a href={guideUrl(guide)}>{name}</a> : name}</dt>
+        <dd>{text}</dd>
+      </div>
+    ))}
+  </dl>
+</div>
+
+<style>
+  svg {
+    display: block;
+    width: 100%;
+    padding: 0.5rem;
+    border-radius: var(--radius);
+    background: var(--panel);
+  }
+  .orbit {
+    fill: none;
+    stroke: var(--on-panel-soft);
+    stroke-opacity: 0.5;
+    stroke-width: 1.5;
+    stroke-dasharray: 3 7;
+    stroke-linecap: round;
+  }
+  text {
+    fill: #14234b;
+    font-size: 17px;
+    font-weight: 600;
+    text-anchor: middle;
+    dominant-baseline: central;
+  }
+  .core {
+    font-size: 24px;
+    font-weight: 800;
+  }
+  dl {
+    margin: 1.5rem 0 0;
+  }
+  dl div {
+    display: grid;
+    grid-template-columns: 7.5rem 1fr;
+    gap: 0.25rem 1rem;
+    padding-block: 0.6rem;
+    border-bottom: 1px solid var(--line);
+  }
+  dt {
+    font-weight: 700;
+  }
+  dd {
+    margin: 0;
+  }
+  @media (max-width: 30rem) {
+    dl div {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

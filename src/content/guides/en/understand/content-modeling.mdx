@@ -1,0 +1,88 @@
+---
+title: What makes content in Drupal different?
+menu: Content modeling
+short: Content is stored as separate fields, not as one block of text. Each piece can be sorted, reused, translated and sent elsewhere.
+sources:
+  - label: Planning your content structure
+    url: https://www.drupal.org/docs/user_guide/en/planning-structure.html
+  - label: Types of data
+    url: https://www.drupal.org/docs/user_guide/en/planning-data-types.html
+  - label: Reference fields
+    url: https://www.drupal.org/docs/user_guide/en/structure-reference-fields.html
+  - label: Entity API
+    url: https://www.drupal.org/docs/drupal-apis/entity-api/introduction-to-entity-api-in-drupal-8
+related:
+  - understand/canvas
+  - understand/languages-and-review
+  - understand/headless-and-integrations
+projects: [drupal]
+checked: 2026-12-17
+---
+
+Take an event. In a word processor it is one page. In Drupal it is a **content type** with its **fields**:
+
+<div class="table">
+
+| Field   | Kind                         | What it allows                                |
+| ------- | ---------------------------- | --------------------------------------------- |
+| Date    | Date                         | List what comes next, hide what is over       |
+| Place   | Reference to another content | Change an address once, for all events        |
+| Topics  | Taxonomy term                | Filter, and gather content on one page        |
+| Picture | Media                        | Reuse it elsewhere, with its alternative text |
+| Summary | Text                         | Show it in lists, search results and an app   |
+
+</div>
+
+<Reading for="decide">
+
+### An hour that saves weeks
+
+Changing the model is easy before there is content. Afterwards, every change means converting what exists. Spend the first hour of the project on paper, with the people who write.
+
+### How to spend it
+
+1. List what you publish: news, events, people, places, publications.
+2. Take one real example of each, not an ideal one.
+3. Underline what you would like to sort, filter or reuse. Those are fields.
+4. Draw an arrow whenever one refers to another.
+
+### Mistakes that cost later
+
+- One large text field that holds everything, because it looks simpler
+- A content type for each department, when the content is the same
+- Fields nobody fills in, because they were added just in case
+- Words such as "news" that mean something different to each team
+
+Show the result to an editor before anyone builds it. If they cannot place their last five pages, change the model.
+
+</Reading>
+
+<Reading for="build">
+
+### Two families of entities
+
+**Content entities**, such as nodes, media, terms and users, hold what people write. They have fields, and can have revisions and translations. **Configuration entities**, such as content types, views and image styles, describe the site. They are exported with the configuration.
+
+A content type is a **bundle**: a variant of an entity type, with its own fields.
+
+### Reuse a field or create one?
+
+A field belongs to an entity type and can be used by several bundles. Reuse it when the meaning is the same: one `field_topics` for articles and events lets you list both together. Create another one when only the format is the same.
+
+### Three naming rules
+
+1. Name the thing, not the place where it appears: `field_summary`, not `field_homepage_text`.
+2. Use the singular and one language, English or yours, and keep to it.
+3. Write the description of each field for the person who fills it in.
+
+A machine name cannot be changed later.
+
+### Reference or composition?
+
+Use a **reference** when the other item has a life of its own, such as a person or a place. Use components, with [Canvas](/understand/canvas), when the pieces only make sense on that page.
+
+### Check it with Views
+
+Before you build the theme, create the lists the site needs. A list that is hard to build usually points to a missing field or a missing reference.
+
+</Reading>

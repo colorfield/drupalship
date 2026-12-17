@@ -1,0 +1,104 @@
+---
+title: How do I find and choose modules?
+menu: Modules
+short: From the administration with Project Browser, or with Composer. Every module you add is one more to keep up to date, so choose few and choose well.
+sources:
+  - label: Project Browser
+    url: https://www.drupal.org/project/project_browser
+  - label: Finding contributed modules
+    url: https://www.drupal.org/docs/extending-drupal/contributed-modules/finding-contributed-modules
+  - label: Security advisory policy
+    url: https://www.drupal.org/drupal-security-team/security-advisory-process-and-permissions-policy
+  - label: Modules included in core 12
+    url: https://git.drupalcode.org/project/drupal/-/tree/12.0.1/core/modules
+related:
+  - decide/versions-and-security
+  - understand/recipes-and-site-templates
+  - try/developer-tools
+projects:
+  [
+    drupal,
+    project_browser,
+    webform,
+    search_api,
+    pathauto,
+    metatag,
+    redirect,
+    paragraphs,
+    scheduler,
+    eca,
+    commerce,
+  ]
+checked: 2026-12-17
+---
+
+These are widely used, and a good first place to look. "Ready" means that the stable release declares support for the latest version of Drupal.
+
+<Modules
+  list={[
+    ['webform', 'Webform', 'Forms, and what people submit'],
+    ['search_api', 'Search API', 'Search, on the database or a search engine'],
+    ['pathauto', 'Pathauto', 'Readable addresses, built from a pattern'],
+    ['metatag', 'Metatag', 'Titles and descriptions for search and sharing'],
+    ['redirect', 'Redirect', 'Old addresses that lead to new ones'],
+    ['paragraphs', 'Paragraphs', 'Typed pieces of content, stacked in a field'],
+    ['scheduler', 'Scheduler', 'Publish and unpublish on a date'],
+    ['eca', 'ECA', 'Automated actions, without code'],
+    ['commerce', 'Drupal Commerce', 'Products, cart and orders'],
+  ]}
+/>
+
+<Reading for="decide">
+
+### Before you add one
+
+Modules are free. Their upkeep is not: each has its own releases, and its own pace when a new version of Drupal comes out. Ask three questions.
+
+1. Does core already do it, or a module you have?
+2. What happens if it is no longer maintained in two years?
+3. Who will update it?
+
+### How to judge one
+
+- The page shows a shield: its stable releases are covered by the security team's policy.
+- The last release is recent, or the module is simple and finished.
+- Thousands of sites use it, or you know why it is a special case.
+- It supports the version of Drupal you use, and the next one.
+
+### Installing from the administration
+
+Project Browser lets you search and install modules without leaving the site. It comes with Drupal CMS. Keep it for a test site: on a live site, changes should go through a copy first.
+
+</Reading>
+
+<Reading for="build">
+
+### With Composer
+
+```sh
+composer require drupal/webform
+drush pm:install webform
+```
+
+Commit `composer.json`, `composer.lock` and the exported configuration together.
+
+### Project Browser needs write access
+
+It installs code, so the web server must be able to write to it. That is fine on your machine, and not advisable in production.
+
+### Signs of health
+
+- **Release:** stable, with the shield. Alpha, beta and release candidates are not covered.
+- **Core versions:** the constraint on each release tells you whether it is ready for the next major version.
+- **Issue queue:** look at how the maintainers answer, not at how many issues are open.
+- **Dependencies:** three modules brought in for one feature are three more to follow.
+
+### Gone from core 12
+
+Search and Contact left core. Sites commonly used Search API and Webform instead. Check the table above before you start a site on Drupal 12.
+
+### Removing one
+
+Uninstall it, export the configuration and deploy. Only then remove the package with Composer. In the other order, the site looks for code that is no longer there.
+
+</Reading>

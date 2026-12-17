@@ -1,0 +1,100 @@
+---
+title: How do authors build pages?
+menu: Building pages with Canvas
+short: With Canvas, they arrange components you provide, and see the result as they go. Content that follows a fixed structure still belongs in fields.
+sources:
+  - label: Drupal Canvas
+    url: https://www.drupal.org/project/canvas
+  - label: Canvas documentation
+    url: https://project.pages.drupalcode.org/canvas/
+  - label: Components in Twig
+    url: https://project.pages.drupalcode.org/canvas/sdc-components/
+  - label: Code components
+    url: https://project.pages.drupalcode.org/canvas/code-components/
+  - label: Canvas Headless
+    url: https://project.pages.drupalcode.org/canvas/headless/
+  - label: Paragraphs
+    url: https://www.drupal.org/project/paragraphs
+related:
+  - understand/content-modeling
+  - understand/recipes-and-site-templates
+  - understand/headless-and-integrations
+projects: [canvas, paragraphs]
+checked: 2026-12-17
+---
+
+Canvas is a contributed module, included in Drupal CMS. <Maturity of="canvas" /> Version <Version of="canvas" />, for <RunsOn of="canvas" />.
+
+<Reading for="decide">
+
+### What authors do alone
+
+- Compose a landing page from ready-made components
+- Move, duplicate and fill in those components, and preview the result
+- Change a page without asking a developer
+
+### What stays under control
+
+- The components themselves, and so the design
+- Who may create, edit and publish
+
+Authors choose the pieces, not the colors and spacing. That is what keeps a site consistent after two years.
+
+### Fields or Canvas?
+
+<div class="table">
+
+| Content                                 | Use    |
+| --------------------------------------- | ------ |
+| A home page, a campaign, a landing page | Canvas |
+| Events, news, people, publications      | Fields |
+
+</div>
+
+If you will have more than ten pages of the same kind, use fields. You can then list them, sort them and redesign them all at once. Canvas also has templates that place those fields on the page.
+
+### What it costs
+
+Canvas needs a set of components. A site template brings one, ready to adapt. With your own design, each component has to be designed, built and tested. Start with about ten, and add others when authors ask for them.
+
+</Reading>
+
+<Reading for="build">
+
+### Two kinds of components
+
+- **Single-directory components:** Twig, CSS and a YAML file that describes the properties and slots. They live in your theme or module, in Git.
+- **Code components:** JavaScript and CSS, rendered with Preact. You can write them in the browser or in a local codebase.
+
+Prefer the first when the rest of your theme is in Twig. The second suits a team used to React.
+
+A component starts like this:
+
+```yaml
+name: Card
+status: stable
+props:
+  type: object
+  required: [title]
+  properties:
+    title:
+      type: string
+      title: Title
+      examples: ['Open day']
+```
+
+Clear titles and examples matter: this is the form authors will see.
+
+### Templates for structured content
+
+A content template places the fields of a content type in a Canvas layout. Slots can be left open, so that one article adds its own components.
+
+### With a separate front end
+
+Canvas Headless lets the editor display the components of your own application. See [Drupal as a headless CMS](/understand/headless-and-integrations).
+
+### What you meet on existing sites
+
+**Layout Builder**, in core, arranges blocks and fields in sections. **Paragraphs**, a contributed module, stacks typed pieces of content in a field. Many sites rely on them, and both are still available. There is no reason to replace them in a hurry. For a new site, start with Canvas.
+
+</Reading>

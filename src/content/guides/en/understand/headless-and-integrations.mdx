@@ -1,0 +1,89 @@
+---
+title: Is Drupal good for headless?
+menu: Headless and integrations
+short: Yes, when the content is the hard part. Drupal structures it, controls who may change it, and delivers it through an API.
+sources:
+  - label: JSON:API module
+    url: https://www.drupal.org/docs/core-modules-and-themes/core-modules/jsonapi-module
+  - label: JSON:API security considerations
+    url: https://www.drupal.org/docs/core-modules-and-themes/core-modules/jsonapi-module/security-considerations
+  - label: GraphQL
+    url: https://www.drupal.org/project/graphql
+  - label: GraphQL Compose
+    url: https://www.drupal.org/project/graphql_compose
+  - label: Simple OAuth
+    url: https://www.drupal.org/project/simple_oauth
+  - label: Decoupled Router
+    url: https://www.drupal.org/project/decoupled_router
+  - label: Canvas Headless
+    url: https://project.pages.drupalcode.org/canvas/headless/
+  - label: Payload
+    url: https://payloadcms.com/docs/getting-started/what-is-payload
+related:
+  - understand/content-modeling
+  - understand/canvas
+  - decide/is-drupal-right-for-me
+projects: [drupal, graphql, graphql_compose, simple_oauth, canvas]
+checked: 2026-12-17
+---
+
+Headless means that Drupal manages the content, and another application displays it.
+
+<Reading for="decide">
+
+### Good reasons
+
+- The same content feeds a website, an app, a screen or a partner.
+- Your front-end team works with its own tools and release pace.
+- The interface is closer to an application than to pages.
+
+### A weak reason
+
+Wanting a modern design. Drupal's own themes can do that, with one application instead of two.
+
+### What changes for you
+
+- **Two applications** to build, host, monitor and update.
+- **Previews** no longer come for free. Authors need to see a draft in the real site before it goes out, so ask to see that working.
+- **Visual page building** takes an extra connection. Canvas can now show the components of a separate front end in its editor.
+- **Features that Drupal displays itself**, such as forms, search and menus, have to be built on the other side.
+
+### When Payload is the better choice
+
+Payload is open source too. If your whole team works in TypeScript and developers own the content model, one language from end to end is worth a lot. Drupal has the advantage when many editors, roles, languages and content types are involved, and when the model has to change without a deployment.
+
+</Reading>
+
+<Reading for="build">
+
+### JSON:API or GraphQL
+
+**JSON:API** is in core and needs no configuration. It covers every content type, with filters, sorting and included references. It is read-only until you allow changes.
+
+**GraphQL** is contributed, version <Version of="graphql" />. You design the schema yourself, or let GraphQL Compose generate one. Choose it when the front end needs a tailored schema.
+
+### The pieces around it
+
+- **Simple OAuth** for authentication
+- **Decoupled Router** to find the content behind a path, redirects included
+- **JSON:API Extras** to rename or hide resources
+
+Check that each one supports your version of core: Simple OAuth <Version of="simple_oauth" /> runs on <RunsOn of="simple_oauth" />.
+
+### Page building and previews
+
+Canvas Headless displays your application in the editor, drafts included, with your components ready to place. It has adapters for Next.js, Astro, Nuxt, TanStack Start and Angular. It requires Drupal 11.4.8 or later, and did not declare support for Drupal 12 when we checked.
+
+### Before you open the API
+
+JSON:API respects Drupal's permissions, and adds none. Whatever an anonymous visitor may view, the API may list. Review entity and field access, and hide what nobody needs.
+
+### Other integrations
+
+- **Import:** Migrate, in core, reads another database and can run again to update. The contributed module Migrate Plus adds files and APIs.
+- **Automation:** ECA reacts to an event with an action, such as calling another system when content is published.
+- **Queues:** use the Queue API for slow calls, so that an editor never waits for another system.
+
+Decide for each piece of data which system owns it. Most integration problems come from two systems that both think they do.
+
+</Reading>

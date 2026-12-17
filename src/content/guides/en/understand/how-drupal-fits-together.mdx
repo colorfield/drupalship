@@ -1,0 +1,67 @@
+---
+title: How does Drupal fit together?
+menu: How it fits together
+short: Core manages content, users and permissions. Modules, recipes, themes and tools such as Canvas are added around it, and you choose which ones.
+sources:
+  - label: Drupal core
+    url: https://www.drupal.org/project/drupal
+  - label: Entity API
+    url: https://www.drupal.org/docs/drupal-apis/entity-api/introduction-to-entity-api-in-drupal-8
+  - label: Configuration management
+    url: https://www.drupal.org/docs/administering-a-drupal-site/configuration-management
+  - label: Hooks as classes
+    url: https://www.drupal.org/node/3442349
+  - label: Security team
+    url: https://www.drupal.org/security-team
+related:
+  - understand/content-modeling
+  - decide/drupal-cms-or-core
+  - understand/modules-and-project-browser
+projects: [drupal, cms]
+checked: 2026-12-17
+---
+
+<DrupalSystem />
+
+<Reading for="decide">
+
+### Who maintains what
+
+- **Core** is maintained by the community, with announced versions and end-of-life dates.
+- **Contributed modules and themes** each have their own maintainers: volunteers, agencies or organizations that need them. Some are very active, others are not.
+- **What is written for you** is yours. Your custom theme and modules need someone to update them.
+- **Hosting** is between you and your host.
+
+The security team coordinates fixes for core and for the contributed projects that take part in its policy.
+
+### Why it matters
+
+When you compare two offers, ask how the features are split between these four. The same feature can come from core, from a contributed module or from custom code. The first asks the least upkeep, the last asks the most.
+
+</Reading>
+
+<Reading for="build">
+
+### Everything is an entity
+
+Pages, users, media and taxonomy terms are content entities. Content types, views and roles are configuration entities. Both share the same API, so access, translation and storage work alike everywhere.
+
+### Content and configuration live apart
+
+Content is in the database and belongs to the editors. Configuration can be exported to YAML files, reviewed in Git and deployed. You build on your machine, export, then import on the server. Nobody has to click the same settings twice.
+
+### Three ways to extend it
+
+- **Hooks:** react to what Drupal does, such as saving a node or altering a form. They are now methods with a `#[Hook]` attribute.
+- **Events:** the Symfony mechanism, used mostly around requests.
+- **Plugins:** add one more of a kind, such as a block, a field type or a queue worker.
+
+Dependencies come from a service container, as in Symfony.
+
+### How a page is built
+
+A route leads to a controller, which returns a render array. Twig templates turn it into HTML. Each part says what it depends on, so that the cache is cleared only where something changed.
+
+[The concepts to know before writing code](/try/development-concepts) go one step further.
+
+</Reading>

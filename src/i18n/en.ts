@@ -37,7 +37,6 @@ export const ui = {
   maturity: { stable: 'Stable', testing: 'In testing', announced: 'Announced' },
   modules: {
     name: 'Module',
-    purpose: 'What it is for',
     sites: 'Sites',
     runsOn: (major: number) => `Drupal ${major}`,
     ready: 'Ready',
@@ -52,3 +51,38 @@ export const ui = {
 
 export const formatDate = (date: Date) =>
   date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+
+/** The parts of the illustration "How does Drupal fit together?", core first. */
+export const system: { name: string; text: string; guide?: string }[] = [
+  {
+    name: 'Core',
+    text: 'Content, users, permissions, languages and configuration. Everything else builds on it.',
+    guide: 'understand/content-modeling',
+  },
+  {
+    name: 'Drupal CMS',
+    text: 'Core with common features already chosen and configured.',
+    guide: 'decide/drupal-cms-or-core',
+  },
+  {
+    name: 'Recipes',
+    text: 'A feature added in one step: modules and their configuration.',
+    guide: 'understand/recipes-and-site-templates',
+  },
+  {
+    name: 'Modules',
+    text: 'Extra features, written and maintained by the community or by you.',
+    guide: 'understand/modules-and-project-browser',
+  },
+  { name: 'Themes', text: 'The look of the site: templates, styles and components.' },
+  {
+    name: 'Canvas',
+    text: 'The editor where authors arrange pages from components.',
+    guide: 'understand/canvas',
+  },
+  {
+    name: 'AI',
+    text: 'Optional modules that suggest, translate or search, with the provider you choose.',
+    guide: 'ai/ai-in-drupal',
+  },
+]

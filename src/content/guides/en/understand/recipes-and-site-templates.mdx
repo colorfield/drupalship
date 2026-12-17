@@ -1,0 +1,91 @@
+---
+title: What are recipes and site templates?
+menu: Recipes and templates
+short: A recipe adds a feature to your site in one step. A site template is a complete starting point, with a design and sample content.
+sources:
+  - label: Recipes
+    url: https://www.drupal.org/docs/extending-drupal/drupal-recipes
+  - label: Download and apply a recipe
+    url: https://www.drupal.org/docs/extending-drupal/drupal-recipes/how-to-download-and-apply-drupal-recipes
+  - label: Recipes initiative
+    url: https://project.pages.drupalcode.org/distributions_recipes/
+  - label: Site templates
+    url: https://www.drupal.org/browse/site-templates
+  - label: Distributions
+    url: https://www.drupal.org/docs/distributions
+related:
+  - decide/drupal-cms-or-core
+  - understand/modules-and-project-browser
+  - try/try-drupal
+projects: [drupal, cms]
+checked: 2026-12-17
+---
+
+A recipe installs modules and sets them up, so that a feature works at once: a blog, an event calendar, an editorial workflow. It is applied once, and the result belongs to your site.
+
+<Reading for="decide">
+
+### What a site template gives you
+
+Pages, content types, a design and sample content, for a given use: a nonprofit, an event, a software product. You see a working site on the first day. Most templates are free, a few are sold.
+
+### What remains to be done
+
+- Your own content, which is most of the work
+- Your colors, your logo and your words
+- Roles and permissions that match your team
+- Legal pages, cookies, accessibility checks
+- The features the template does not have
+
+A template saves the first weeks, not the project.
+
+### Before you choose one
+
+- Does its structure match your content? The design is easier to change than the structure.
+- Who maintains it, and for which version of Drupal?
+- Are authors comfortable with it? Let one of them write a page.
+- If it is sold, what does the price include: updates, support, one site or several?
+
+Try two or three of them on a test site. It takes less time than reading their descriptions.
+
+</Reading>
+
+<Reading for="build">
+
+### Applied, not installed
+
+```sh
+composer require drupal/some_recipe
+drush recipe ../recipes/some_recipe
+drush cache:rebuild
+```
+
+Once a recipe is applied, Drupal does not depend on it. You change the configuration like any other, and a newer version of the recipe does nothing to your site. There is no command to undo it.
+
+On an existing site, apply it to a copy first. Configuration that already exists under the same name can conflict. Then export, read the difference and commit.
+
+### Different from a distribution
+
+A **distribution** is a full copy of Drupal with its own installation profile. You choose it at the start, and your updates depend on its maintainers. A **recipe** can be applied at any time, combined with others, and then forgotten.
+
+### Write your own
+
+A recipe is a folder with a `recipe.yml` file:
+
+```yaml
+name: Event calendar
+type: Content type
+recipes:
+  - core/recipes/editorial_workflow
+install:
+  - datetime_range
+  - views
+config:
+  actions:
+    user.role.content_editor:
+      grantPermission: 'create event content'
+```
+
+Put the configuration files of the feature in a `config` folder next to it. If you build similar sites, this replaces the checklist you follow by hand.
+
+</Reading>

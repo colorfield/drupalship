@@ -1,0 +1,86 @@
+---
+title: How does Drupal handle languages and review?
+menu: Languages and review
+short: Both are in core. A site can speak several languages, and content can go through steps, from draft to published, with a role for each step.
+sources:
+  - label: Languages
+    url: https://www.drupal.org/docs/user_guide/en/language-concept.html
+  - label: Editorial workflow
+    url: https://www.drupal.org/docs/user_guide/en/planning-workflow.html
+  - label: Scheduler
+    url: https://www.drupal.org/project/scheduler
+  - label: AI Translate
+    url: https://www.drupal.org/project/ai_translate
+related:
+  - understand/content-modeling
+  - ai/ai-in-drupal
+  - decide/cost-and-team
+projects: [drupal, scheduler, ai_translate]
+checked: 2026-12-17
+---
+
+<Reading for="decide">
+
+### Languages
+
+Drupal translates three things: the content, the interface, and the settings that visitors see, such as menus and labels. You decide which content types, and which fields, can be translated.
+
+The tool is rarely the difficulty. Settle these points first:
+
+- Who translates, and who checks?
+- Does every page exist in every language?
+- What does a visitor see when a translation is missing?
+- When the original changes, who updates the others?
+
+Each language adds work for as long as the site lives. Two languages that are up to date serve people better than four that are not.
+
+AI can write a first version of a translation. [Someone still has to approve it](/ai/staying-in-control).
+
+### Review
+
+A workflow has states, such as draft, in review and published, and says who may move content from one to the next. A published page can have a new draft in progress while visitors still see the approved version.
+
+Start with three states. People work around a workflow that has too many, and ask a colleague with more rights to publish for them.
+
+### Publishing on a date
+
+The contributed module Scheduler publishes and unpublishes content at a given time.
+
+</Reading>
+
+<Reading for="build">
+
+### Four modules for languages, all in core
+
+<div class="table">
+
+| Module                    | What it does                                      |
+| ------------------------- | ------------------------------------------------- |
+| Language                  | Adds languages, and detects the one to use        |
+| Interface Translation     | Translates the text of Drupal and its modules     |
+| Content Translation       | Translates content, field by field                |
+| Configuration Translation | Translates site settings, views, menus and labels |
+
+</div>
+
+Install Language from the start if a second language is likely, even if you launch with one.
+
+Choose the fields to translate with care. A date or a reference is usually shared between languages, a title is not.
+
+In custom code, pass interface text through `t()` or the `trans` filter in Twig, and load entities in the current language. Text written directly in a template cannot be translated.
+
+### Two modules for review, also in core
+
+**Workflows** defines states and transitions. **Content Moderation** applies them to content and adds one permission per transition. Core has a recipe that sets up a basic workflow:
+
+```sh
+drush recipe core/recipes/editorial_workflow
+```
+
+Moderation relies on revisions. In your own code, do not assume that the latest revision is the published one.
+
+### Scheduling
+
+Scheduler works with moderated content through its Content Moderation Integration module. It runs with cron, so a page is published at the next run, not to the second. Version <Version of="scheduler" /> runs on <RunsOn of="scheduler" />.
+
+</Reading>
