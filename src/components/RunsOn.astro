@@ -1,0 +1,10 @@
+---
+import { project, runsOn } from '../data/drupal'
+
+interface Props {
+  of: string
+}
+const text = runsOn(project(Astro.props.of).core)
+---
+
+{text}

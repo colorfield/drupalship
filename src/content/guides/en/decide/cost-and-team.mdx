@@ -1,0 +1,103 @@
+---
+title: What does a Drupal project cost, and who do I need?
+menu: Cost and team
+short: There is no license fee. You pay for the work, which is design, building, migration and upkeep. Plan the upkeep from the start.
+sources:
+  - label: Drupal licensing
+    url: https://www.drupal.org/about/licensing
+  - label: Release process
+    url: https://www.drupal.org/about/core/policies/core-release-cycles/release-process-overview
+  - label: Release schedule
+    url: https://www.drupal.org/about/core/policies/core-release-cycles/schedule
+  - label: Site templates
+    url: https://www.drupal.org/browse/site-templates
+  - label: Drupal Certified Partners
+    url: https://www.drupal.org/drupal-services
+related:
+  - decide/versions-and-security
+  - decide/hosting
+  - understand/content-modeling
+projects: [drupal]
+checked: 2026-12-17
+---
+
+Drupal is free to use, for any purpose, under the GPL. Nobody can quote a price without knowing your content, so this guide lists what moves it.
+
+<Reading for="decide">
+
+### What raises the cost
+
+- **The content model.** Ten content types that refer to each other cost more than three that do not.
+- **Migration.** Moving content is rarely the hard part. Sorting it, cleaning it and deciding what to drop takes longer than expected.
+- **Integrations.** Each connected system adds work at the start, and again whenever that system changes.
+- **Languages.** The setup is quick. Translating and keeping translations current is not.
+- **Contributed modules.** They save development time, then ask for upkeep every month.
+- **A custom design.** Every component has to be drawn, built and tested.
+
+### What lowers it
+
+- Starting from [Drupal CMS](/decide/drupal-cms-or-core) and accepting its choices
+- Starting from a site template: most are free, a few are sold
+- Launching with less content and fewer features
+- An hour or two spent on the [content model](/understand/content-modeling) before anything is built
+
+### Budget the upkeep
+
+Updates come every month, larger ones twice a year, and a major version every two years or so. Reserve time for them, or a contract that covers them. A site without upkeep becomes a security risk.
+
+### Who you need
+
+- Someone who decides about content, inside your organization
+- A site builder, who sets up content types, lists and permissions
+- A front-end developer, for the design
+- A back-end developer, for integrations and custom features
+- Someone who looks after hosting and updates
+
+One person can cover several of these roles. The first one is hard to hand over.
+
+### Questions for an agency
+
+- Can we see a site you have maintained for several years?
+- Who applies a security update, and within what time?
+- Do we keep the code, the content and the access if we part ways?
+- What do you contribute to Drupal?
+
+The Drupal Association lists certified partners, a starting point for your search.
+
+</Reading>
+
+<Reading for="build">
+
+### Skills
+
+- **Site building:** content types, Views, permissions and workflows, without code
+- **Front end:** Twig, single-directory components, CSS
+- **Back end:** PHP, Composer, and the Symfony ideas Drupal uses, such as services and events
+- **Operations:** deployment, backups, monitoring
+
+A developer who knows PHP can start with site building, then [the concepts](/try/development-concepts).
+
+### The upkeep rhythm
+
+| When             | What                                       |
+| ---------------- | ------------------------------------------ |
+| Every month      | Patch releases of core, and module updates |
+| Every six months | A minor version of core                    |
+| Every two years  | A major version of core                    |
+
+Core security releases usually come on the third Wednesday of the month. Keep someone available that evening or the next morning.
+
+### Estimate from an inventory
+
+Count before you quote: content types and their fields, lists and search pages, roles, languages, connected systems, content to migrate, page components. The unknowns in that list are your risk. Build the least familiar integration first.
+
+### When to bring an agency in
+
+- A first migration from Drupal 7
+- A first large integration
+- A second opinion on the content model, before it is hard to change
+- Nobody in the team to cover security releases
+
+A short mission at the beginning usually costs less than a rescue at the end.
+
+</Reading>

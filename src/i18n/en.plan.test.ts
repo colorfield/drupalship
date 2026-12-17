@@ -54,11 +54,13 @@ test('titles', () => {
   ])
 })
 
-test('headless never promises visual page building', () => {
+test('headless: Drupal does not draw the pages, Canvas can still arrange them', () => {
   each((plan, opinion) => {
     if (opinion !== 'headless') return
-    expect(why(plan)).not.toMatch(/composed visually/)
-    expect(gainsFor(plan, 'build').join(' ')).not.toMatch(/Canvas/)
+    expect(expectations(plan).join(' ')).toMatch(/previews/i)
+    const canvas = gainsFor(plan, 'build').filter((text) => text.includes('Canvas'))
+    expect(canvas).toHaveLength(plan.needs.includes('visual') ? 1 : 0)
+    if (canvas.length) expect(canvas[0]).toMatch(/Canvas Headless/)
   })
 })
 
@@ -66,6 +68,6 @@ test('what you get lists each need once, and nothing when Drupal is not the answ
   each((plan, opinion) => {
     const count = gainsFor(plan, 'decide').length
     if (opinion === 'medusa' || opinion === 'wordpress') expect(count).toBe(0)
-    if (opinion === 'cms' || opinion === 'core') expect(count).toBe(plan.needs.length)
+    else expect(count).toBe(plan.needs.length)
   })
 })

@@ -1,0 +1,91 @@
+---
+title: How long is a version supported?
+menu: Versions and security
+short: A major version is supported for four years or a little more. Security updates arrive regularly in the meantime, so decide early who applies them.
+sources:
+  - label: Release schedule
+    url: https://www.drupal.org/about/core/policies/core-release-cycles/schedule
+  - label: Release process
+    url: https://www.drupal.org/about/core/policies/core-release-cycles/release-process-overview
+  - label: Security advisory policy
+    url: https://www.drupal.org/drupal-security-team/security-advisory-process-and-permissions-policy
+  - label: Drupal 7 end of life
+    url: https://www.drupal.org/about/drupal-7/d7eol
+  - label: Upgrading Drupal
+    url: https://www.drupal.org/docs/upgrading-drupal
+  - label: Upgrade Status
+    url: https://www.drupal.org/project/upgrade_status
+  - label: PHP requirements
+    url: https://www.drupal.org/docs/getting-started/system-requirements/php-requirements
+related:
+  - decide/hosting
+  - decide/cost-and-team
+  - understand/modules-and-project-browser
+projects: [drupal, upgrade_status]
+checked: 2026-12-17
+---
+
+<div class="table">
+
+| Version   | Supported until          |
+| --------- | ------------------------ |
+| Drupal 12 | <EndOfLife major={12} /> |
+| Drupal 11 | <EndOfLife major={11} /> |
+| Drupal 10 | <EndOfLife major={10} /> |
+
+</div>
+
+The current release is <Version of="drupal" />.
+
+<Reading for="decide">
+
+### What to plan
+
+- **Every month:** small updates. A security update may have to be applied within a day.
+- **Twice a year:** a minor version. Each one is supported for eight months, so you cannot skip many.
+- **Every two years:** a new major version. You may wait before you move, but you cannot skip one: the path from 10 to 12 goes through 11.
+
+A major upgrade is a project, not a click. The work depends mostly on the number of modules and on your custom code.
+
+### Which version to start on
+
+Drupal 12 has the longest support ahead. Some widely used modules are not ready for it yet, so check [the ones you need](/understand/modules-and-project-browser) first. Drupal 11 remains a sound choice.
+
+### If you are on Drupal 7
+
+Security support ended on 5 January 2025. There is no update to a current version: you build a new site and migrate the content. It is a good moment to drop what nobody reads. A few certified vendors sell extended security support, which buys time but does not replace the migration.
+
+### The question to ask
+
+If a serious flaw is announced on a Wednesday evening, who updates our site, and when? If nobody can answer, settle that before launch.
+
+</Reading>
+
+<Reading for="build">
+
+### Moving to the next major version
+
+1. Update to a recent minor version of your current major.
+2. Install [Upgrade Status](https://www.drupal.org/project/upgrade_status). It lists what is not compatible in your modules and your own code.
+3. Update or replace those modules, and fix deprecated calls.
+4. Upgrade PHP. Drupal 12 needs PHP 8.5, which Drupal 11.5 already supports, so you can change PHP first.
+5. Upgrade core with Composer, then run the database updates.
+
+Major versions cannot be skipped.
+
+### Security releases
+
+Core security releases usually come on the third Wednesday of the month, from 12:00 in New York. Some months have none. A serious flaw can be fixed outside that window.
+
+```sh
+composer outdated "drupal/*"
+composer audit
+```
+
+`composer audit` reports known vulnerabilities in everything you installed, libraries included. Run it in your continuous integration.
+
+### What is covered
+
+The security team publishes advisories for stable releases of core and of projects that opted in. Those show a shield on their page. Alpha, beta, release candidate and development versions are not covered, whatever the project. The team does not review modules in advance: a shield means that a reported flaw is handled, not that the code was audited.
+
+</Reading>

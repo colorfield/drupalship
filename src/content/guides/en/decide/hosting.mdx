@@ -1,0 +1,92 @@
+---
+title: Where can I host Drupal?
+menu: Hosting
+short: Anywhere with a recent PHP, a database and command line access. What matters most is who applies the updates and who can restore a backup.
+sources:
+  - label: System requirements
+    url: https://www.drupal.org/docs/getting-started/system-requirements
+  - label: PHP requirements
+    url: https://www.drupal.org/docs/getting-started/system-requirements/php-requirements
+  - label: Database requirements
+    url: https://www.drupal.org/docs/getting-started/system-requirements/database-server-requirements
+  - label: Composer requirements
+    url: https://www.drupal.org/docs/getting-started/system-requirements/composer-requirements
+  - label: File permissions
+    url: https://www.drupal.org/docs/administering-a-drupal-site/security-in-drupal/securing-file-permissions-and-ownership
+  - label: Trusted host settings
+    url: https://www.drupal.org/docs/getting-started/installing-drupal/trusted-host-settings
+  - label: Cron
+    url: https://www.drupal.org/docs/administering-a-drupal-site/cron-automated-tasks
+  - label: Project Browser
+    url: https://www.drupal.org/project/project_browser
+related:
+  - decide/versions-and-security
+  - decide/cost-and-team
+  - try/try-drupal
+projects: [drupal]
+checked: 2026-12-17
+---
+
+Drupal does not tie you to a host. This guide gives you the criteria, not a list of names.
+
+<Reading for="decide">
+
+### Three kinds of hosting
+
+- **Shared hosting** is the cheapest. You share a server and its limits. Check the requirements carefully.
+- **A server you manage** gives you full control. Someone has to update the system as well as Drupal.
+- **A platform specialized in Drupal** takes care of the server, the copies of your site and the deployments. It costs more, and saves work.
+
+### Questions to ask
+
+- Who updates the server? Who updates Drupal and its modules? These are often two different answers.
+- How often is the site backed up, and how long are backups kept?
+- When was a backup last restored, to check that it works?
+- Is there a copy of the site where changes can be tried first?
+- In which country is the data stored, and under which law?
+- Who answers when the site is down on a Sunday?
+
+### Keep the door open
+
+Ask how you would leave. You need three things to move a Drupal site: the code, the database and the uploaded files. A host that gives you all three at any time is one you can stay with by choice.
+
+</Reading>
+
+<Reading for="build">
+
+### Requirements
+
+<div class="table">
+
+|            | Drupal 11 | Drupal 12 |
+| ---------- | --------- | --------- |
+| PHP        | 8.3       | 8.5       |
+| MySQL      | 8.0       | 8.0       |
+| MariaDB    | 10.6      | 10.11     |
+| PostgreSQL | 16        | 18        |
+| SQLite     | 3.45      | 3.45      |
+
+</div>
+
+These are minimum versions. PostgreSQL also needs the `pg_trgm` extension. The web server can be Apache or Nginx. Windows servers are only supported for development.
+
+### What rules a host out
+
+- **No SSH, Composer or Drush.** You would be updating by hand.
+- **No choice of document root.** The server must point to the `web` folder, so that the rest of the code stays out of reach.
+- **No real cron.** Drupal can run its tasks during visits, every three hours by default, but a quiet site then runs them late.
+- **PHP versions that lag behind.** You need the next one before each major upgrade.
+
+### Settings to get right
+
+- The web server can write to the files folder, and not to the code.
+- `trusted_host_patterns` in `settings.php` lists your domains.
+- Database passwords and keys come from the environment, not from the repository.
+
+Read-only code has a consequence: Project Browser cannot install a module on that server. Add modules on your own machine, commit, then deploy.
+
+### Before you pay for more power
+
+Drupal caches pages and blocks on its own, and clears only what changed. Check that this cache is on before choosing a larger server. With real traffic, a reverse proxy or a memory cache such as Redis comes next.
+
+</Reading>

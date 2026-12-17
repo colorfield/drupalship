@@ -2,7 +2,9 @@
 import { render } from 'astro:content'
 import EndOfLife from '../../components/EndOfLife.astro'
 import Maturity from '../../components/Maturity.astro'
+import Modules from '../../components/Modules.astro'
 import Reading from '../../components/Reading.astro'
+import RunsOn from '../../components/RunsOn.astro'
 import Version from '../../components/Version.astro'
 import { formatDate, sections, ui } from '../../i18n/en'
 import Page from '../../layouts/Page.astro'
@@ -41,7 +43,7 @@ const next = related.flatMap((r) => guides.filter((g) => g.id === r))
     <div class="wrap columns">
       <div class="body">
         <div class="prose">
-          <Content components={{ EndOfLife, Maturity, Reading, Version }} />
+          <Content components={{ EndOfLife, Maturity, Modules, Reading, RunsOn, Version }} />
         </div>
         {next.length > 0 && (
           <section class="next">

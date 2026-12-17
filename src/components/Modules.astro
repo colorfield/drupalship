@@ -1,0 +1,50 @@
+---
+import { latestMajor, project } from '../data/drupal'
+import { ui } from '../i18n/en'
+
+interface Props {
+  /** drupal.org name, label and purpose of each module. */
+  list: [name: string, label: string, purpose: string][]
+}
+const major = latestMajor()
+const rows = Astro.props.list
+  .map(([name, label, purpose]) => ({ name, label, purpose, ...project(name) }))
+  .sort((a, b) => (b.usage ?? 0) - (a.usage ?? 0))
+---
+
+<div class="table">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">{ui.modules.name}</th>
+        <th scope="col">{ui.modules.purpose}</th>
+        <th scope="col" class="number">
+          {ui.modules.sites}
+        </th>
+        <th scope="col">{ui.modules.runsOn(major)}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {rows.map(({ name, label, purpose, usage, core }) => (
+        <tr>
+          <th scope="row">
+            <a href={`https://www.drupal.org/project/${name}`}>{label}</a>
+          </th>
+          <td>{purpose}</td>
+          <td class="number">{usage?.toLocaleString('en-GB')}</td>
+          <td class="ready">{core.includes(major) ? ui.modules.ready : ui.modules.notYet}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .number {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .ready {
+    white-space: nowrap;
+  }
+</style>

@@ -87,6 +87,7 @@ export function why({ size, needs, start, from }: Plan): string {
     case 'wordpress':
       return `For ${needs.length ? 'a few pages composed visually' : site}, most of what Drupal offers would stay unused. WordPress is open source too, and quicker to set up.`
     case 'headless': {
+      // Canvas, not core, arranges pages: the list of gains says so.
       const others = needs.filter((n) => n !== 'headless' && n !== 'visual')
       return `You want a separate frontend for ${site}. Core keeps your content structured and delivers it through an API${others.length ? `, and it also covers ${inText(others)}` : ''}.`
     }
@@ -108,7 +109,7 @@ export function expectations(plan: Plan): string[] {
     wordpress: ['Plugins and updates to look after, as with any CMS.'],
     headless: [
       'Two applications to build, host and keep up to date.',
-      'Extra work for previews and visual page building, since Drupal no longer draws the pages.',
+      'Previews to connect between the two, since Drupal no longer draws the pages.',
     ],
     cms: ['Many contributed modules come along, and someone has to keep them up to date.'],
     core: ['More choices to make at the start: modules, theme, configuration.'],
@@ -171,12 +172,19 @@ const gains: Record<Need, Record<Role, string>> = {
   },
 }
 
+/** Canvas can show the components of a separate frontend in its editor. */
+const visualHeadless: Record<Role, string> = {
+  decide: 'Authors arrange the components of your frontend, once it is connected',
+  build: 'Canvas Headless, which shows the components of your frontend in its editor',
+}
+
 /** What each need brings, in the words of each role. Nothing when Drupal is not the answer. */
 export function gainsFor(plan: Plan, role: Role): string[] {
   const opinion = opinionFor(plan)
   if (opinion === 'medusa' || opinion === 'wordpress') return []
-  // Canvas draws pages in Drupal, which a separate frontend does not use.
-  return plan.needs.filter((n) => opinion !== 'headless' || n !== 'visual').map((n) => gains[n][role])
+  return plan.needs.map((n) =>
+    opinion === 'headless' && n === 'visual' ? visualHeadless[role] : gains[n][role],
+  )
 }
 
 const PART_NAMES: Record<Need, string> = {

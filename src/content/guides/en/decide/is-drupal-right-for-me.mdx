@@ -1,0 +1,92 @@
+---
+title: Is Drupal right for my project?
+menu: Is Drupal right for me?
+short: Yes, when your content is structured and shared between people, languages or systems. For a few simple pages, another tool gets you there faster.
+sources:
+  - label: About Drupal
+    url: https://www.drupal.org/about
+  - label: JSON:API module, in core
+    url: https://www.drupal.org/docs/core-modules-and-themes/core-modules/jsonapi-module
+  - label: Drupal Commerce
+    url: https://www.drupal.org/project/commerce
+  - label: WordPress
+    url: https://wordpress.org/about/
+  - label: Medusa
+    url: https://github.com/medusajs/medusa
+  - label: Payload
+    url: https://github.com/payloadcms/payload
+  - label: Laravel
+    url: https://github.com/laravel/framework
+related:
+  - decide/drupal-cms-or-core
+  - decide/cost-and-team
+  - try/try-drupal
+projects: [drupal, commerce]
+checked: 2026-12-17
+---
+
+The [flight plan](/) gives you an opinion in a minute. Here is what it looks at.
+
+<Reading for="decide">
+
+### Signs that Drupal fits
+
+- You have several kinds of content that refer to each other, such as events, places, people and publications.
+- Several people work on it, with different rights, and someone reviews before publishing.
+- You publish in more than one language.
+- Other systems need the same content, or send you theirs.
+- The site is meant to last, and someone will look after it.
+
+### Signs that it does not
+
+- You need a few pages that rarely change.
+- Nobody will apply updates, and there is no budget for it.
+- The project is mostly screens and calculations, with little content to manage.
+- You want a shop and nothing around it.
+
+### Other open source tools
+
+**WordPress** suits a blog or a small site. Themes and plugins are plentiful, and many people already know it. Structured content and detailed permissions usually take plugins or code.
+
+**Medusa** is a commerce engine for a shop that stands on its own. Parts of it, the Enterprise Edition, need a commercial license. If your shop and your content belong together, look at **Drupal Commerce**, which is still maintained.
+
+**Payload** suits a team that works entirely in TypeScript. The content model is written in code, so changing it takes a developer.
+
+**Laravel** is a framework, not a content tool. Choose it when you are building an application, and plan the content administration as part of the work.
+
+### Still hesitating?
+
+[Try Drupal](/try/try-drupal) with ten pieces of your own content. You will learn more than from a comparison table.
+
+</Reading>
+
+<Reading for="build">
+
+### What you would otherwise write
+
+- A content model that can be edited in the administration, with revisions and translations
+- Permissions by role, content type and operation
+- Lists and filters with Views, without writing queries
+- A media library, and an editorial workflow
+- An API for all of it: JSON:API is in core
+- Configuration exported to files, to review and deploy like code
+
+### Where it gets in the way
+
+Drupal has its own vocabulary: entities, fields, plugins, render arrays. Expect a learning curve, even if you know PHP and Symfony well.
+
+Much of a site is configuration rather than code. It has to be exported, reviewed and deployed with the same care.
+
+An interface that looks nothing like a content site means working against the default markup. A [separate front end](/understand/headless-and-integrations) is then worth considering.
+
+A small site follows the same update routine as a large one.
+
+### When to pick something else
+
+Choose a framework such as Laravel or Symfony when the project is mainly business logic and the content fits in a few tables. Choose Payload when everything around the project is TypeScript and developers own the content model. Choose Medusa when the catalog, cart and orders are the project.
+
+### A useful test
+
+Write down your content types, their fields and how they refer to each other. If the list is long, or changes while you write it, Drupal will save you work. If it fits on one line, it probably will not.
+
+</Reading>

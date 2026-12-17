@@ -13,6 +13,8 @@ export interface ProjectData {
   /** Whether the stable release is covered by the Drupal security policy. */
   covered: boolean
   branches: string[]
+  /** Major versions of core that release declares; empty for core itself. */
+  core: number[]
   /** Sites using it, rounded. */
   usage: number | null
 }
@@ -48,3 +50,9 @@ export function endOfLife(major: number): string {
   if (!found) throw new Error(`No end of life for Drupal ${major}`)
   return found.endOfLife
 }
+
+export const latestMajor = () => Math.max(...drupalData.majors.map(({ major }) => major))
+
+/** "Drupal 10, 11 and 12" */
+export const runsOn = (majors: number[]) =>
+  `Drupal ${majors.length < 2 ? (majors[0] ?? '') : `${majors.slice(0, -1).join(', ')} and ${majors.at(-1)}`}`

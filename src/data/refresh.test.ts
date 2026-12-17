@@ -48,6 +48,18 @@ describe('releases', () => {
     expect(parseReleases(feed('8.x-1.23', '8.x-1.9')).stable?.version).toBe('1.23')
   })
 
+  test('major versions of core a project runs on', () => {
+    expect(parseReleases(fixture('ai.xml')).core).toEqual([10, 11])
+    expect(parseReleases(fixture('drupal.xml')).core).toEqual([])
+    const on = (range: string) =>
+      parseReleases(
+        feed('1.0.0').replace('<status>', `<core_compatibility>${range}</core_compatibility><status>`),
+      ).core
+    expect(on('^10.3 || ^11.0')).toEqual([10, 11])
+    expect(on('^10 || ~11')).toEqual([10, 11])
+    expect(on('^11.4.8 || ^12')).toEqual([11, 12])
+  })
+
   test('a preview older than the stable release is of no interest', () => {
     expect(parseReleases(feed('1.5.0', '1.5.0-rc1')).preview).toBeNull()
   })
@@ -101,6 +113,7 @@ describe('merge', () => {
     preview: null,
     covered: true,
     branches: ['1.0'],
+    core: [11],
     usage,
   })
   const old: DrupalData = {
@@ -108,11 +121,12 @@ describe('merge', () => {
     majors: [{ major: 11, endOfLife: 'Early December 2028' }],
     projects: { drupal: project('11.5.1', null), ai: project('1.5.4') },
   }
-  const releases = ({ stable, preview, covered, branches }: ProjectData) => ({
+  const releases = ({ stable, preview, covered, branches, core }: ProjectData) => ({
     stable,
     preview,
     covered,
     branches,
+    core,
   })
   const same: Fresh = {
     majors: old.majors,

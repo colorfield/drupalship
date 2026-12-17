@@ -28,6 +28,10 @@ function compare(a: string, b: string): number {
 
 const majorOf = (version: string) => Number(version.split('.')[0])
 
+/** The major versions named in a constraint such as "^10.3 || ^11". */
+const majorsIn = (constraint: string) =>
+  [...constraint.matchAll(/(?:[\^~]|>=)\s*(\d+)/g)].map((match) => Number(match[1]))
+
 export function parseReleases(xml: string): Releases {
   const parser = new XMLParser({
     ignoreAttributes: false,
@@ -44,6 +48,7 @@ export function parseReleases(xml: string): Releases {
     .map((r) => ({
       version: (r.version as string).replace(/^\d+\.x-/, ''),
       date: new Date(Number(r.date) * 1000).toISOString().slice(0, 10),
+      core: majorsIn(String(r.core_compatibility ?? '')),
       covered: (r.security as Record<string, string> | undefined)?.['@covered'] === '1',
     }))
     .sort((a, b) => compare(b.version, a.version))
@@ -57,6 +62,7 @@ export function parseReleases(xml: string): Releases {
     stable: stable ? release(stable) : null,
     preview: newer ? release(preview) : null,
     covered: stable?.covered ?? false,
+    core: (stable ?? preview)?.core ?? [],
     branches: String(project.supported_branches ?? '')
       .split(',')
       .filter(Boolean)
