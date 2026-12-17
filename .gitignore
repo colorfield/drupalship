@@ -1,12 +1,9 @@
-.next
 node_modules
-yarn-error.log
-.pnpm-debug.log
-dist/
-# Theme styles
-packages/nextra-theme-*/style.css
-
+dist
+.astro
 .vercel
+.env*
 .idea/
-.eslintcache
-.env
+.DS_Store
+.superpowers
+.remember

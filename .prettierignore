@@ -1,4 +1,9 @@
-dist/
-.next/
+dist
+.astro
 pnpm-lock.yaml
-.changeset/*.md
+docs
+public
+assets
+src/data/fixtures
+src/data/drupal.json
+vercel.json

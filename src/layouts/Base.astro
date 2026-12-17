@@ -1,0 +1,43 @@
+---
+import '@fontsource-variable/gabarito'
+import '../styles/tokens.css'
+import '../styles/global.css'
+
+interface Props {
+  title: string
+  description: string
+  /** Path of the canonical page, when it is not this one. */
+  canonical?: string
+  noindex?: boolean
+}
+
+const { title, description, canonical, noindex = false } = Astro.props
+const path = (canonical ?? Astro.url.pathname).replace(/(index)?\.html$/, '').replace(/(?<=.)\/$/, '')
+const url = new URL(path, Astro.site).href
+const fullTitle = title === 'Drupalship' ? title : `${title} | Drupalship`
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Drupalship" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={new URL('/og.jpeg', Astro.site).href} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/png" href="/favicon-32x32.png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

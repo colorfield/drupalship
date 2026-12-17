@@ -1,0 +1,57 @@
+:root {
+  color-scheme: light;
+  --paper: #f6faff;
+  --surface: #ffffff;
+  --sky-top: #bfe0ff;
+  --sky-bottom: #eaf5ff;
+  --ink: #14234b;
+  --soft: #4a5b86;
+  --line: #bcd3ee;
+  --blue: #0b5cad;
+  --on-blue: #ffffff;
+  --flame: #ff7a2f;
+  --sun: #ffc93c;
+  --panel: #14234b;
+  --on-panel: #ffffff;
+  --on-panel-soft: #cfdcf7;
+
+  --font: 'Gabarito Variable', system-ui, sans-serif;
+  --page: 72rem;
+  --gutter: clamp(1rem, 4vw, 2.5rem);
+  --radius: 0.75rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --paper: #0d1733;
+    --surface: #182750;
+    --sky-top: #101d44;
+    --sky-bottom: #24407e;
+    --ink: #e6efff;
+    --soft: #aebfe4;
+    --line: #3a5290;
+    --blue: #8cc4ff;
+    --on-blue: #0d1733;
+    --panel: #1d2f61;
+    --on-panel: #ffffff;
+    --on-panel-soft: #cfdcf7;
+  }
+}
+
+/* The same values again, for a visitor who chose the dark mode. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: #0d1733;
+  --surface: #182750;
+  --sky-top: #101d44;
+  --sky-bottom: #24407e;
+  --ink: #e6efff;
+  --soft: #aebfe4;
+  --line: #3a5290;
+  --blue: #8cc4ff;
+  --on-blue: #0d1733;
+  --panel: #1d2f61;
+  --on-panel: #ffffff;
+  --on-panel-soft: #cfdcf7;
+}
