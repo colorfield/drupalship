@@ -1,16 +1,92 @@
 ---
 import GuideList from '../components/GuideList.astro'
 import { ui } from '../i18n/en'
+import { labels } from '../i18n/en.plan'
 import Page from '../layouts/Page.astro'
+import { guideUrl } from '../lib/guides'
+import { publishedGuides } from '../lib/published'
+import FlightPlan from '../plan/FlightPlan'
+
+const guides = (await publishedGuides()).map(({ id, entry }) => ({
+  id,
+  title: entry.data.title,
+  url: guideUrl(id),
+}))
 ---
 
 <Page
-  title="Is Drupal right for your project?"
-  description="Describe your project and get a reasoned opinion on Drupal, with short guides to understand the rest."
+  title={labels.title}
+  description="Describe your project and get an honest opinion on Drupal, with short guides to understand the rest."
+  canonical="/"
 >
-  <div class="wrap">
-    <h1>Is Drupal right for your project?</h1>
+  <div class="band">
+    <div class="wrap">
+      <h1>{labels.title}</h1>
+      <p class="with-plan">{labels.intro}</p>
+      <noscript>
+        <p>
+          Start with <a href="/decide/is-drupal-right-for-me">the signs for and against</a>, or pick a guide
+          below.
+        </p>
+      </noscript>
+      <FlightPlan client:load guides={guides} />
+    </div>
+  </div>
+  <section class="wrap all">
     <h2>{ui.allGuides}</h2>
     <GuideList />
-  </div>
+  </section>
 </Page>
+
+<script>
+  import { labels } from '../i18n/en.plan'
+
+  // Marks the guides of the current plan in the list of all guides.
+  window.addEventListener('planchange', (event) => {
+    const ids = (event as CustomEvent<string[]>).detail
+    document.querySelectorAll<HTMLElement>('[data-guide]').forEach((item) => {
+      item.querySelector('.mark')?.remove()
+      if (!ids.includes(item.dataset.guide!)) return
+      const mark = document.createElement('span')
+      mark.className = 'mark'
+      mark.textContent = labels.inPlan
+      item.append(' ', mark)
+    })
+  })
+</script>
+
+<style>
+  .band {
+    background: linear-gradient(var(--sky-top), var(--sky-bottom));
+    padding-block: 2.25rem 4rem;
+  }
+  .band p {
+    margin: 0.75rem 0 2.25rem;
+    font-size: 1.2rem;
+  }
+  .with-plan {
+    display: none;
+  }
+  :global(.js) .with-plan {
+    display: block;
+  }
+  .all {
+    padding-top: 3.5rem;
+  }
+  .all h2 {
+    margin-bottom: 1.75rem;
+  }
+  :global(.mark) {
+    padding: 0.05rem 0.5rem;
+    border-radius: 0.4rem;
+    background: var(--sun);
+    color: #14234b;
+    font-size: 0.85rem;
+    white-space: nowrap;
+  }
+  @media (max-width: 54rem) {
+    .band {
+      padding-bottom: 0;
+    }
+  }
+</style>

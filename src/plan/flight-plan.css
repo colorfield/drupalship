@@ -1,0 +1,374 @@
+/* Scripts draw the plan; without them the list of guides takes over. */
+.plan {
+  display: none;
+}
+
+.js .plan {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  gap: 2rem clamp(2rem, 5vw, 5rem);
+  align-items: start;
+}
+
+/* Questions */
+
+.plan-form {
+  display: grid;
+  gap: 1.75rem;
+  position: sticky;
+  top: 1.5rem;
+}
+
+.plan-peek {
+  display: none;
+}
+
+.plan fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.plan legend {
+  padding: 0;
+  margin-bottom: 0.6rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.plan-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.plan-chips label {
+  position: relative;
+  cursor: pointer;
+}
+
+.plan-chips input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.plan-chips span {
+  display: block;
+  padding: 0.55rem 0.95rem;
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1.5px var(--line);
+  line-height: 1.3;
+  transition: background-color 0.15s;
+}
+
+.plan-chips label:hover span {
+  box-shadow: inset 0 0 0 1.5px var(--blue);
+}
+
+.plan-chips input:checked + span {
+  background: var(--blue);
+  color: var(--on-blue);
+  box-shadow: none;
+}
+
+.plan-chips input:focus-visible + span {
+  outline: 3px solid var(--flame);
+  outline-offset: 2px;
+}
+
+.plan-hint {
+  margin: 0.6rem 0 0;
+  max-width: 34rem;
+  line-height: 1.45;
+}
+
+/* Opinion */
+
+.plan-result {
+  position: relative;
+}
+
+.plan-panel .plan-example {
+  display: inline-block;
+  margin: 0 0 0.9rem;
+  padding: 0.2rem 0.7rem;
+  border-radius: 0.5rem;
+  background: var(--sun);
+  color: #14234b;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.plan-panel {
+  position: relative;
+  padding: 1.5rem clamp(1.25rem, 3vw, 2rem) 1.75rem;
+  border-radius: 0 0 1.25rem 1.25rem;
+  background: var(--panel);
+  color: var(--on-panel);
+  line-height: 1.5;
+}
+
+.plan-panel h2 {
+  font-size: clamp(1.5rem, 1.3rem + 0.9vw, 1.9rem);
+}
+
+.plan-panel p {
+  margin: 0.6rem 0 0;
+}
+
+.plan-panel h3 {
+  margin-top: 1.35rem;
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+}
+
+.plan-panel ul {
+  margin: 0.4rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--on-panel-soft);
+}
+
+.plan-panel ul li {
+  position: relative;
+  padding: 0.2rem 0 0.2rem 1.4rem;
+}
+
+/* A drop, the shape of the ship. */
+.plan-panel ul li::before {
+  content: '';
+  position: absolute;
+  left: 0.15rem;
+  top: 0.7rem;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 0 50% 50% 50%;
+  rotate: 45deg;
+  background: var(--flame);
+}
+
+.plan-panel .plan-gains li::before {
+  background: var(--sun);
+}
+
+.plan-panel .plan-also {
+  margin-top: 1rem;
+  color: var(--on-panel-soft);
+}
+
+.plan-panel .plan-also + .plan-also {
+  margin-top: 0.5rem;
+}
+
+.plan-lift {
+  margin-top: 1.1rem;
+  padding: 0.7rem 1.6rem;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--sun);
+  color: #14234b;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.plan-lift:hover {
+  background: #ffd76b;
+}
+
+.plan-next {
+  margin-top: 1.25rem;
+  padding: 0.25rem 1.1rem 0.9rem;
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--on-panel) 10%, transparent);
+}
+
+.plan-panel .plan-next h3 {
+  margin-top: 0.7rem;
+}
+
+.plan-next h3:focus {
+  outline: none;
+}
+
+.plan-next ol {
+  margin: 0.5rem 0 0;
+  padding-left: 1.4rem;
+  font-size: 1.1rem;
+}
+
+.plan-next li {
+  padding: 0.25rem 0 0.25rem 0.25rem;
+}
+
+.plan-next li::marker {
+  color: var(--sun);
+  font-weight: 700;
+}
+
+.plan-next a {
+  color: var(--on-panel);
+}
+
+/* Scene */
+
+.ship {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: -1px;
+  overflow: hidden;
+}
+
+.ship-moon {
+  fill: #fff;
+}
+
+.ship-stars {
+  fill: #fff;
+  opacity: 0;
+}
+
+.ship-hill-far {
+  fill: #7fb2e5;
+}
+
+.ship-hill {
+  fill: var(--panel);
+}
+
+.ship-dash {
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-dasharray: 3 6;
+}
+
+.ship-size {
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+.ship .part {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.3s,
+    transform 0.4s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+.ship .part.on {
+  opacity: 1;
+  transform: none;
+}
+
+.ship-companion {
+  animation: companion 3.2s ease-in-out infinite;
+}
+
+@keyframes companion {
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.ship-launching {
+  animation: launch 1.6s both;
+}
+
+.ship-launching .ship-flame {
+  transform-origin: 200px 218px;
+  animation: flame 0.12s linear infinite alternate;
+}
+
+@keyframes launch {
+  0% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.4);
+  }
+  12% {
+    transform: translateY(4px);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.4);
+  }
+  55% {
+    transform: translateY(-330px);
+    opacity: 1;
+  }
+  56% {
+    transform: translateY(-330px);
+    animation-timing-function: cubic-bezier(0.1, 0.7, 0.3, 1);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes flame {
+  from {
+    transform: scaleY(1.5);
+  }
+  to {
+    transform: scaleY(2.1);
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .ship-stars {
+    opacity: 0.9;
+  }
+  :root:not([data-theme='light']) .ship-hill-far {
+    fill: #34589f;
+  }
+  :root:not([data-theme='light']) .ship-moon {
+    fill: #ffe9ad;
+  }
+}
+
+:root[data-theme='dark'] .ship-stars {
+  opacity: 0.9;
+}
+
+:root[data-theme='dark'] .ship-hill-far {
+  fill: #34589f;
+}
+
+:root[data-theme='dark'] .ship-moon {
+  fill: #ffe9ad;
+}
+
+@media (max-width: 54rem) {
+  .js .plan {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .plan-form {
+    position: static;
+  }
+  .plan-peek {
+    display: block;
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    margin-inline: calc(-1 * var(--gutter));
+    padding: 0.7rem var(--gutter);
+    background: var(--panel);
+    color: var(--on-panel-soft);
+  }
+  .plan-peek strong {
+    display: block;
+    color: var(--on-panel);
+    font-size: 1.1rem;
+    line-height: 1.25;
+  }
+  .plan-result {
+    margin-inline: calc(-1 * var(--gutter));
+  }
+  .plan-panel {
+    border-radius: 0;
+    padding-inline: var(--gutter);
+  }
+  .ship {
+    max-height: 19rem;
+  }
+}
