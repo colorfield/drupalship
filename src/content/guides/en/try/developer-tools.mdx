@@ -1,0 +1,117 @@
+---
+title: Which tools do Drupal developers use?
+menu: Developer tools
+short: DDEV to run it, Composer to install, Drush to operate, and PHPStan with Coder to check. All of them are open source.
+roles: [build]
+sources:
+  - label: DDEV
+    url: https://docs.ddev.com/en/stable/
+  - label: Step debugging in DDEV
+    url: https://docs.ddev.com/en/stable/users/debugging-profiling/step-debugging/
+  - label: Drush
+    url: https://www.drush.org
+  - label: PHPStan for Drupal
+    url: https://github.com/mglaman/phpstan-drupal
+  - label: Coder
+    url: https://www.drupal.org/project/coder
+  - label: Patches with Composer
+    url: https://www.drupal.org/docs/develop/using-composer/manage-dependencies
+  - label: Editors and IDEs
+    url: https://www.drupal.org/docs/develop/development-tools/editors-and-ides
+related:
+  - try/development-concepts
+  - try/try-drupal
+  - ai/building-with-ai
+projects: [drupal]
+checked: 2026-12-18
+---
+
+<div class="table">
+
+| Tool     | What it is for                            |
+| -------- | ----------------------------------------- |
+| DDEV     | Run the site locally, in containers       |
+| Composer | Install and update Drupal and its modules |
+| Drush    | Operate the site from the command line    |
+| PHPStan  | Find errors without running the code      |
+| Coder    | Check and fix the coding standard         |
+| Xdebug   | Stop on a line and look at the values     |
+
+</div>
+
+## The commands of a normal day
+
+```sh
+ddev start
+ddev composer install
+ddev drush updatedb
+ddev drush config:import
+ddev drush cache:rebuild
+```
+
+Run them after each `git pull`, and your site matches the code. `ddev drush user:login` gives you a link to sign in without a password.
+
+## Drush and Drupal go together
+
+Each version of Drush supports certain versions of Drupal. Ask Composer for `drush/drush` without a version number, and it picks the right one for Drupal 11.
+
+On Drupal 12, neither the stable release nor the candidate installed when we checked, only the development branch of Drush 14. Core 12 now has a command of its own for the basics:
+
+```sh
+vendor/bin/dr ex:install some_module
+vendor/bin/dr recipe:apply recipes/some_recipe
+vendor/bin/dr cache:rebuild
+```
+
+It does not export configuration or run database updates. If your work depends on Drush, start on Drupal 11.
+
+## Check your code
+
+```sh
+ddev composer require --dev drupal/core-dev
+ddev exec phpcs --standard=Drupal,DrupalPractice web/modules/custom
+ddev exec phpstan analyze web/modules/custom
+```
+
+`drupal/core-dev` brings PHPUnit, Coder and PHPStan with its Drupal extension, in versions that suit your core. `phpcbf` fixes most formatting errors by itself.
+
+Run the same commands in your continuous integration, with `composer audit`.
+
+## Debug
+
+```sh
+ddev xdebug on
+```
+
+Turn it off afterwards, since it slows every page down. To see which template displays an element, turn on Twig debugging under Configuration, Development, Development settings. The names appear as comments in the HTML.
+
+## Choose an editor
+
+Any editor with PHP support will do. Two open source options:
+
+- **VSCodium**, with extensions for PHP, Twig and Xdebug
+- **Neovim** or **Vim**, with a PHP language server
+
+drupal.org describes the settings for several editors.
+
+## Apply a patch
+
+A fix often exists in an issue before it is released. Composer can apply it for you each time it installs the module:
+
+```sh
+ddev composer require cweagans/composer-patches:~2.0
+```
+
+Download the patch into your repository, and name it in `composer.json`:
+
+```json
+"extra": {
+  "patches": {
+    "drupal/some_module": {
+      "Short reason, with the issue number": "patches/some_module-fix.patch"
+    }
+  }
+}
+```
+
+Do not link to the file on drupal.org: it can change after you have read it. Remove the patch once the fix is released.

@@ -60,6 +60,8 @@ drush recipe ../recipes/some_recipe
 drush cache:rebuild
 ```
 
+Core can also do it without Drush, with `php core/scripts/drupal recipe` and the path of the recipe.
+
 Once a recipe is applied, Drupal does not depend on it. You change the configuration like any other, and a newer version of the recipe does nothing to your site. There is no command to undo it.
 
 On an existing site, apply it to a copy first. Configuration that already exists under the same name can conflict. Then export, read the difference and commit.

@@ -1,0 +1,105 @@
+---
+title: What should I know before writing code?
+menu: Development concepts
+short: First, that you may not need to. Then five ideas go a long way, which are services, plugins, hooks, configuration and render arrays.
+roles: [build]
+sources:
+  - label: Creating modules
+    url: https://www.drupal.org/docs/creating-modules
+  - label: Hooks as classes
+    url: https://www.drupal.org/node/3442349
+  - label: Plugin API
+    url: https://www.drupal.org/docs/drupal-apis/plugin-api
+  - label: Configuration management
+    url: https://www.drupal.org/docs/administering-a-drupal-site/configuration-management
+  - label: Single-directory components
+    url: https://www.drupal.org/docs/develop/theming-drupal/using-single-directory-components
+  - label: Examples for Developers
+    url: https://www.drupal.org/project/examples
+related:
+  - try/developer-tools
+  - understand/how-drupal-fits-together
+  - try/going-further
+projects: [drupal]
+checked: 2026-12-18
+---
+
+## Look before you write
+
+In this order: a setting in core, a [contributed module](/understand/modules-and-project-browser), ECA for a simple automation, then your own module. Code you write is code you maintain. A fix offered to an existing module is maintained by more people than you.
+
+## A module is a folder
+
+Put it in `web/modules/custom`, with one required file:
+
+```yaml
+# my_module.info.yml
+name: My module
+type: module
+core_version_requirement: ^11.3 || ^12
+```
+
+PHP classes go in `src`, in the namespace `Drupal\my_module`.
+
+## Hooks: react to Drupal
+
+```php
+namespace Drupal\my_module\Hook;
+
+use Drupal\Core\Hook\Attribute\Hook;
+use Drupal\node\NodeInterface;
+
+class NodeHooks {
+
+  #[Hook('node_presave')]
+  public function presave(NodeInterface $node): void {
+    // Runs before each node is saved.
+  }
+
+}
+```
+
+The class is registered as a service without further setup. Many tutorials still show functions in a `.module` file, the older way.
+
+## Services: ask for what you need
+
+A service does one job, such as sending mail or loading entities. Ask for it in the constructor of your class, and let the container provide it. Avoid `\Drupal::service()` inside classes: it hides what the class depends on and makes it hard to test.
+
+## Plugins: one more of a kind
+
+A block, a field formatter, a queue worker: each is a plugin. You write a class in the expected folder, with an attribute that describes it, and Drupal finds it. Older code uses annotations in comments instead.
+
+## Events: the Symfony way
+
+Use an event subscriber to act on requests and responses, or on events that modules announce. For content, hooks remain the usual choice.
+
+## Configuration: settings that travel
+
+Whatever an administrator sets and you want to deploy is configuration. Describe yours in a schema file. Use the State API for values that belong to one site only, such as the time of the last import.
+
+## Render arrays and cache
+
+Return a render array, not HTML. It carries the cache information:
+
+```php
+return [
+  '#theme' => 'my_list',
+  '#items' => $items,
+  '#cache' => [
+    'tags' => ['node_list:event'],
+    'contexts' => ['languages'],
+  ],
+];
+```
+
+**Tags** say what the output depends on, **contexts** say what makes it vary. Forgetting one is the most common cause of a page that does not update.
+
+## Themes: Twig and components
+
+A theme overrides templates and provides single-directory components, each with its Twig, CSS and description in one folder. [Canvas](/understand/canvas) can use the same components. Keep logic out of templates: prepare the data in PHP.
+
+## Learn by doing
+
+- [Creating modules](https://www.drupal.org/docs/creating-modules), the official tutorial
+- [Examples for Developers](https://www.drupal.org/project/examples), small working modules to read and change
+- [Drupal at your Fingertips](https://selwynpolit.github.io/d9book/), short answers with code

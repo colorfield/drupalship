@@ -1,0 +1,100 @@
+---
+title: How do I try Drupal?
+menu: Try Drupal
+short: Start with the online demo of Drupal CMS. There is nothing to install, and it is free for 30 days. To keep your work, install Drupal on your computer.
+sources:
+  - label: Drupal CMS demo
+    url: https://www.drupal.org/drupal-cms/demo
+  - label: Drupal CMS launcher
+    url: https://www.drupal.org/drupal-cms/trial/download
+  - label: Installing Drupal CMS
+    url: https://project.pages.drupalcode.org/drupal_cms/get-started/install/
+  - label: DDEV quickstart
+    url: https://docs.ddev.com/en/stable/users/quickstart/
+  - label: Installing Drupal
+    url: https://www.drupal.org/docs/getting-started/installing-drupal
+related:
+  - decide/drupal-cms-or-core
+  - understand/how-drupal-fits-together
+  - try/developer-tools
+projects: [drupal, cms]
+checked: 2026-12-18
+---
+
+The [demo page on drupal.org](https://www.drupal.org/drupal-cms/demo) leads to Drupal Forge, which hosts the test sites. You answer a small sum, press "Express Launch", and get a Drupal CMS site of your own. It is temporary, so do not put anything there that you want to keep.
+
+<Reading for="decide">
+
+### What to look at in 30 minutes
+
+1. **Create a page (10 minutes).** Use a real text and a real image of yours. Compose it in Canvas, then change your mind about the order.
+2. **Create structured content (5 minutes).** Add an event or a news item. Notice the separate fields, and where the item shows up in lists.
+3. **Look at the roles (5 minutes).** In the administration, find who may write and who may publish.
+4. **Look for a feature (5 minutes).** Open Project Browser and search for something you need.
+5. **Ask someone else (5 minutes).** Let a colleague who will write on the site change a sentence, without helping.
+
+### What to note
+
+- What you found without searching, and what you did not
+- The words your colleagues did not understand
+- What was missing, and whether it is a setting, a module or a custom development
+
+### What the demo does not show
+
+Your own content model, your design, or the speed of your future site. It shows how it feels to work with Drupal every day, and that is what your team will live with.
+
+### To keep your work
+
+The Drupal CMS launcher is an application for macOS, Windows and Linux. It runs a site on your computer, without a command line.
+
+</Reading>
+
+<Reading for="build">
+
+### Install it with DDEV
+
+[DDEV](https://docs.ddev.com/en/stable/users/install/) runs Drupal in containers, with the right versions of PHP and of the database.
+
+**Drupal CMS:**
+
+```sh
+mkdir my-site && cd my-site
+ddev config --project-type=drupal11 --docroot=web
+ddev start
+ddev composer create-project drupal/cms
+ddev launch
+```
+
+**Drupal core:**
+
+```sh
+mkdir my-site && cd my-site
+ddev config --project-type=drupal12 --docroot=web
+ddev start
+ddev composer create-project drupal/recommended-project
+ddev launch
+```
+
+The browser opens the installer. For core, choose the demonstration profile, Umami, to get a site with content in two languages.
+
+Use `drupal11` and `"drupal/recommended-project:^11"` if the modules or tools you need are not ready for Drupal 12.
+
+### What to try in an hour
+
+1. Create a content type with a date, an image and a reference to another type.
+2. List it with Views, sorted by date.
+3. Turn on JSON:API and open `/jsonapi` in your browser.
+4. Run `ddev drush config:export` and read the files. Drupal CMS includes Drush. With core, add it first, and use Drupal 11 for now: [Drush is not ready for Drupal 12](/try/developer-tools).
+5. Change a setting, export again, and look at the difference in Git.
+
+The last step shows best how Drupal differs from other tools: what you clicked is now a change you can review.
+
+### Start again
+
+```sh
+ddev delete --omit-snapshot
+```
+
+This removes the database. Delete the folder as well, and nothing is left.
+
+</Reading>
