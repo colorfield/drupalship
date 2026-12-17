@@ -1,0 +1,20 @@
+---
+import { project } from '../data/drupal'
+
+interface Props {
+  of: string
+}
+const { of } = Astro.props
+const { stable, preview } = project(of)
+const release = stable ?? preview
+if (!release) throw new Error(`${of} has no release`)
+---
+
+<span class="version">{release.version}</span>
+
+<style>
+  .version {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+</style>

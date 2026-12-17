@@ -1,0 +1,160 @@
+{
+  "updated": "2026-12-17",
+  "majors": [
+    {
+      "major": 10,
+      "endOfLife": "December 11, 2026"
+    },
+    {
+      "major": 11,
+      "endOfLife": "Early December 2028"
+    },
+    {
+      "major": 12,
+      "endOfLife": "Early December 2030"
+    }
+  ],
+  "projects": {
+    "drupal": {
+      "stable": {
+        "version": "12.0.1",
+        "date": "2026-12-16"
+      },
+      "preview": null,
+      "covered": true,
+      "branches": [
+        "10.6",
+        "11.4",
+        "11.5",
+        "12.0"
+      ],
+      "usage": 750000
+    },
+    "cms": {
+      "stable": {
+        "version": "2.3.1",
+        "date": "2026-12-15"
+      },
+      "preview": null,
+      "covered": true,
+      "branches": [
+        "2.3"
+      ],
+      "usage": 3
+    },
+    "canvas": {
+      "stable": {
+        "version": "1.14.2",
+        "date": "2026-12-16"
+      },
+      "preview": null,
+      "covered": true,
+      "branches": [
+        "1.12",
+        "1.13",
+        "1.14"
+      ],
+      "usage": 41000
+    },
+    "project_browser": {
+      "stable": {
+        "version": "2.1.6",
+        "date": "2026-11-06"
+      },
+      "preview": null,
+      "covered": true,
+      "branches": [
+        "2.0",
+        "2.1"
+      ],
+      "usage": 19000
+    },
+    "ai": {
+      "stable": {
+        "version": "1.5.4",
+        "date": "2026-12-16"
+      },
+      "preview": {
+        "version": "1.6.0-rc1",
+        "date": "2026-12-14"
+      },
+      "covered": true,
+      "branches": [
+        "1.4",
+        "1.5",
+        "1.6",
+        "2.0"
+      ],
+      "usage": 24000
+    },
+    "ai_agents": {
+      "stable": {
+        "version": "1.3.6",
+        "date": "2026-12-03"
+      },
+      "preview": {
+        "version": "1.4.0-rc1",
+        "date": "2026-12-14"
+      },
+      "covered": true,
+      "branches": [
+        "1.2",
+        "1.3",
+        "1.4"
+      ],
+      "usage": 11000
+    },
+    "ai_context": {
+      "stable": {
+        "version": "1.0.0",
+        "date": "2026-12-04"
+      },
+      "preview": null,
+      "covered": true,
+      "branches": [
+        "1.0"
+      ],
+      "usage": 1000
+    },
+    "mcp_server": {
+      "stable": null,
+      "preview": {
+        "version": "2.0.0-beta8",
+        "date": "2026-12-09"
+      },
+      "covered": false,
+      "branches": [
+        "2.0"
+      ],
+      "usage": 3300
+    },
+    "commerce": {
+      "stable": {
+        "version": "3.4.0",
+        "date": "2026-12-03"
+      },
+      "preview": null,
+      "covered": true,
+      "branches": [
+        "3.3",
+        "3.4",
+        "2"
+      ],
+      "usage": 42000
+    },
+    "graphql": {
+      "stable": {
+        "version": "5.3.0",
+        "date": "2026-12-16"
+      },
+      "preview": null,
+      "covered": true,
+      "branches": [
+        "5.3",
+        "3",
+        "4"
+      ],
+      "usage": 7700
+    }
+  }
+}

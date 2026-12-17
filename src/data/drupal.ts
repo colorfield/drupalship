@@ -1,0 +1,50 @@
+import raw from './drupal.json'
+
+export interface Release {
+  version: string
+  /** Day of the release, UTC. */
+  date: string
+}
+
+export interface ProjectData {
+  stable: Release | null
+  /** A newer alpha, beta or release candidate. */
+  preview: Release | null
+  /** Whether the stable release is covered by the Drupal security policy. */
+  covered: boolean
+  branches: string[]
+  /** Sites using it, rounded. */
+  usage: number | null
+}
+
+/** Written by scripts/refresh-data.ts, never by hand. */
+export interface DrupalData {
+  updated: string
+  /** End of life in the words of the release schedule. */
+  majors: { major: number; endOfLife: string }[]
+  projects: Record<string, ProjectData>
+}
+
+export type Level = 'stable' | 'testing' | 'announced'
+
+export const drupalData: DrupalData = raw
+
+export function project(name: string): ProjectData {
+  const found = drupalData.projects[name]
+  if (!found)
+    throw new Error(`No data for the project "${name}": add it to a guide and run pnpm data:refresh`)
+  return found
+}
+
+export function maturityOf({ stable, preview, covered }: ProjectData): Level {
+  if (stable && covered) return 'stable'
+  return stable || preview ? 'testing' : 'announced'
+}
+
+export const maturity = (name: string): Level => maturityOf(project(name))
+
+export function endOfLife(major: number): string {
+  const found = drupalData.majors.find((m) => m.major === major)
+  if (!found) throw new Error(`No end of life for Drupal ${major}`)
+  return found.endOfLife
+}

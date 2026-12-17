@@ -1,5 +1,6 @@
 ---
-import { ui } from '../i18n/en'
+import { drupalData } from '../data/drupal'
+import { formatDate, ui } from '../i18n/en'
 ---
 
 <footer>
@@ -22,9 +23,7 @@ import { ui } from '../i18n/en'
         </li>
       </ul>
     </nav>
-    <p>
-      <slot />
-    </p>
+    <p>{ui.updated(formatDate(new Date(drupalData.updated)))}</p>
   </div>
 </footer>
 

@@ -33,6 +33,8 @@ export const ui = {
   related: 'Read next',
   checked: 'Last checked on',
   developersOnly: 'Written for developers',
+  updated: (date: string) => `Figures from drupal.org, updated on ${date}`,
+  maturity: { stable: 'Stable', testing: 'In testing', announced: 'Announced' },
   allGuides: 'All guides',
   footerNav: 'About this site',
   about: 'About',

@@ -16,7 +16,8 @@
     "test": "vitest run --exclude tests/dist.test.ts",
     "test:dist": "vitest run tests/dist.test.ts",
     "lint": "eslint .",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "data:refresh": "tsx scripts/refresh-data.ts"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.2.0",

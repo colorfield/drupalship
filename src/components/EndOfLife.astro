@@ -1,0 +1,11 @@
+---
+import { endOfLife } from '../data/drupal'
+
+interface Props {
+  major: number
+}
+// "Early December 2028" reads better inside a sentence without its capital.
+const text = endOfLife(Astro.props.major).replace(/^(Early|Mid|Late)\b/, (word) => word.toLowerCase())
+---
+
+{text}
