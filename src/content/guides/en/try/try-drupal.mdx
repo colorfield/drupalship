@@ -75,17 +75,18 @@ ddev composer create-project drupal/recommended-project
 ddev launch
 ```
 
-The browser opens the installer. For core, choose the demonstration profile, Umami, to get a site with content in two languages.
+The browser opens the installer. Drupal CMS asks for a name, a site template and an account: begin with the template called Starter. Drupal 12 installs an empty site with the usual features.
 
-Use `drupal11` and `"drupal/recommended-project:^11"` if the modules or tools you need are not ready for Drupal 12.
+Use `drupal11` and `"drupal/recommended-project:^11"` if the modules or tools you need are not ready for Drupal 12. Its installer also offers Umami, a demonstration site with content in two languages.
 
 ### What to try in an hour
 
 1. Create a content type with a date, an image and a reference to another type.
 2. List it with Views, sorted by date.
 3. Turn on JSON:API and open `/jsonapi` in your browser.
-4. Run `ddev drush config:export` and read the files. Drupal CMS includes Drush. With core, add it first, and use Drupal 11 for now: [Drush is not ready for Drupal 12](/try/developer-tools).
-5. Change a setting, export again, and look at the difference in Git.
+4. Add `$settings['config_sync_directory'] = '../config/sync';` to `web/sites/default/settings.php`, so that the configuration lands outside the uploaded files, in a folder you can commit.
+5. Run `ddev drush config:export`, read the files and commit them. Drupal CMS includes Drush. With core, add it first, and use Drupal 11 for now: [Drush is not ready for Drupal 12](/try/developer-tools).
+6. Change a setting, export again, and look at the difference in Git.
 
 The last step shows best how Drupal differs from other tools: what you clicked is now a change you can review.
 

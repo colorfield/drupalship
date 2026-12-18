@@ -58,22 +58,22 @@ Each version of Drush supports certain versions of Drupal. Ask Composer for `dru
 On Drupal 12, neither the stable release nor the candidate installed when we checked, only the development branch of Drush 14. Core 12 now has a command of its own for the basics:
 
 ```sh
-vendor/bin/dr ex:install some_module
-vendor/bin/dr recipe:apply recipes/some_recipe
-vendor/bin/dr cache:rebuild
+ddev exec vendor/bin/dr ex:install some_module
+ddev exec vendor/bin/dr recipe:apply ../recipes/some_recipe
+ddev exec vendor/bin/dr cache:rebuild
 ```
 
-It does not export configuration or run database updates. If your work depends on Drush, start on Drupal 11.
+The path of a recipe starts from the web root. The command does not export configuration or run database updates. If your work depends on Drush, start on Drupal 11.
 
 ## Check your code
 
 ```sh
-ddev composer require --dev drupal/core-dev
+ddev composer require --dev drupal/core-dev --update-with-all-dependencies
 ddev exec phpcs --standard=Drupal,DrupalPractice web/modules/custom
 ddev exec phpstan analyze web/modules/custom
 ```
 
-`drupal/core-dev` brings PHPUnit, Coder and PHPStan with its Drupal extension, in versions that suit your core. `phpcbf` fixes most formatting errors by itself.
+`drupal/core-dev` brings PHPUnit, Coder and PHPStan with its Drupal extension, in versions that suit your core. On Drupal CMS, Composer asks whether you trust two plugins that these tools need. `phpcbf` fixes most formatting errors by itself.
 
 Run the same commands in your continuous integration, with `composer audit`.
 
@@ -114,4 +114,11 @@ Download the patch into your repository, and name it in `composer.json`:
 }
 ```
 
-Do not link to the file on drupal.org: it can change after you have read it. Remove the patch once the fix is released.
+Then apply it:
+
+```sh
+ddev composer patches-relock
+ddev composer patches-repatch
+```
+
+Commit `patches.lock.json` with the rest. Do not link to the file on drupal.org: it can change after you have read it. Remove the patch once the fix is released.

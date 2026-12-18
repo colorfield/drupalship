@@ -79,6 +79,11 @@ code {
   font-size: 0.92em;
 }
 
+/* A long setting or command in a sentence breaks rather than widening the page. */
+:not(pre) > code {
+  overflow-wrap: break-word;
+}
+
 .wrap {
   width: 100%;
   max-width: calc(var(--page) + 2 * var(--gutter));
