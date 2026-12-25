@@ -29,6 +29,12 @@ Type French with ordinary spaces and apostrophes, then run `pnpm french`.
 
 `src/redirects.ts` lists where the pages of the former sites went. After a change, run `pnpm redirects`.
 
+## Statistics
+
+`src/lib/plausible.ts` counts the pages seen in a [Plausible](https://plausible.io) of our own, on the real site only:
+neither previews nor local servers are counted. It also counts the plans completed, and the guides opened from them.
+The choices of a plan are in the address of the page, so they are taken out before anything is sent.
+
 ## The ship
 
 The ship of the home page is a real model, built in [Blender](https://www.blender.org) by the scripts of

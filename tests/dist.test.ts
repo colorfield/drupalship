@@ -36,6 +36,14 @@ test.each(pages)('$file loads nothing from another host', ({ root }) => {
   expect(loaded.filter((url) => hostOf(url) && !ALLOWED_HOSTS.includes(hostOf(url)!))).toEqual([])
 })
 
+test.each(pages)('$file is counted by Plausible', ({ root }) => {
+  const scripts = root.querySelectorAll('script[type=module]').map((e) => {
+    const src = e.getAttribute('src')
+    return src ? readFileSync(join(DIST, src), 'utf8') : e.text
+  })
+  expect(scripts.filter((code) => code.includes('https://plausible.colorfield.dev/js/'))).toHaveLength(1)
+})
+
 test('no stylesheet loads anything from another host', () => {
   const css = readdirSync(DIST, { recursive: true, encoding: 'utf8' }).filter((f) => f.endsWith('.css'))
   for (const file of css)

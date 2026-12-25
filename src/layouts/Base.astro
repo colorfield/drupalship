@@ -87,5 +87,9 @@ const fullTitle = title === 'Drupalship' ? title : `${title} | Drupalship`
   </head>
   <body>
     <slot />
+    <script>
+      import { count } from '../lib/plausible'
+      count(window)
+    </script>
   </body>
 </html>
