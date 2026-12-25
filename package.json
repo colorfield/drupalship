@@ -18,6 +18,7 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "french": "tsx scripts/french.ts",
+    "redirects": "tsx scripts/write-vercel-json.ts",
     "data:refresh": "tsx scripts/refresh-data.ts",
     "pictures": "tsx scripts/pictures.ts"
   },

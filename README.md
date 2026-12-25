@@ -10,6 +10,7 @@ pnpm test           # unit tests and checks on the guides
 pnpm build          # writes dist/
 pnpm test:dist      # checks on the built site
 pnpm french         # no-break spaces and apostrophes of the French texts
+pnpm redirects      # writes the redirects in vercel.json
 pnpm data:refresh   # versions, usage and end of life from drupal.org
 ```
 
@@ -23,6 +24,10 @@ there, then its translation in `src/content/guides/fr`. The tests compare the tw
 piece of code, a title or the date of the last check differs. The other texts are in `src/i18n`, side by side.
 
 Type French with ordinary spaces and apostrophes, then run `pnpm french`.
+
+## Former addresses
+
+`src/redirects.ts` lists where the pages of the former sites went. After a change, run `pnpm redirects`.
 
 ## The ship
 
