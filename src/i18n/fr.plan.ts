@@ -32,7 +32,6 @@ export const labels: typeof en.labels = {
   liftOff: 'Décollage',
   readNext: 'À lire ensuite',
   seeOpinion: 'Voir pourquoi',
-  inPlan: 'dans votre plan',
   inText: {
     size: { few: 'quelques pages', editorial: 'un site éditorial', platform: 'une plateforme' },
     needs: {

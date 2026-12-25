@@ -40,27 +40,11 @@ const guides = (await publishedGuides(locale)).map(({ id, entry }) => ({
       <FlightPlan client:load locale={locale} guides={guides} />
     </div>
   </div>
-  <section class="wrap all" data-mark={labels.inPlan}>
+  <section class="wrap all">
     <h2>{ui.allGuides}</h2>
     <GuideList />
   </section>
 </Page>
-
-<script>
-  // Marks the guides of the current plan in the list of all guides.
-  window.addEventListener('planchange', (event) => {
-    const ids = (event as CustomEvent<string[]>).detail
-    const words = document.querySelector<HTMLElement>('[data-mark]')!.dataset.mark!
-    document.querySelectorAll<HTMLElement>('[data-guide]').forEach((item) => {
-      item.querySelector('.mark')?.remove()
-      if (!ids.includes(item.dataset.guide!)) return
-      const mark = document.createElement('span')
-      mark.className = 'mark'
-      mark.textContent = words
-      item.append(' ', mark)
-    })
-  })
-</script>
 
 <style>
   .band {
@@ -115,13 +99,5 @@ const guides = (await publishedGuides(locale)).map(({ id, entry }) => ({
       background: var(--sky-top);
       transition: background-color 0.6s;
     }
-  }
-  :global(.mark) {
-    padding: 0.05rem 0.5rem;
-    border-radius: var(--radius);
-    background: var(--paint-sun);
-    color: var(--on-paint);
-    font-size: 0.85rem;
-    white-space: nowrap;
   }
 </style>

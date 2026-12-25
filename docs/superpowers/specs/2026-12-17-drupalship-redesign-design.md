@@ -123,7 +123,7 @@ The fourth alternative, an application framework such as Laravel, cannot be dedu
 
 - The plan is stored in the URL (`/?size=editorial&needs=languages,ai&start=ready&from=scratch&role=decide`). It can be shared, bookmarked and reloaded. Unknown values are ignored.
 - A "Lift off" button launches the ship and reveals the reading list *(my call)*. The opinion itself is always visible and never waits for the animation.
-- Below the plan, all 19 guides are listed by section, and those in the plan are marked *(my call)*.
+- Below the plan, all 19 guides are listed by section. Those in the plan were marked at first; the owner had the label removed on 2026-12-25.
 - Without JavaScript the page shows the list of guides and a link to `/decide/is-drupal-right-for-me`.
 
 The rules live in one pure module, separate from the interface, with a test for each row of the table and for the priority between rows.

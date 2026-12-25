@@ -24,6 +24,10 @@ And on the second:
 
 - all the type looks alike: the titles should stand out, in a pale blue on dark and in a deep blue on light.
 
+And later:
+
+- the label "in your plan", beside some guides of the home page, makes one think of a pricing plan. It is gone.
+
 ## Idea
 
 **The page is made of the same matter as the ship.** By day, the painted hull: white panels, thin seams, blue paint. By night, its dark deck and lit windows. Every page starts in the sky where the ship flies.
@@ -45,7 +49,7 @@ And on the second:
 | Arrow | On a link that nothing else gives away: up to another site, or ahead in this one |
 | Choices side by side | One outline, round at both ends, filled where the choice is |
 | Header | It stays at the top, as a pane of glass that comes with the scroll. On a phone, only the menu stays |
-| Yellow | What is lit: a ticked box, a number, "in your plan" |
+| Yellow | What is lit: a ticked box, a number |
 | Orange | The focus, and the one button that leads on |
 | Stripes | The livery of the ship, on the corner of one dark panel per page |
 | Panels | A thin seam and one corner cut off. No shadow |

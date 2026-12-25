@@ -44,11 +44,6 @@ export default function FlightPlan({ locale, guides }: Props) {
   const gained = gainsFor(plan, role)
   const notes = useMemo(() => notesFor(plan, role), [notesFor, plan, role])
   const reading = readingList(plan, role).flatMap((id) => guides.filter((guide) => guide.id === id))
-  const readingIds = reading.map((guide) => guide.id).join()
-
-  useEffect(() => {
-    tell('planchange', readingIds.split(','))
-  }, [readingIds])
 
   useEffect(() => {
     if (lifted) listTitle.current?.focus({ preventScroll: true })

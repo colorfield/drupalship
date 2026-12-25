@@ -19,7 +19,7 @@ const guides = await publishedGuides(locale)
         {guides
           .filter((g) => g.section === id)
           .map((g) => (
-            <li data-guide={g.id}>
+            <li>
               <a href={guideUrl(g.id, locale)}>{g.entry.data.title}</a>
             </li>
           ))}

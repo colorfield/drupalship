@@ -47,7 +47,6 @@ export const labels = {
   liftOff: 'Lift off',
   readNext: 'Read next',
   seeOpinion: 'See why',
-  inPlan: 'in your plan',
   inText: {
     size: { few: 'a few pages', editorial: 'an editorial site', platform: 'a platform' } satisfies Record<
       Size,
