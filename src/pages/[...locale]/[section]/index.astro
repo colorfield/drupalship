@@ -1,20 +1,24 @@
 ---
-import Band from '../../components/Band.astro'
-import { sections } from '../../i18n/en'
-import Page from '../../layouts/Page.astro'
-import { guideUrl, SECTIONS, type Section } from '../../lib/guides'
-import { publishedGuides } from '../../lib/published'
+import Band from '../../../components/Band.astro'
+import { texts } from '../../../i18n'
+import { LOCALE_PARAMS } from '../../../i18n/locale'
+import Page from '../../../layouts/Page.astro'
+import { guideUrl, SECTIONS, type Section } from '../../../lib/guides'
+import { publishedGuides } from '../../../lib/published'
 
 export function getStaticPaths() {
-  return SECTIONS.map((section) => ({ params: { section } }))
+  return LOCALE_PARAMS.flatMap(({ param }) =>
+    SECTIONS.map((section) => ({ params: { locale: param, section } })),
+  )
 }
 
+const { locale, sections } = texts(Astro.url)
 const section = Astro.params.section as Section
 const { name, intro } = sections[section]
-const guides = (await publishedGuides()).filter((g) => g.section === section)
+const guides = (await publishedGuides(locale)).filter((g) => g.section === section)
 ---
 
-<Page title={name} description={intro} canonical={`/${section}`} section={section}>
+<Page title={name} description={intro} section={section}>
   <Band of={section}>
     <h1>{name}</h1>
     <p>{intro}</p>
@@ -23,7 +27,7 @@ const guides = (await publishedGuides()).filter((g) => g.section === section)
     {guides.map(({ id, entry }) => (
       <li>
         <h2>
-          <a href={guideUrl(id)}>{entry.data.title}</a>
+          <a href={guideUrl(id, locale)}>{entry.data.title}</a>
         </h2>
         <p>{entry.data.short}</p>
       </li>

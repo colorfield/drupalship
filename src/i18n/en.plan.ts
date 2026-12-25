@@ -1,5 +1,5 @@
 import type { Role } from '../lib/guides'
-import { system } from './en'
+import { list } from './en'
 import {
   NEEDS,
   opinionFor,
@@ -73,11 +73,8 @@ export const opinions: Record<Opinion, string> = {
   core: 'Heading for Drupal core',
 }
 
-const and = (items: string[]) =>
-  items.length < 2 ? (items[0] ?? '') : `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`
-
 const inText = (needs: Need[]) =>
-  and(NEEDS.filter((n) => needs.includes(n)).map((n) => labels.inText.needs[n]))
+  list(NEEDS.filter((n) => needs.includes(n)).map((n) => labels.inText.needs[n]))
 
 export function why({ size, needs, start, from }: Plan): string {
   const site = labels.inText.size[size]
@@ -99,10 +96,9 @@ export function why({ size, needs, start, from }: Plan): string {
   }
 }
 
-/** At least one honest cost or constraint. */
-export function expectations(plan: Plan): string[] {
-  const opinion = opinionFor(plan)
-  const list: Record<Opinion, string[]> = {
+/** What each opinion costs, and what the rest of the plan adds to it. */
+export const costs = {
+  byOpinion: {
     medusa: [
       'A development project: Medusa is an engine, and the storefront is yours to build or adapt.',
       'Its Enterprise Edition parts are under a commercial license. The rest is open source.',
@@ -114,35 +110,23 @@ export function expectations(plan: Plan): string[] {
     ],
     cms: ['Many contributed modules come along, and someone has to keep them up to date.'],
     core: ['More choices to make at the start: modules, theme, configuration.'],
-  }
-  const result = [...list[opinion]]
-  if (plan.size === 'platform' && opinion !== 'medusa')
-    result.push('Time to design the content model before building anything.')
-  if (plan.from === 'existing') result.push('An inventory of the content to keep, then its migration.')
-  if (plan.from === 'drupal7')
-    result.push('A migration to a new site, not an update: Drupal 7 is no longer supported.')
-  return result
+  } as Record<Opinion, string[]>,
+  platform: 'Time to design the content model before building anything.',
+  existing: 'An inventory of the content to keep, then its migration.',
+  drupal7: 'A migration to a new site, not an update: Drupal 7 is no longer supported.',
 }
 
 /** Other open source options worth a look. */
-export function also(plan: Plan): string[] {
-  const opinion = opinionFor(plan)
-  if (opinion === 'medusa')
-    return ['Drupal Commerce, still maintained, is the one to look at when content and shop belong together.']
-  const result: string[] = []
-  if (opinion === 'headless')
-    result.push('Payload, open source too, suits a team that works entirely in TypeScript.')
-  if (opinion === 'cms')
-    result.push('If that is more modules than you want to maintain, start from Drupal core instead.')
-  if (opinion === 'core') result.push('To see quickly what Drupal can do, try Drupal CMS first.')
-  if (plan.needs.includes('shop'))
-    result.push(
-      'For the shop, Drupal Commerce keeps everything in one place, and Medusa can run beside Drupal.',
-    )
-  return result
+export const others = {
+  medusa: 'Drupal Commerce, still maintained, is the one to look at when content and shop belong together.',
+  headless: 'Payload, open source too, suits a team that works entirely in TypeScript.',
+  cms: 'If that is more modules than you want to maintain, start from Drupal core instead.',
+  core: 'To see quickly what Drupal can do, try Drupal CMS first.',
+  shop: 'For the shop, Drupal Commerce keeps everything in one place, and Medusa can run beside Drupal.',
 }
 
-const gains: Record<Need, Record<Role, string>> = {
+/** What each need brings, in the words of each role. */
+export const gains: Record<Need, Record<Role, string>> = {
   languages: {
     decide: 'Content and interface in as many languages as you need',
     build: 'Content, configuration and interface translation, all in core',
@@ -174,18 +158,9 @@ const gains: Record<Need, Record<Role, string>> = {
 }
 
 /** Canvas can show the components of a separate frontend in its editor. */
-const visualHeadless: Record<Role, string> = {
+export const visualHeadless: Record<Role, string> = {
   decide: 'Authors arrange the components of your frontend, once it is connected',
   build: 'Canvas Headless, which shows the components of your frontend in its editor',
-}
-
-/** What each need brings, in the words of each role. Nothing when Drupal is not the answer. */
-export function gainsFor(plan: Plan, role: Role): string[] {
-  const opinion = opinionFor(plan)
-  if (opinion === 'medusa' || opinion === 'wordpress') return []
-  return plan.needs.map((n) =>
-    opinion === 'headless' && n === 'visual' ? visualHeadless[role] : gains[n][role],
-  )
 }
 
 /** The view that takes the ship apart. */
@@ -197,35 +172,13 @@ export const inside = {
   whole: 'See the whole ship',
 }
 
-export interface Note {
-  id: 'engine' | 'cms' | 'look' | Need
-  name: string
-  text: string
-}
-
-/** What each part of the ship stands for, in the words of each role. */
-export function notesFor(plan: Plan, role: Role): Note[] {
-  const opinion = opinionFor(plan)
-  const described = (name: string) => system.find((part) => part.name === name)!.text
-  const engines: Record<Opinion, Omit<Note, 'id'>> = {
-    medusa: { name: 'Medusa', text: 'An open source commerce engine: products, cart and orders.' },
-    wordpress: { name: 'WordPress', text: 'An open source CMS, quick to set up.' },
-    headless: { name: 'Drupal core', text: described('Core') },
-    cms: { name: 'Drupal core', text: described('Core') },
-    core: { name: 'Drupal core', text: described('Core') },
-  }
-  const look: Omit<Note, 'id'> =
-    opinion === 'medusa'
-      ? { name: 'Storefront', text: 'Yours to build or adapt.' }
-      : { name: 'Theme', text: described('Themes') }
-  const gained = gainsFor(plan, role)
-  return [
-    { id: 'engine', ...engines[opinion] },
-    ...(opinion === 'cms' ? [{ id: 'cms' as const, name: 'Drupal CMS', text: described('Drupal CMS') }] : []),
-    // A separate frontend draws the pages itself: there is no theme.
-    ...(plan.needs.includes('headless') ? [] : [{ id: 'look' as const, ...look }]),
-    ...plan.needs.map((need, i) => ({ id: need, name: labels.needNames[need], text: gained[i] ?? '' })),
-  ]
+/** The parts of the ship taken apart that src/i18n/en.ts does not describe. */
+export const parts = {
+  core: 'Drupal core',
+  medusa: { name: 'Medusa', text: 'An open source commerce engine: products, cart and orders.' },
+  wordpress: { name: 'WordPress', text: 'An open source CMS, quick to set up.' },
+  storefront: { name: 'Storefront', text: 'Yours to build or adapt.' },
+  theme: 'Theme',
 }
 
 const PART_NAMES: Record<Need, string> = {
@@ -244,5 +197,5 @@ export function describeShip(size: Size, needs: Need[]): string {
     editorial: 'A spaceship',
     platform: 'A large spaceship with side engines',
   }[size]
-  return needs.length ? `${ship}, with ${and(needs.map((need) => PART_NAMES[need]))}` : ship
+  return needs.length ? `${ship}, with ${list(needs.map((need) => PART_NAMES[need]))}` : ship
 }

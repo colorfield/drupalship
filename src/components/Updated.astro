@@ -1,0 +1,8 @@
+---
+import { drupalData } from '../data/drupal'
+import { texts } from '../i18n'
+
+const { formatDate } = texts(Astro.url)
+---
+
+{formatDate(new Date(drupalData.updated))}

@@ -1,4 +1,4 @@
-import type { Note } from '../i18n/en.plan'
+import type { Note } from '../i18n/plan'
 import type { View } from '../ship/stage'
 
 interface Place extends View {

@@ -1,0 +1,98 @@
+---
+title: Comment garder la main sur l’IA ?
+menu: Garder la main
+short: Drupal vous laisse choisir le fournisseur, les tâches et les personnes qui peuvent s’en servir. Quelqu’un chez vous reste responsable de ce qui est publié.
+sources:
+  - label: Le module AI
+    url: https://www.drupal.org/project/ai
+  - label: Les agents et la sécurité
+    url: https://project.pages.drupalcode.org/ai/1.5.x/agents/security/
+  - label: Les garde-fous (guardrails)
+    url: https://project.pages.drupalcode.org/ai/1.5.x/developers/guardrails/
+  - label: AI Logging
+    url: https://www.drupal.org/project/ai_logging
+  - label: AI Metering
+    url: https://www.drupal.org/project/ai_metering
+  - label: AI Image Alt Text
+    url: https://www.drupal.org/project/ai_image_alt_text
+  - label: Fournisseur Ollama
+    url: https://www.drupal.org/project/ai_provider_ollama
+  - label: AI Context
+    url: https://www.drupal.org/project/ai_context
+related:
+  - ai/ai-in-drupal
+  - ai/building-with-ai
+  - understand/languages-and-review
+projects: [ai, ai_logging, ai_metering, ai_provider_ollama, ai_context]
+checked: 2026-12-17
+---
+
+<Reading for="decide">
+
+### Où vont les données ?
+
+Chez le fournisseur que vous choisissez, à chaque utilisation : le texte à reformuler, l’image à décrire, la page à traduire. Les pages des modules que nous avons lues ne disent pas combien de temps un fournisseur les garde. Demandez-lui, par écrit :
+
+- Nos données sont-elles conservées, et combien de temps ?
+- Servent-elles à entraîner des modèles ?
+- Dans quel pays sont-elles traitées ?
+
+Un modèle sur vos propres serveurs évite la question. Il lui faut une machine puissante et quelqu’un pour s’en occuper.
+
+N’envoyez pas de données personnelles avant d’avoir ces réponses.
+
+### Qui approuve ?
+
+Pour les textes alternatifs, la personne qui rédige voit la suggestion et décide avant d’enregistrer, sauf si vous activez la génération automatique. D’autres fonctionnalités peuvent aussi tourner seules. Laissez cela désactivé pour tout ce que le public lira, et gardez votre [étape de relecture](/fr/understand/languages-and-review) habituelle.
+
+Écrivez qui répond d’une erreur publiée. Ce n’est jamais la machine.
+
+### Combien cela coûte-t-il ?
+
+Les fournisseurs facturent en général selon la quantité de texte ou d’images traitée. Un petit test en dit peu sur une année entière : fixez donc une limite. Le module contribué AI Metering compte l’usage par personne et peut appliquer un quota mensuel.
+
+### Dites-le à vos visiteurs
+
+Si une page a été traduite par une machine, ou si une fenêtre de discussion n’est pas une personne, dites-le. Les règles varient d’un pays à l’autre. Vérifiez les vôtres.
+
+### Une politique courte
+
+Une page suffit : à quoi sert l’IA, à quoi elle ne sert jamais, qui approuve, quel fournisseur, et quand vous y reviendrez.
+
+</Reading>
+
+<Reading for="build">
+
+### Changer de fournisseur sans réécrire
+
+Les modules appellent le module AI, qui transmet la demande à un fournisseur. Vous en choisissez un par sorte de tâche, et vous pouvez le remplacer dans les réglages. Comparez les résultats avant de changer : la même demande ne donne pas partout la même réponse.
+
+### Les modèles locaux
+
+Le fournisseur Ollama relie Drupal à des modèles sur votre propre serveur. <Maturity of="ai_provider_ollama" /> Version <Version of="ai_provider_ollama" />.
+
+### Les permissions d’abord
+
+La documentation d’AI Agents est claire : les instructions données à un agent ne sont pas une mesure de sécurité. Un agent ne devrait atteindre que ce que l’utilisateur courant peut atteindre. Vérifiez l’accès dans chaque outil que vous écrivez, et donnez aux agents le plus petit rôle qui fonctionne.
+
+Tout ce qu’écrit un visiteur peut contenir des instructions pour le modèle. Traitez-le comme une donnée non fiable, comme dans un formulaire.
+
+Les rôles d’AI Context sont un filtre, pas un contrôle d’accès. N’y mettez pas de secrets.
+
+### Les garde-fous
+
+Le module AI peut contrôler les demandes et les réponses : longueur, motifs, sujets autorisés, modération. Ces contrôles réduisent les risques et ne les suppriment pas.
+
+### Les journaux
+
+**AI Logging** enregistre les demandes et les réponses dans la base de données. C’est utile pour comprendre pourquoi une réponse était fausse. Il garde aussi tout ce que les gens ont tapé : fixez un âge et un nombre d’entrées maximum, et mentionnez-le dans votre politique de confidentialité.
+
+### Le coût
+
+**AI Metering** mesure l’usage, fixe des quotas mensuels, et peut bloquer un appel ou l’envoyer à un modèle local une fois la limite atteinte. La version <Version of="ai_metering" /> tourne sur <RunsOn of="ai_metering" />. Fixez aussi une limite chez le fournisseur.
+
+### Quand le fournisseur est en panne
+
+Rendez chaque fonctionnalité d’IA facultative dans l’interface. On doit pouvoir écrire, enregistrer et publier sans elle.
+
+</Reading>

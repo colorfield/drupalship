@@ -1,40 +1,48 @@
 ---
 import { render } from 'astro:content'
-import Band from '../../components/Band.astro'
-import DrupalSystem from '../../components/DrupalSystem.astro'
-import EndOfLife from '../../components/EndOfLife.astro'
-import Maturity from '../../components/Maturity.astro'
-import Modules from '../../components/Modules.astro'
-import Reading from '../../components/Reading.astro'
-import RunsOn from '../../components/RunsOn.astro'
-import Version from '../../components/Version.astro'
-import { formatDate, sections, ui } from '../../i18n/en'
-import Page from '../../layouts/Page.astro'
-import { guideUrl } from '../../lib/guides'
-import { publishedGuides, type PublishedGuide } from '../../lib/published'
+import Band from '../../../components/Band.astro'
+import DrupalSystem from '../../../components/DrupalSystem.astro'
+import EndOfLife from '../../../components/EndOfLife.astro'
+import Maturity from '../../../components/Maturity.astro'
+import Modules from '../../../components/Modules.astro'
+import Reading from '../../../components/Reading.astro'
+import RunsOn from '../../../components/RunsOn.astro'
+import Version from '../../../components/Version.astro'
+import Unbroken from '../../../components/Unbroken.astro'
+import { texts } from '../../../i18n'
+import { LOCALE_PARAMS } from '../../../i18n/locale'
+import Page from '../../../layouts/Page.astro'
+import { guideUrl } from '../../../lib/guides'
+import { publishedGuides, type PublishedGuide } from '../../../lib/published'
 
 export async function getStaticPaths() {
-  return (await publishedGuides()).map((guide) => {
-    const [section, slug] = guide.id.split('/')
-    return { params: { section, slug }, props: { guide } }
-  })
+  const pages = LOCALE_PARAMS.map(async ({ locale, param }) =>
+    (await publishedGuides(locale)).map((guide) => {
+      const [section, slug] = guide.id.split('/')
+      return { params: { locale: param, section, slug }, props: { guide } }
+    }),
+  )
+  return (await Promise.all(pages)).flat()
 }
 
 interface Props {
   guide: PublishedGuide
 }
+const { formatDate, locale, sections, ui } = texts(Astro.url)
 const { id, section, entry } = Astro.props.guide
 const { title, short, roles, sources, related, checked } = entry.data
 const { Content } = await render(entry)
-const guides = await publishedGuides()
+const guides = await publishedGuides(locale)
 const siblings = guides.filter((g) => g.section === section)
 const next = related.flatMap((r) => guides.filter((g) => g.id === r))
 ---
 
-<Page title={title} description={short} canonical={guideUrl(id)} section={section}>
+<Page title={title} description={short} section={section}>
   <article>
     <Band of={section}>
-      <h1>{title}</h1>
+      <h1>
+        <Unbroken text={title} />
+      </h1>
       <p>{short}</p>
       {roles.length === 1 && roles[0] === 'build' && <p class="only">{ui.developersOnly}</p>}
     </Band>
@@ -49,7 +57,7 @@ const next = related.flatMap((r) => guides.filter((g) => g.id === r))
             <ul>
               {next.map((g) => (
                 <li>
-                  <a href={guideUrl(g.id)}>{g.entry.data.title}</a>
+                  <a href={guideUrl(g.id, locale)}>{g.entry.data.title}</a>
                 </li>
               ))}
             </ul>
@@ -76,7 +84,7 @@ const next = related.flatMap((r) => guides.filter((g) => g.id === r))
         <ul>
           {siblings.map((g) => (
             <li>
-              <a href={guideUrl(g.id)} aria-current={g.id === id ? 'page' : undefined}>
+              <a href={guideUrl(g.id, locale)} aria-current={g.id === id ? 'page' : undefined}>
                 {g.entry.data.menu}
               </a>
             </li>

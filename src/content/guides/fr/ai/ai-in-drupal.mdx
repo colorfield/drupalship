@@ -1,0 +1,120 @@
+---
+title: Que peut faire l’IA dans Drupal aujourd’hui ?
+menu: Ce que l’IA sait faire
+short: Elle aide les auteurs pour les textes alternatifs, les traductions et la reformulation, et une personne approuve. Des usages plus ambitieux existent, et demandent plus de prudence.
+sources:
+  - label: Le module AI
+    url: https://www.drupal.org/project/ai
+  - label: Notes de version d’AI 1.5.0
+    url: https://www.drupal.org/project/ai/releases/1.5.0
+  - label: AI Image Alt Text
+    url: https://www.drupal.org/project/ai_image_alt_text
+  - label: AI Translate
+    url: https://www.drupal.org/project/ai_translate
+  - label: AI Content Suggestions
+    url: https://www.drupal.org/project/ai_content_suggestions
+  - label: AI Deep Chat
+    url: https://www.drupal.org/project/ai_deepchat
+  - label: AI Agents
+    url: https://www.drupal.org/project/ai_agents
+  - label: AI Search
+    url: https://www.drupal.org/project/ai_search
+  - label: Guide d’utilisation de Drupal CMS, outils d’IA
+    url: https://project.pages.drupalcode.org/drupal_cms/customize/ai-tools/
+related:
+  - ai/staying-in-control
+  - ai/building-with-ai
+  - understand/languages-and-review
+projects:
+  [
+    ai,
+    ai_image_alt_text,
+    ai_translate,
+    ai_content_suggestions,
+    ai_ckeditor,
+    ai_deepchat,
+    ai_agents,
+    ai_context,
+    ai_search,
+    mcp_server,
+  ]
+checked: 2026-12-17
+---
+
+<div class="table">
+
+| Ce qu’elle fait                                           | État                                     |
+| --------------------------------------------------------- | ---------------------------------------- |
+| Suggérer des textes alternatifs pour les images           | <Maturity of="ai_image_alt_text" />      |
+| Traduire une page, en première version                    | <Maturity of="ai_translate" />           |
+| Suggérer des titres, des résumés et des étiquettes        | <Maturity of="ai_content_suggestions" /> |
+| Reformuler ou raccourcir un texte dans l’éditeur          | <Maturity of="ai_ckeditor" />            |
+| Répondre dans une fenêtre de discussion                   | <Maturity of="ai_deepchat" />            |
+| Créer des champs et des types de contenu sur demande      | <Maturity of="ai_agents" />              |
+| Suivre votre ton et vos règles                            | <Maturity of="ai_context" />             |
+| Chercher par le sens, et pas seulement par le mot         | <Maturity of="ai_search" />              |
+| Laisser un assistant extérieur travailler avec votre site | <Maturity of="mcp_server" />             |
+| Des agents inclus dans le module AI lui-même              | <Maturity level="announced" />           |
+
+</div>
+
+« Stable » décrit le logiciel : une version stable, couverte par la politique de l’équipe de sécurité. Le mot ne dit rien de la qualité des réponses.
+
+<Reading for="decide">
+
+### Par où commencer
+
+Commencez par les textes alternatifs. Le besoin est réel, le résultat se vérifie d’un coup d’œil, et une erreur fait peu de dégâts. La traduction vient ensuite, si quelqu’un chez vous lit les deux langues.
+
+### Ce qu’il vaut mieux garder pour plus tard
+
+Les agents qui modifient le site, et les fenêtres de discussion qui répondent au public. Les deux fonctionnent, et les deux peuvent se tromper avec assurance. Essayez-les d’abord sur une copie de votre site.
+
+### C’est facultatif
+
+Rien n’est actif par défaut. Dans Drupal CMS, l’IA est un complément que vous installez, puis que vous reliez à un fournisseur. La plupart des fournisseurs facturent à l’usage : la licence est gratuite, les réponses ne le sont pas.
+
+### Un test qui vous en dit assez
+
+Prenez vingt images et dix pages à vous. Laissez l’IA suggérer, et comptez combien de suggestions sont acceptées sans changement. Si c’est moins de la moitié, vous déplacez le travail au lieu d’en épargner.
+
+Lisez ensuite [comment garder la main](/fr/ai/staying-in-control).
+
+</Reading>
+
+<Reading for="build">
+
+### Une base, beaucoup de modules
+
+Le module AI est la couche commune : les fournisseurs, les réglages et une API que les autres utilisent. La version <Version of="ai" /> tourne sur <RunsOn of="ai" />. Vérifiez cette ligne avant de commencer un site sur la dernière version du cœur.
+
+Il comprend **AI Automators**, qui remplit un champ à partir d’autres, tout de suite, par lots ou à la demande.
+
+### Ce qui a déménagé
+
+Des fonctionnalités qui faisaient partie du module AI vivent maintenant dans leurs propres projets. Les vieux tutoriels l’ignorent souvent.
+
+<div class="table">
+
+| Fonctionnalité   | Projet                                                       |
+| ---------------- | ------------------------------------------------------------ |
+| Traduction       | `ai_translate`, depuis AI 1.4                                |
+| Journaux         | `ai_logging`                                                 |
+| Suggestions      | `ai_content_suggestions`                                     |
+| Éditeur de texte | `ai_ckeditor`, l’ancien sous-module est déprécié dans AI 1.5 |
+| Recherche        | `ai_search`, l’ancien sous-module est déprécié dans AI 1.5   |
+| Discussion       | `ai_deepchat`, à partir de sa version 1.6                    |
+
+</div>
+
+AI Search n’a pas encore de version stable en tant que projet séparé. Prévoyez des changements si vous l’utilisez.
+
+### Ce qui est annoncé
+
+Pour AI 2.0, les mainteneurs prévoient d’intégrer AI Agents au module principal et d’exiger Tool API, qui décrit les actions qu’un agent peut faire. La page du projet ne donne aucune date.
+
+### Avant d’écrire le vôtre
+
+Regardez d’abord AI Automators et ECA. Beaucoup de demandes, comme remplir un résumé quand une page est enregistrée, se règlent par la configuration, sans code.
+
+</Reading>

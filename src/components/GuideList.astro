@@ -1,17 +1,18 @@
 ---
-import { sections } from '../i18n/en'
+import { texts } from '../i18n'
 import { guideUrl, SECTIONS } from '../lib/guides'
 import { publishedGuides } from '../lib/published'
 import View from './View.astro'
 
-const guides = await publishedGuides()
+const { locale, sections, to } = texts(Astro.url)
+const guides = await publishedGuides(locale)
 ---
 
 <div class="guides">
   {SECTIONS.filter((id) => guides.some((g) => g.section === id)).map((id) => (
     <section>
       <h3>
-        <a href={`/${id}`}>{sections[id].name}</a>
+        <a href={to(`/${id}`)}>{sections[id].name}</a>
       </h3>
       <View of={id} />
       <ul>
@@ -19,7 +20,7 @@ const guides = await publishedGuides()
           .filter((g) => g.section === id)
           .map((g) => (
             <li data-guide={g.id}>
-              <a href={guideUrl(g.id)}>{g.entry.data.title}</a>
+              <a href={guideUrl(g.id, locale)}>{g.entry.data.title}</a>
             </li>
           ))}
       </ul>

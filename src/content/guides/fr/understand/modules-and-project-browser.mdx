@@ -1,0 +1,104 @@
+---
+title: Comment trouver et choisir des modules ?
+menu: Modules
+short: Depuis l’administration avec Project Browser, ou avec Composer. Chaque module ajouté est un module de plus à tenir à jour. Choisissez-en donc peu, et choisissez-les bien.
+sources:
+  - label: Project Browser
+    url: https://www.drupal.org/project/project_browser
+  - label: Trouver des modules contribués
+    url: https://www.drupal.org/docs/extending-drupal/contributed-modules/finding-contributed-modules
+  - label: Politique des avis de sécurité
+    url: https://www.drupal.org/drupal-security-team/security-advisory-process-and-permissions-policy
+  - label: Modules inclus dans le cœur 12
+    url: https://git.drupalcode.org/project/drupal/-/tree/12.0.1/core/modules
+related:
+  - decide/versions-and-security
+  - understand/recipes-and-site-templates
+  - try/developer-tools
+projects:
+  [
+    drupal,
+    project_browser,
+    webform,
+    search_api,
+    pathauto,
+    metatag,
+    redirect,
+    paragraphs,
+    scheduler,
+    eca,
+    commerce,
+  ]
+checked: 2026-12-17
+---
+
+Ceux-ci sont très répandus, et un bon premier endroit où chercher. « Prêt » signifie que la version stable déclare prendre en charge la dernière version de Drupal.
+
+<Modules
+  list={[
+    ['webform', 'Webform', 'Les formulaires, et ce que les gens y envoient'],
+    ['search_api', 'Search API', 'La recherche, sur la base de données ou un moteur dédié'],
+    ['pathauto', 'Pathauto', 'Des adresses lisibles, construites sur un modèle'],
+    ['metatag', 'Metatag', 'Titres et descriptions pour la recherche et le partage'],
+    ['redirect', 'Redirect', 'D’anciennes adresses qui mènent aux nouvelles'],
+    ['paragraphs', 'Paragraphs', 'Des morceaux de contenu typés, empilés dans un champ'],
+    ['scheduler', 'Scheduler', 'Publier et dépublier à une date'],
+    ['eca', 'ECA', 'Des actions automatiques, sans code'],
+    ['commerce', 'Drupal Commerce', 'Produits, panier et commandes'],
+  ]}
+/>
+
+<Reading for="decide">
+
+### Avant d’en ajouter un
+
+Les modules sont gratuits. Leur entretien ne l’est pas : chacun a ses versions, et son propre rythme quand une nouvelle version de Drupal sort. Posez trois questions.
+
+1. Le cœur le fait-il déjà, ou un module que vous avez ?
+2. Que se passe-t-il s’il n’est plus maintenu dans deux ans ?
+3. Qui le mettra à jour ?
+
+### Comment en juger un
+
+- Sa page montre un bouclier : ses versions stables sont couvertes par la politique de l’équipe de sécurité.
+- Sa dernière version est récente, ou le module est simple et terminé.
+- Des milliers de sites l’utilisent, ou vous savez pourquoi c’est un cas particulier.
+- Il prend en charge la version de Drupal que vous utilisez, et la suivante.
+
+### Installer depuis l’administration
+
+Project Browser permet de chercher et d’installer des modules sans quitter le site. Il est fourni avec Drupal CMS. Gardez-le pour un site de test : sur un site en ligne, les changements devraient passer d’abord par une copie.
+
+</Reading>
+
+<Reading for="build">
+
+### Avec Composer
+
+```sh
+composer require drupal/webform
+drush pm:install webform
+```
+
+Mettez `composer.json`, `composer.lock` et la configuration exportée dans le même commit.
+
+### Project Browser a besoin d’écrire
+
+Il installe du code : le serveur web doit donc pouvoir écrire dans ce code. C’est acceptable sur votre machine, et déconseillé en production.
+
+### Les signes de bonne santé
+
+- **Version :** stable, avec le bouclier. Les versions alpha, bêta et candidates ne sont pas couvertes.
+- **Versions du cœur :** la contrainte de chaque version vous dit si elle est prête pour la prochaine version majeure.
+- **File de tickets :** regardez comment les mainteneurs répondent, pas combien de tickets sont ouverts.
+- **Dépendances :** trois modules amenés par une seule fonctionnalité font trois modules de plus à suivre.
+
+### Partis du cœur 12
+
+Search et Contact ont quitté le cœur. Les sites utilisaient couramment Search API et Webform à la place. Consultez le tableau ci-dessus avant de commencer un site sur Drupal 12.
+
+### En retirer un
+
+Désinstallez-le, exportez la configuration et déployez. Alors seulement, retirez le paquet avec Composer. Dans l’autre ordre, le site cherche du code qui n’est plus là.
+
+</Reading>

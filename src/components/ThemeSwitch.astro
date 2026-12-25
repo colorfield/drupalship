@@ -1,5 +1,7 @@
 ---
-import { ui } from '../i18n/en'
+import { texts } from '../i18n'
+
+const { ui } = texts(Astro.url)
 ---
 
 <button type="button" class="moon" aria-label={ui.darkMode} title={ui.darkMode}>

@@ -2,14 +2,16 @@
 import type { ComponentProps } from 'astro/types'
 import Footer from '../components/Footer.astro'
 import Header from '../components/Header.astro'
-import { ui } from '../i18n/en'
+import { texts } from '../i18n'
 import Base from './Base.astro'
 
 type Props = ComponentProps<typeof Base> & ComponentProps<typeof Header>
 const { section, night, ...head } = Astro.props
+const { ui } = texts(Astro.url)
 ---
 
 <Base {...head}>
+  <slot name="head" slot="head" />
   <a class="skip" href="#content">
     {ui.skip}
   </a>

@@ -1,0 +1,94 @@
+---
+title: Drupal convient-il à mon projet ?
+menu: Drupal est-il pour moi ?
+short: Oui, quand votre contenu est structuré et partagé entre des personnes, des langues ou des systèmes. Pour quelques pages simples, un autre outil vous y mène plus vite.
+sources:
+  - label: À propos de Drupal
+    url: https://www.drupal.org/about
+  - label: Le module JSON:API, dans le cœur
+    url: https://www.drupal.org/docs/core-modules-and-themes/core-modules/jsonapi-module
+  - label: Drupal Commerce
+    url: https://www.drupal.org/project/commerce
+  - label: WordPress
+    url: https://wordpress.org/about/
+  - label: Medusa
+    url: https://github.com/medusajs/medusa
+    vendor: true
+  - label: Payload
+    url: https://github.com/payloadcms/payload
+    vendor: true
+  - label: Laravel
+    url: https://github.com/laravel/framework
+related:
+  - decide/drupal-cms-or-core
+  - decide/cost-and-team
+  - try/try-drupal
+projects: [drupal, commerce]
+checked: 2026-12-17
+---
+
+Le [plan de vol](/fr) vous donne un avis en une minute. Voici ce qu’il regarde.
+
+<Reading for="decide">
+
+### Les signes que Drupal convient
+
+- Vous avez plusieurs sortes de contenus liés entre eux, comme des événements, des lieux, des personnes et des publications.
+- Plusieurs personnes y travaillent, avec des droits différents, et quelqu’un relit avant de publier.
+- Vous publiez en plus d’une langue.
+- D’autres systèmes ont besoin du même contenu, ou vous envoient le leur.
+- Le site est fait pour durer, et quelqu’un s’en occupera.
+
+### Les signes qu’il ne convient pas
+
+- Il vous faut quelques pages qui changent rarement.
+- Personne n’appliquera les mises à jour, et aucun budget n’est prévu pour cela.
+- Le projet est surtout fait d’écrans et de calculs, avec peu de contenu à gérer.
+- Vous voulez une boutique et rien autour.
+
+### D’autres outils open source
+
+**WordPress** convient à un blog ou à un petit site. Les thèmes et les extensions abondent, et beaucoup de gens le connaissent déjà. Un contenu structuré et des permissions détaillées y demandent en général des extensions ou du code.
+
+**Medusa** est un moteur de commerce, pour une boutique qui se suffit à elle-même. Certaines parties, l’Enterprise Edition, demandent une licence commerciale. Si votre boutique et votre contenu vont ensemble, regardez **Drupal Commerce**, qui est toujours maintenu.
+
+**Payload** convient à une équipe qui travaille entièrement en TypeScript. Le modèle de contenu s’écrit dans le code : le changer demande un développeur.
+
+**Laravel** est un framework, pas un outil de gestion de contenu. Choisissez-le quand vous construisez une application, et comptez l’administration du contenu dans le travail à faire.
+
+### Vous hésitez encore ?
+
+[Essayez Drupal](/fr/try/try-drupal) avec dix de vos propres contenus. Vous en apprendrez plus que dans un tableau comparatif.
+
+</Reading>
+
+<Reading for="build">
+
+### Ce que vous écririez sinon
+
+- Un modèle de contenu modifiable dans l’administration, avec révisions et traductions
+- Des permissions par rôle, par type de contenu et par opération
+- Des listes et des filtres avec Views, sans écrire de requêtes
+- Une médiathèque et un workflow éditorial
+- Une API pour tout cela : JSON:API est dans le cœur
+- Une configuration exportée dans des fichiers, à relire et à déployer comme du code
+
+### Où il vous gêne
+
+Drupal a son propre vocabulaire : entités, champs, plugins, render arrays. Attendez-vous à un temps d’apprentissage, même si vous connaissez bien PHP et Symfony.
+
+Une grande partie d’un site est de la configuration et non du code. Il faut l’exporter, la relire et la déployer avec le même soin.
+
+Une interface qui ne ressemble en rien à un site de contenu oblige à lutter contre le balisage par défaut. Un [front-end séparé](/fr/understand/headless-and-integrations) mérite alors réflexion.
+
+Un petit site suit le même rythme de mises à jour qu’un grand.
+
+### Quand choisir autre chose
+
+Choisissez un framework comme Laravel ou Symfony quand le projet est surtout fait de logique métier et que le contenu tient dans quelques tables. Choisissez Payload quand tout est en TypeScript autour du projet et que les développeurs ont la main sur le modèle de contenu. Choisissez Medusa quand le catalogue, le panier et les commandes sont le projet.
+
+### Un test utile
+
+Notez vos types de contenu, leurs champs et les liens entre eux. Si la liste est longue, ou change pendant que vous l’écrivez, Drupal vous épargnera du travail. Si elle tient sur une ligne, probablement pas.
+
+</Reading>

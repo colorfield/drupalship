@@ -5,6 +5,7 @@ test('19 distinct guides in four sections', () => {
   expect(SECTIONS.map((s) => GUIDE_IDS.filter((id) => id.startsWith(`${s}/`)).length)).toEqual([5, 7, 3, 4])
 })
 
-test('guideUrl has no locale prefix in English', () => {
-  expect(guideUrl('decide/hosting')).toBe('/decide/hosting')
+test('guideUrl has a prefix in French only', () => {
+  expect(guideUrl('decide/hosting', 'en')).toBe('/decide/hosting')
+  expect(guideUrl('decide/hosting', 'fr')).toBe('/fr/decide/hosting')
 })

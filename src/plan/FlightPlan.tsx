@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { also, expectations, gainsFor, labels, notesFor, opinions, why } from '../i18n/en.plan'
+import type { Locale } from '../i18n/locale'
+import { planTexts } from '../i18n/plan'
 import './flight-plan.css'
 import {
   NEEDS,
@@ -17,6 +18,7 @@ import { parsePlan, serializePlan } from './url'
 import { useRole, useSearch } from './use-page'
 
 interface Props {
+  locale: Locale
   guides: { id: string; title: string; url: string }[]
 }
 
@@ -29,7 +31,9 @@ const picture = (name: string, width: number, height: number) => (
 const pictureOfSize = (size: Size) => picture(`size-${size}`, 480, 200)
 const pictureOfNeed = (need: Need) => picture(`need-${need}`, 288, 192)
 
-export default function FlightPlan({ guides }: Props) {
+export default function FlightPlan({ locale, guides }: Props) {
+  const texts = planTexts[locale]
+  const { also, expectations, gainsFor, labels, notesFor, opinions, why } = texts
   const [search, pushSearch] = useSearch()
   const { plan, isExample } = useMemo(() => parsePlan(search), [search])
   const role = useRole()
@@ -38,7 +42,7 @@ export default function FlightPlan({ guides }: Props) {
 
   const opinion = opinionFor(plan)
   const gained = gainsFor(plan, role)
-  const notes = useMemo(() => notesFor(plan, role), [plan, role])
+  const notes = useMemo(() => notesFor(plan, role), [notesFor, plan, role])
   const reading = readingList(plan, role).flatMap((id) => guides.filter((guide) => guide.id === id))
   const readingIds = reading.map((guide) => guide.id).join()
 
@@ -126,7 +130,14 @@ export default function FlightPlan({ guides }: Props) {
 
       <div className="plan-view">
         <div className="plan-side">
-          <Ship size={plan.size} needs={plan.needs} opinion={opinion} departed={lifted} notes={notes} />
+          <Ship
+            texts={texts}
+            size={plan.size}
+            needs={plan.needs}
+            opinion={opinion}
+            departed={lifted}
+            notes={notes}
+          />
           <p className="visually-hidden" role="status">
             {opinions[opinion]}
           </p>

@@ -1,0 +1,88 @@
+---
+title: En quoi le contenu est-il différent dans Drupal ?
+menu: Modéliser le contenu
+short: Le contenu est enregistré en champs séparés, pas en un seul bloc de texte. Chaque morceau peut être trié, réutilisé, traduit et envoyé ailleurs.
+sources:
+  - label: Planifier la structure du contenu
+    url: https://www.drupal.org/docs/user_guide/en/planning-structure.html
+  - label: Les types de données
+    url: https://www.drupal.org/docs/user_guide/en/planning-data-types.html
+  - label: Les champs de référence
+    url: https://www.drupal.org/docs/user_guide/en/structure-reference-fields.html
+  - label: Entity API
+    url: https://www.drupal.org/docs/drupal-apis/entity-api/introduction-to-entity-api-in-drupal-8
+related:
+  - understand/canvas
+  - understand/languages-and-review
+  - understand/headless-and-integrations
+projects: [drupal]
+checked: 2026-12-17
+---
+
+Prenez un événement. Dans un traitement de texte, c’est une page. Dans Drupal, c’est un **type de contenu** avec ses **champs** :
+
+<div class="table">
+
+| Champ  | Nature                          | Ce qu’il permet                                        |
+| ------ | ------------------------------- | ------------------------------------------------------ |
+| Date   | Date                            | Lister ce qui vient, cacher ce qui est passé           |
+| Lieu   | Référence vers un autre contenu | Changer une adresse une fois, pour tous les événements |
+| Thèmes | Terme de taxonomie              | Filtrer, et réunir des contenus sur une page           |
+| Image  | Média                           | La réutiliser ailleurs, avec son texte alternatif      |
+| Résumé | Texte                           | Le montrer dans les listes, les recherches et une app  |
+
+</div>
+
+<Reading for="decide">
+
+### Une heure qui épargne des semaines
+
+Changer le modèle est facile tant qu’il n’y a pas de contenu. Ensuite, chaque changement oblige à convertir ce qui existe. Passez la première heure du projet sur papier, avec les personnes qui écrivent.
+
+### Comment l’utiliser
+
+1. Listez ce que vous publiez : actualités, événements, personnes, lieux, publications.
+2. Prenez un exemple réel de chacun, pas un exemple idéal.
+3. Soulignez ce que vous aimeriez trier, filtrer ou réutiliser. Ce sont des champs.
+4. Tracez une flèche chaque fois que l’un renvoie à un autre.
+
+### Les erreurs qui coûtent plus tard
+
+- Un grand champ de texte qui contient tout, parce que cela paraît plus simple
+- Un type de contenu par service, alors que le contenu est le même
+- Des champs que personne ne remplit, ajoutés au cas où
+- Des mots comme « actualité », qui n’ont pas le même sens pour chaque équipe
+
+Montrez le résultat à une personne qui rédige avant que quiconque ne le construise. Si elle n’arrive pas à y placer ses cinq dernières pages, changez le modèle.
+
+</Reading>
+
+<Reading for="build">
+
+### Deux familles d’entités
+
+**Les entités de contenu**, comme les nœuds, les médias, les termes et les utilisateurs, portent ce que les gens écrivent. Elles ont des champs, et peuvent avoir des révisions et des traductions. **Les entités de configuration**, comme les types de contenu, les vues et les styles d’image, décrivent le site. Elles s’exportent avec la configuration.
+
+Un type de contenu est un **bundle** : une variante d’un type d’entité, avec ses propres champs.
+
+### Réutiliser un champ ou en créer un ?
+
+Un champ appartient à un type d’entité et peut servir à plusieurs bundles. Réutilisez-le quand le sens est le même : un seul `field_topics` pour les articles et les événements permet de lister les deux ensemble. Créez-en un autre quand seul le format est le même.
+
+### Trois règles de nommage
+
+1. Nommez la chose, pas l’endroit où elle apparaît : `field_summary`, pas `field_homepage_text`.
+2. Utilisez le singulier et une seule langue, l’anglais ou la vôtre, et tenez-vous-y.
+3. Écrivez la description de chaque champ pour la personne qui le remplit.
+
+Un nom machine ne peut plus être changé ensuite.
+
+### Référence ou composition ?
+
+Utilisez une **référence** quand l’autre élément a sa propre vie, comme une personne ou un lieu. Utilisez des composants, avec [Canvas](/fr/understand/canvas), quand les morceaux n’ont de sens que sur cette page.
+
+### Vérifiez avec Views
+
+Avant de construire le thème, créez les listes dont le site a besoin. Une liste difficile à construire révèle en général un champ ou une référence qui manque.
+
+</Reading>

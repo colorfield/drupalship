@@ -1,6 +1,7 @@
 ---
 import { SECTIONS, type Section } from '../lib/guides'
-import { sections, ui } from '../i18n/en'
+import { texts } from '../i18n'
+import LanguageSwitch from './LanguageSwitch.astro'
 import Logo from './Logo.astro'
 import RoleSwitch from './RoleSwitch.astro'
 import ThemeSwitch from './ThemeSwitch.astro'
@@ -11,11 +12,12 @@ interface Props {
   night?: boolean
 }
 const { section, night } = Astro.props
+const { sections, to, ui } = texts(Astro.url)
 ---
 
 <header class:list={{ night }}>
   <div class="wrap bar">
-    <a class="logo" href="/" aria-label={ui.home}>
+    <a class="logo" href={to('/')} aria-label={ui.home}>
       <Logo />
       <span>Drupalship</span>
     </a>
@@ -23,14 +25,15 @@ const { section, night } = Astro.props
       <ul>
         {SECTIONS.map((id) => (
           <li>
-            <a href={`/${id}`} aria-current={id === section ? 'true' : undefined}>
+            <a href={to(`/${id}`)} aria-current={id === section ? 'true' : undefined}>
               {sections[id].name}
             </a>
           </li>
         ))}
       </ul>
     </nav>
-    <div class="theme">
+    <div class="tools">
+      <LanguageSwitch />
       <ThemeSwitch />
     </div>
     <div class="role">
@@ -120,6 +123,9 @@ const { section, night } = Astro.props
   nav {
     margin-right: auto;
   }
+  .tools {
+    display: flex;
+  }
   ul {
     display: flex;
     margin: 0;
@@ -142,7 +148,7 @@ const { section, night } = Astro.props
   nav a[aria-current] {
     background: color-mix(in srgb, var(--blue) 15%, transparent);
   }
-  @media (max-width: 52rem) {
+  @media (max-width: 60rem) {
     /* The first row leaves with the page, the second one stays. */
     .bar {
       display: grid;
@@ -153,29 +159,43 @@ const { section, night } = Astro.props
       margin-right: 0;
       font-size: 1.2rem;
     }
+    .tools {
+      grid-area: 1 / 2;
+      justify-self: end;
+      margin-right: 0.4rem;
+    }
+    .role {
+      grid-area: 1 / 3;
+    }
+    .role :global(.segment) {
+      padding-inline: 0.7rem;
+    }
     nav {
-      grid-area: 2 / 1 / auto / span 2;
+      grid-area: 2 / 1 / auto / span 3;
       margin: 0 0 0 -0.6rem;
     }
     nav a {
       padding-inline: 0.6rem;
     }
-    .theme {
-      grid-area: 2 / 3;
+  }
+  /* A phone: the rocket is enough to know where one is, and to go back home. */
+  @media (max-width: 30rem) {
+    .logo span {
+      display: none;
     }
-    .role {
-      grid-area: 1 / 2 / auto / span 2;
-      justify-self: end;
+    .tools {
+      margin-right: 0.15rem;
     }
   }
   /* The narrowest screens, or a page seen at 400%: still two rows. */
-  @media (max-width: 22rem) {
-    .logo {
-      gap: 0.4rem;
-      font-size: 1.05rem;
-    }
+  @media (max-width: 23rem) {
     .role :global(.segment) {
-      padding-inline: 0.7rem;
+      padding-inline: 0.55rem;
+      font-size: 0.85rem;
+    }
+    .tools > :global(*) {
+      width: 2.25rem;
+      min-width: 0;
     }
     nav {
       margin-left: -0.35rem;

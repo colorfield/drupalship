@@ -1,0 +1,86 @@
+---
+title: Comment Drupal gère-t-il les langues et la relecture ?
+menu: Langues et relecture
+short: Les deux sont dans le cœur. Un site peut parler plusieurs langues, et le contenu peut passer par des étapes, du brouillon à la publication, avec un rôle pour chacune.
+sources:
+  - label: Les langues
+    url: https://www.drupal.org/docs/user_guide/en/language-concept.html
+  - label: Le workflow éditorial
+    url: https://www.drupal.org/docs/user_guide/en/planning-workflow.html
+  - label: Scheduler
+    url: https://www.drupal.org/project/scheduler
+  - label: AI Translate
+    url: https://www.drupal.org/project/ai_translate
+related:
+  - understand/content-modeling
+  - ai/ai-in-drupal
+  - decide/cost-and-team
+projects: [drupal, scheduler, ai_translate]
+checked: 2026-12-17
+---
+
+<Reading for="decide">
+
+### Les langues
+
+Drupal traduit trois choses : le contenu, l’interface, et les réglages que voient les visiteurs, comme les menus et les libellés. Vous décidez quels types de contenu, et quels champs, peuvent être traduits.
+
+L’outil est rarement la difficulté. Réglez d’abord ces points :
+
+- Qui traduit, et qui vérifie ?
+- Chaque page existe-t-elle dans chaque langue ?
+- Que voit un visiteur quand une traduction manque ?
+- Quand l’original change, qui met les autres à jour ?
+
+Chaque langue ajoute du travail aussi longtemps que vit le site. Deux langues à jour servent mieux les gens que quatre qui ne le sont pas.
+
+L’IA peut écrire une première version d’une traduction. [Quelqu’un doit toujours l’approuver](/fr/ai/staying-in-control).
+
+### La relecture
+
+Un workflow a des états, comme brouillon, en relecture et publié, et dit qui peut faire passer un contenu de l’un à l’autre. Une page publiée peut avoir un nouveau brouillon en cours pendant que les visiteurs voient encore la version approuvée.
+
+Commencez avec trois états. Un workflow qui en a trop se fait contourner : on demande à un collègue qui a plus de droits de publier à sa place.
+
+### Publier à une date
+
+Le module contribué Scheduler publie et dépublie du contenu à une heure donnée.
+
+</Reading>
+
+<Reading for="build">
+
+### Quatre modules pour les langues, tous dans le cœur
+
+<div class="table">
+
+| Module                    | Ce qu’il fait                                                     |
+| ------------------------- | ----------------------------------------------------------------- |
+| Language                  | Ajoute des langues, et détecte celle à utiliser                   |
+| Interface Translation     | Traduit les textes de Drupal et de ses modules                    |
+| Content Translation       | Traduit le contenu, champ par champ                               |
+| Configuration Translation | Traduit les réglages du site, les vues, les menus et les libellés |
+
+</div>
+
+Installez Language dès le début si une seconde langue est probable, même si vous ouvrez avec une seule.
+
+Choisissez avec soin les champs à traduire. Une date ou une référence est en général partagée entre les langues, un titre ne l’est pas.
+
+Dans votre propre code, passez les textes d’interface par `t()` ou par le filtre `trans` de Twig, et chargez les entités dans la langue courante. Un texte écrit directement dans un gabarit ne peut pas être traduit.
+
+### Deux modules pour la relecture, eux aussi dans le cœur
+
+**Workflows** définit les états et les transitions. **Content Moderation** les applique au contenu et ajoute une permission par transition. Le cœur a une recette qui met en place un workflow de base :
+
+```sh
+drush recipe core/recipes/editorial_workflow
+```
+
+La modération repose sur les révisions. Dans votre code, ne supposez pas que la dernière révision est celle qui est publiée.
+
+### La publication programmée
+
+Scheduler fonctionne avec le contenu modéré grâce à son module Content Moderation Integration. Il tourne avec cron : une page est publiée au prochain passage, pas à la seconde près. La version <Version of="scheduler" /> tourne sur <RunsOn of="scheduler" />.
+
+</Reading>

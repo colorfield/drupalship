@@ -1,58 +1,62 @@
 ---
-import GuideList from '../components/GuideList.astro'
-import { ui } from '../i18n/en'
-import { labels } from '../i18n/en.plan'
-import Page from '../layouts/Page.astro'
-import { guideUrl } from '../lib/guides'
-import { publishedGuides } from '../lib/published'
-import FlightPlan from '../plan/FlightPlan'
+import GuideList from '../../components/GuideList.astro'
+import Unbroken from '../../components/Unbroken.astro'
+import { texts } from '../../i18n'
+import { LOCALE_PARAMS } from '../../i18n/locale'
+import { planTexts } from '../../i18n/plan'
+import Page from '../../layouts/Page.astro'
+import { guideUrl } from '../../lib/guides'
+import { publishedGuides } from '../../lib/published'
+import FlightPlan from '../../plan/FlightPlan'
 
-const guides = (await publishedGuides()).map(({ id, entry }) => ({
+export const getStaticPaths = () => LOCALE_PARAMS.map(({ param }) => ({ params: { locale: param } }))
+
+const { locale, ui } = texts(Astro.url)
+const { labels } = planTexts[locale]
+const guides = (await publishedGuides(locale)).map(({ id, entry }) => ({
   id,
   title: entry.data.title,
-  url: guideUrl(id),
+  url: guideUrl(id, locale),
 }))
 ---
 
-<Page
-  title={labels.title}
-  description="Describe your project and get an honest opinion on Drupal, with short guides to understand the rest."
-  canonical="/"
->
+<Page title={labels.title} description={ui.homeDescription}>
   <div class="band">
     <div class="wrap flight">
       <div class="hello">
-        <h1>{labels.title}</h1>
+        <h1>
+          <Unbroken text={labels.title} />
+        </h1>
         <p class="with-plan">{labels.intro}</p>
         <noscript>
           <p>
-            Start with <a href="/decide/is-drupal-right-for-me">the signs for and against</a>, or pick a guide
-            below.
+            {ui.withoutScripts.before}
+            <a href={guideUrl('decide/is-drupal-right-for-me', locale)}>{ui.withoutScripts.link}</a>
+            {ui.withoutScripts.after}
           </p>
           <img src="/ship/ship.webp" alt="" width="1200" height="585" />
         </noscript>
       </div>
-      <FlightPlan client:load guides={guides} />
+      <FlightPlan client:load locale={locale} guides={guides} />
     </div>
   </div>
-  <section class="wrap all">
+  <section class="wrap all" data-mark={labels.inPlan}>
     <h2>{ui.allGuides}</h2>
     <GuideList />
   </section>
 </Page>
 
 <script>
-  import { labels } from '../i18n/en.plan'
-
   // Marks the guides of the current plan in the list of all guides.
   window.addEventListener('planchange', (event) => {
     const ids = (event as CustomEvent<string[]>).detail
+    const words = document.querySelector<HTMLElement>('[data-mark]')!.dataset.mark!
     document.querySelectorAll<HTMLElement>('[data-guide]').forEach((item) => {
       item.querySelector('.mark')?.remove()
       if (!ids.includes(item.dataset.guide!)) return
       const mark = document.createElement('span')
       mark.className = 'mark'
-      mark.textContent = labels.inPlan
+      mark.textContent = words
       item.append(' ', mark)
     })
   })

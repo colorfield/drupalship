@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type WheelEvent } from 'react'
-import { inside, type Note } from '../i18n/en.plan'
+import type { Note, PlanTexts } from '../i18n/plan'
 import type { Stage } from '../ship/stage'
 import { PLACES, spread } from './places'
 import { turning } from './turning'
@@ -28,13 +28,14 @@ const ZOOMS: Record<string, number> = { '+': 1.25, '=': 1.25, '-': 0.8 }
 const PHONE = '(max-width: 60rem)'
 
 interface Props {
+  words: PlanTexts['inside']
   stage: Stage
   notes: Note[]
   onClose: () => void
 }
 
 /** The ship taken apart, full screen, with what each part stands for. */
-export default function Inside({ stage, notes, onClose }: Props) {
+export default function Inside({ words, stage, notes, onClose }: Props) {
   const dialog = useRef<HTMLDialogElement>(null)
   const list = useRef<HTMLUListElement>(null)
   const lines = useRef<SVGSVGElement>(null)
@@ -150,17 +151,17 @@ export default function Inside({ stage, notes, onClose }: Props) {
       {...turning(stage)}
     >
       <div className="inside-title">
-        <h2 id="inside-title">{inside.title}</h2>
+        <h2 id="inside-title">{words.title}</h2>
         {near ? (
           <button type="button" onClick={back}>
-            {inside.whole}
+            {words.whole}
           </button>
         ) : (
-          <p>{inside.turn}</p>
+          <p>{words.turn}</p>
         )}
       </div>
       <button type="button" className="inside-close" onClick={() => dialog.current!.close()}>
-        {inside.close}
+        {words.close}
       </button>
       <svg ref={lines} aria-hidden="true">
         {notes.map(({ id }, i) => (

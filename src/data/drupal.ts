@@ -52,7 +52,3 @@ export function endOfLife(major: number): string {
 }
 
 export const latestMajor = () => Math.max(...drupalData.majors.map(({ major }) => major))
-
-/** "Drupal 10, 11 and 12" */
-export const runsOn = (majors: number[]) =>
-  `Drupal ${majors.length < 2 ? (majors[0] ?? '') : `${majors.slice(0, -1).join(', ')} and ${majors.at(-1)}`}`

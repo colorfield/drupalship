@@ -1,7 +1,9 @@
 ---
 import places from '../data/anatomy.json'
-import { system, ui } from '../i18n/en'
+import { texts } from '../i18n'
 import { guideUrl } from '../lib/guides'
+
+const { locale, system, ui } = texts(Astro.url)
 ---
 
 <figure>
@@ -24,7 +26,7 @@ import { guideUrl } from '../lib/guides'
             {i + 1}
           </span>
           {guide ? (
-            <a class="arrow" href={guideUrl(guide)}>
+            <a class="arrow" href={guideUrl(guide, locale)}>
               {name}
             </a>
           ) : (

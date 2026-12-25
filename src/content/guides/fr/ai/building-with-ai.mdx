@@ -1,0 +1,75 @@
+---
+title: L’IA peut-elle m’aider à construire avec Drupal ?
+menu: Construire avec l’IA
+short: Oui, si vous lui donnez les conventions de Drupal et un endroit sûr où travailler, et si vous savez relire ce qu’elle écrit.
+roles: [build]
+sources:
+  - label: AI Best Practices
+    url: https://www.drupal.org/project/ai_best_practices
+  - label: AGENTS.md dans Drupal CMS
+    url: https://git.drupalcode.org/project/cms/-/blob/2.3.1/AGENTS.md
+  - label: Tool API
+    url: https://www.drupal.org/project/tool
+  - label: MCP Server
+    url: https://www.drupal.org/project/mcp_server
+  - label: Les agents et la sécurité
+    url: https://project.pages.drupalcode.org/ai/1.5.x/agents/security/
+  - label: Politique sur l’usage de l’IA dans les contributions
+    url: https://www.drupal.org/docs/develop/issues/issue-procedures-and-etiquette/policy-on-the-use-of-ai-when-contributing-to-drupal
+related:
+  - try/developer-tools
+  - try/development-concepts
+  - ai/staying-in-control
+projects: [mcp_server, tool]
+checked: 2026-12-17
+---
+
+Ce guide parle des assistants de code, quel que soit le vôtre.
+
+## Donnez-lui les conventions
+
+Les assistants ont lu beaucoup de vieux code Drupal. Livrés à eux-mêmes, ils ont tendance à mélanger les versions : des annotations là où l’on attend des attributs, des hooks procéduraux, des services appelés de façon statique.
+
+Écrivez un court fichier d’instructions à la racine de votre projet : votre version du cœur, comment lancer les tests, votre standard de code, les modules que vous utilisez déjà. Drupal CMS est fourni avec un tel fichier, `AGENTS.md`, un bon départ pour tout projet Drupal. [AI Best Practices](https://www.drupal.org/project/ai_best_practices) réunit ce genre de conseils pour Drupal. Il n’a pas encore de version stable.
+
+## Donnez-lui un endroit sûr
+
+Laissez-le travailler sur une copie locale, avec du contenu inventé ou anonymisé. Avec DDEV et Drush, un assistant peut vider le cache, lancer les tests et lire les journaux par lui-même. Faites un commit avant chaque session, pour pouvoir revenir en arrière.
+
+Ne lui donnez jamais accès au site en ligne ni à sa base de données.
+
+## Donnez-lui un moyen de vérifier
+
+Un assistant qui peut lancer PHPStan, PHP_CodeSniffer et vos tests corrige beaucoup de ses propres erreurs. Demandez d’abord un test qui échoue, puis le code.
+
+## Le relier à un site
+
+<div class="table">
+
+| Projet     | À quoi il sert                                             | État                         |
+| ---------- | ---------------------------------------------------------- | ---------------------------- |
+| MCP Server | Permet à un assistant de travailler avec un site Drupal    | <Maturity of="mcp_server" /> |
+| Tool API   | Décrit des actions, avec des entrées et des sorties typées | <Maturity of="tool" />       |
+
+</div>
+
+La page de sécurité du module AI déconseille d’utiliser des outils MCP sur des sites critiques. Ce conseil date de 2025, et rien de plus récent ne l’a remplacé. Gardez-les pour le travail en local.
+
+## Ce que vous devez relire vous-même
+
+- **Accès :** chaque route, requête et chargement d’entité vérifie-t-il ce que l’utilisateur peut voir ?
+- **Affichage :** le texte est-il échappé, et rien n’est-il marqué comme sûr sans raison ?
+- **Cache :** les tags et les contextes de cache sont-ils justes ? Une page correcte pour vous peut montrer vos données à quelqu’un d’autre.
+- **Paquets :** chacun existe-t-il, et est-ce bien celui que vous croyez ? Les assistants inventent des noms.
+- **Besoin :** un module contribué ou un réglage ferait-il la même chose ?
+- **Mises à jour :** les changements de configuration et de données viennent-ils avec une fonction de mise à jour ?
+
+Si vous ne savez pas expliquer une ligne, ne la fusionnez pas.
+
+## Quand vous contribuez à Drupal
+
+Le projet a une politique. Les outils d’IA sont autorisés, et vous êtes responsable de ce que vous soumettez : vous devez le comprendre, savoir l’expliquer, et vous assurer que c’est compatible avec la GPL. « C’est l’IA qui l’a écrit » clôt la discussion, et pas en votre faveur.
+
+## Là où elle aide le moins
+
+Choisir un modèle de contenu, ou trancher entre un module et du code sur mesure, demande de connaître votre organisation. Demandez-lui des options si vous voulez, et décidez avec les personnes concernées.

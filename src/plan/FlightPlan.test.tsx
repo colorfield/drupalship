@@ -8,7 +8,7 @@ import FlightPlan from './FlightPlan'
 import { NEEDS, SIZES } from './rules'
 
 const guides = GUIDE_IDS.map((id) => ({ id, title: `Guide ${id}`, url: `/${id}` }))
-const show = () => render(<FlightPlan guides={guides} />)
+const show = () => render(<FlightPlan locale="en" guides={guides} />)
 const option = (name: string | RegExp) => screen.getByLabelText(name)
 const opinion = () => screen.getByRole('heading', { level: 2 })
 const list = () => screen.queryByRole('list', { name: 'Read next' })
@@ -121,4 +121,17 @@ test('tells the page what happens', async () => {
   await userEvent.click(link)
   expect(heard).toEqual(['plancompleted:', 'planguide:decide/drupal-cms-or-core'])
   for (const name of ['plancompleted', 'planguide']) window.removeEventListener(name, note)
+})
+
+test('in French, the plan and its texts speak French, and the shared link stays the same', async () => {
+  const french = guides.map((guide) => ({ ...guide, url: `/fr${guide.url}` }))
+  render(<FlightPlan locale="fr" guides={french} />)
+  expect(opinion()).toHaveTextContent('Cap sur Drupal CMS')
+  await userEvent.click(option('Vente en ligne'))
+  expect(location.search).toBe(
+    '?size=editorial&needs=languages,review,ai,shop&start=ready&from=scratch&role=decide',
+  )
+  await userEvent.click(screen.getByRole('button', { name: 'Décollage' }))
+  const links = within(screen.getByRole('list', { name: 'À lire ensuite' })).getAllByRole('link')
+  expect(links[0]).toHaveAttribute('href', '/fr/decide/drupal-cms-or-core')
 })

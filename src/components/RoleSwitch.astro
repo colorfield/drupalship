@@ -1,5 +1,7 @@
 ---
-import { roles, ui } from '../i18n/en'
+import { texts } from '../i18n'
+
+const { roles, ui } = texts(Astro.url)
 ---
 
 <div class="switch segments" role="group" aria-label={ui.roleSwitch}>

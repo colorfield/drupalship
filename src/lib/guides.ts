@@ -1,3 +1,5 @@
+import { localize, type Locale } from '../i18n/locale'
+
 export type Role = 'decide' | 'build'
 
 export const SECTIONS = ['decide', 'understand', 'ai', 'try'] as const
@@ -26,8 +28,4 @@ export const GUIDE_IDS: readonly string[] = [
   'try/going-further',
 ]
 
-export type Locale = 'en'
-
-export function guideUrl(id: string, locale: Locale = 'en'): string {
-  return locale === 'en' ? `/${id}` : `/${locale}/${id}`
-}
+export const guideUrl = (id: string, locale: Locale): string => localize(`/${id}`, locale)

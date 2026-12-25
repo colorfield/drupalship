@@ -1,23 +1,10 @@
 ---
-import Band from '../components/Band.astro'
-import GuideList from '../components/GuideList.astro'
-import { ui } from '../i18n/en'
-import Page from '../layouts/Page.astro'
+import NotFound from '../components/NotFound.astro'
 ---
 
-<Page title={ui.notFoundTitle} description={ui.notFound} noindex night>
-  <Band of="lost" night>
-    <h1>{ui.notFoundTitle}</h1>
-    <p>{ui.notFound}</p>
-  </Band>
-  <section class="wrap">
-    <h2 class="visually-hidden">{ui.allGuides}</h2>
-    <GuideList />
-  </section>
-</Page>
-
-<style>
-  section {
-    padding-top: 3rem;
-  }
-</style>
+<NotFound>
+  {/* The host answers with this page whatever the address: French visitors go on to theirs. */}
+  <script is:inline slot="head">
+    if (/^\/fr(\/|$)/.test(location.pathname)) location.replace('/fr/404')
+  </script>
+</NotFound>

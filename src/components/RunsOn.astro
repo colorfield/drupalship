@@ -1,10 +1,11 @@
 ---
-import { project, runsOn } from '../data/drupal'
+import { project } from '../data/drupal'
+import { texts } from '../i18n'
 
 interface Props {
   of: string
 }
-const text = runsOn(project(Astro.props.of).core)
+const { list } = texts(Astro.url)
 ---
 
-{text}
+{`Drupal ${list(project(Astro.props.of).core)}`}

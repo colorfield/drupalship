@@ -1,0 +1,90 @@
+---
+title: Drupal est-il un bon choix en headless ?
+menu: Headless et intégrations
+short: Oui, quand le contenu est la partie difficile. Drupal le structure, contrôle qui peut le modifier et le fournit par une API.
+sources:
+  - label: Le module JSON:API
+    url: https://www.drupal.org/docs/core-modules-and-themes/core-modules/jsonapi-module
+  - label: JSON:API et la sécurité
+    url: https://www.drupal.org/docs/core-modules-and-themes/core-modules/jsonapi-module/security-considerations
+  - label: GraphQL
+    url: https://www.drupal.org/project/graphql
+  - label: GraphQL Compose
+    url: https://www.drupal.org/project/graphql_compose
+  - label: Simple OAuth
+    url: https://www.drupal.org/project/simple_oauth
+  - label: Decoupled Router
+    url: https://www.drupal.org/project/decoupled_router
+  - label: Canvas Headless
+    url: https://project.pages.drupalcode.org/canvas/headless/
+  - label: Payload
+    url: https://payloadcms.com/docs/getting-started/what-is-payload
+    vendor: true
+related:
+  - understand/content-modeling
+  - understand/canvas
+  - decide/is-drupal-right-for-me
+projects: [drupal, graphql, graphql_compose, simple_oauth, canvas]
+checked: 2026-12-17
+---
+
+Headless signifie que Drupal gère le contenu, et qu’une autre application l’affiche.
+
+<Reading for="decide">
+
+### De bonnes raisons
+
+- Le même contenu alimente un site, une app, un écran ou un partenaire.
+- Votre équipe front-end travaille avec ses propres outils et à son propre rythme.
+- L’interface ressemble plus à une application qu’à des pages.
+
+### Une raison faible
+
+Vouloir un design moderne. Les thèmes de Drupal savent le faire, avec une application au lieu de deux.
+
+### Ce qui change pour vous
+
+- **Deux applications** à construire, à héberger, à surveiller et à mettre à jour.
+- **Les aperçus** ne vont plus de soi. Les auteurs ont besoin de voir un brouillon dans le vrai site avant sa publication : demandez à voir cela fonctionner.
+- **La composition visuelle des pages** demande une liaison de plus. Canvas peut désormais montrer les composants d’un front-end séparé dans son éditeur.
+- **Les fonctionnalités que Drupal affiche lui-même**, comme les formulaires, la recherche et les menus, sont à construire de l’autre côté.
+
+### Quand Payload est le meilleur choix
+
+Payload est open source lui aussi. Si toute votre équipe travaille en TypeScript et que les développeurs ont la main sur le modèle de contenu, un seul langage de bout en bout vaut beaucoup. Drupal a l’avantage quand de nombreux rédacteurs, rôles, langues et types de contenu sont en jeu, et quand le modèle doit changer sans déploiement.
+
+</Reading>
+
+<Reading for="build">
+
+### JSON:API ou GraphQL
+
+**JSON:API** est dans le cœur et ne demande aucune configuration. Il couvre chaque type de contenu, avec des filtres, des tris et les références incluses. Il est en lecture seule tant que vous n’autorisez pas les modifications.
+
+**GraphQL** est contribué, en version <Version of="graphql" />. Vous concevez le schéma vous-même, ou vous laissez GraphQL Compose en générer un. Choisissez-le quand le front-end a besoin d’un schéma sur mesure.
+
+### Les pièces autour
+
+- **Simple OAuth** pour l’authentification
+- **Decoupled Router** pour trouver le contenu derrière un chemin, redirections comprises
+- **JSON:API Extras** pour renommer ou cacher des ressources
+
+Vérifiez que chacun prend en charge votre version du cœur : Simple OAuth <Version of="simple_oauth" /> tourne sur <RunsOn of="simple_oauth" />.
+
+### Composition des pages et aperçus
+
+Canvas Headless affiche votre application dans l’éditeur, brouillons compris, avec vos composants prêts à placer. Il a des adaptateurs pour Next.js, Astro, Nuxt, TanStack Start et Angular. Il exige Drupal 11.4.8 ou plus récent, et ne déclarait pas prendre en charge Drupal 12 lors de notre vérification.
+
+### Avant d’ouvrir l’API
+
+JSON:API respecte les permissions de Drupal, et n’en ajoute aucune. Ce qu’un visiteur anonyme peut voir, l’API peut le lister. Passez en revue l’accès aux entités et aux champs, et cachez ce dont personne n’a besoin.
+
+### Les autres intégrations
+
+- **Importer :** Migrate, dans le cœur, lit une autre base de données et peut être relancé pour mettre à jour. Le module contribué Migrate Plus ajoute les fichiers et les API.
+- **Automatiser :** ECA réagit à un événement par une action, comme appeler un autre système quand un contenu est publié.
+- **Mettre en file d’attente :** utilisez la Queue API pour les appels lents, pour qu’une personne qui rédige n’attende jamais un autre système.
+
+Décidez, pour chaque donnée, quel système en est propriétaire. La plupart des problèmes d’intégration viennent de deux systèmes qui croient tous deux l’être.
+
+</Reading>

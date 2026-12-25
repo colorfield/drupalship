@@ -1,0 +1,46 @@
+---
+import Band from '../../components/Band.astro'
+import Updated from '../../components/Updated.astro'
+import * as en from '../../i18n/about.en.mdx'
+import * as fr from '../../i18n/about.fr.mdx'
+import { LOCALE_PARAMS, type Locale } from '../../i18n/locale'
+import Page from '../../layouts/Page.astro'
+
+export const getStaticPaths = () =>
+  LOCALE_PARAMS.map(({ locale, param }) => ({ params: { locale: param }, props: { locale } }))
+
+interface Props {
+  locale: Locale
+}
+const { frontmatter, Content } = { en, fr }[Astro.props.locale]
+const { title, description, lead } = frontmatter
+---
+
+<Page title={title} description={description} night>
+  <Band of="about" night>
+    <h1>{title}</h1>
+    <p>{lead}</p>
+  </Band>
+  <div class="wrap text">
+    <Content components={{ Updated }} />
+  </div>
+</Page>
+
+<style>
+  .text {
+    padding-top: 2.75rem;
+  }
+  .text > :global(*) {
+    max-width: var(--prose);
+  }
+  .text > :global(h2) {
+    margin-top: 2.5rem;
+    font-size: 1.35rem;
+  }
+  .text > :global(h2:first-child) {
+    margin-top: 0;
+  }
+  .text > :global(p) {
+    margin: 0.75rem 0 0;
+  }
+</style>

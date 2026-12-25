@@ -5,26 +5,28 @@ import '../styles/tokens.css'
 import '../styles/global.css'
 import text from '../fonts/drupalship-text.woff2?url'
 import saira from '../fonts/saira-wide.woff2?url'
-import { ui } from '../i18n/en'
+import { texts } from '../i18n'
+import { LOCALES, localize, pathOf } from '../i18n/locale'
 
 interface Props {
   title: string
   description: string
-  /** Path of the canonical page, when it is not this one. */
-  canonical?: string
   noindex?: boolean
 }
 
-const { title, description, canonical, noindex = false } = Astro.props
-const path = (canonical ?? Astro.url.pathname).replace(/(index)?\.html$/, '').replace(/(?<=.)\/$/, '')
-const url = new URL(path, Astro.site).href
+const { title, description, noindex = false } = Astro.props
+const { locale, ui } = texts(Astro.url)
+const path = pathOf(Astro.url.pathname)
+const urlIn = (language: (typeof LOCALES)[number]) => new URL(localize(path, language), Astro.site).href
+const url = urlIn(locale)
 const fullTitle = title === 'Drupalship' ? title : `${title} | Drupalship`
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={locale}>
   <head>
     <meta charset="utf-8" />
+    <slot name="head" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <script is:inline>
       // Before the first paint: same rules as src/lib/role.ts. A role given by a
@@ -55,9 +57,19 @@ const fullTitle = title === 'Drupalship' ? title : `${title} | Drupalship`
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={url} />
-    {noindex && <meta name="robots" content="noindex" />}
+    {noindex ? (
+      <meta name="robots" content="noindex" />
+    ) : (
+      <>
+        {LOCALES.map((language) => (
+          <link rel="alternate" hreflang={language} href={urlIn(language)} />
+        ))}
+        <link rel="alternate" hreflang="x-default" href={urlIn('en')} />
+      </>
+    )}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Drupalship" />
+    <meta property="og:locale" content={{ en: 'en_US', fr: 'fr_FR' }[locale]} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={url} />

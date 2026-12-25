@@ -1,0 +1,67 @@
+---
+title: Comment les pièces de Drupal s’assemblent-elles ?
+menu: Comment tout s’assemble
+short: Le cœur gère le contenu, les utilisateurs et les permissions. Les modules, les recettes, les thèmes et des outils comme Canvas s’ajoutent autour, et vous choisissez lesquels.
+sources:
+  - label: Drupal core
+    url: https://www.drupal.org/project/drupal
+  - label: Entity API
+    url: https://www.drupal.org/docs/drupal-apis/entity-api/introduction-to-entity-api-in-drupal-8
+  - label: Gestion de la configuration
+    url: https://www.drupal.org/docs/administering-a-drupal-site/configuration-management
+  - label: Les hooks sous forme de classes
+    url: https://www.drupal.org/node/3442349
+  - label: Équipe de sécurité
+    url: https://www.drupal.org/security-team
+related:
+  - understand/content-modeling
+  - decide/drupal-cms-or-core
+  - understand/modules-and-project-browser
+projects: [drupal, cms]
+checked: 2026-12-17
+---
+
+<DrupalSystem />
+
+<Reading for="decide">
+
+### Qui maintient quoi
+
+- **Le cœur** est maintenu par la communauté, avec des versions et des dates de fin de vie annoncées.
+- **Les modules et thèmes contribués** ont chacun leurs mainteneurs : des bénévoles, des agences ou des organisations qui en ont besoin. Certains sont très actifs, d’autres non.
+- **Ce qui est écrit pour vous** est à vous. Votre thème et vos modules sur mesure ont besoin de quelqu’un pour les mettre à jour.
+- **L’hébergement** se règle entre vous et votre hébergeur.
+
+L’équipe de sécurité coordonne les corrections pour le cœur et pour les projets contribués qui adhèrent à sa politique.
+
+### Pourquoi c’est important
+
+Quand vous comparez deux offres, demandez comment les fonctionnalités se répartissent entre ces quatre groupes. La même fonctionnalité peut venir du cœur, d’un module contribué ou de code sur mesure. Le premier demande le moins d’entretien, le dernier en demande le plus.
+
+</Reading>
+
+<Reading for="build">
+
+### Tout est une entité
+
+Les pages, les utilisateurs, les médias et les termes de taxonomie sont des entités de contenu. Les types de contenu, les vues et les rôles sont des entités de configuration. Les deux partagent la même API : l’accès, la traduction et le stockage fonctionnent partout de la même façon.
+
+### Le contenu et la configuration vivent séparés
+
+Le contenu est dans la base de données et appartient à l’équipe éditoriale. La configuration peut être exportée en fichiers YAML, relue dans Git et déployée. Vous construisez sur votre machine, vous exportez, puis vous importez sur le serveur. Personne n’a à cliquer deux fois les mêmes réglages.
+
+### Trois façons de l’étendre
+
+- **Les hooks :** réagir à ce que fait Drupal, comme enregistrer un nœud ou modifier un formulaire. Ce sont désormais des méthodes avec un attribut `#[Hook]`.
+- **Les événements :** le mécanisme de Symfony, utilisé surtout autour des requêtes.
+- **Les plugins :** ajouter un élément de plus dans une famille, comme un bloc, un type de champ ou un worker de file d’attente.
+
+Les dépendances viennent d’un conteneur de services, comme dans Symfony.
+
+### Comment une page est construite
+
+Une route mène à un contrôleur, qui renvoie un render array. Des gabarits Twig le transforment en HTML. Chaque partie dit de quoi elle dépend, pour que le cache ne soit vidé que là où quelque chose a changé.
+
+[Les concepts à connaître avant d’écrire du code](/fr/try/development-concepts) vont un pas plus loin.
+
+</Reading>

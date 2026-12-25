@@ -1,0 +1,101 @@
+---
+title: Comment essayer Drupal ?
+menu: Essayer Drupal
+short: Commencez par la démo en ligne de Drupal CMS. Il n’y a rien à installer, et elle est gratuite pendant 30 jours. Pour garder votre travail, installez Drupal sur votre ordinateur.
+sources:
+  - label: Démo de Drupal CMS
+    url: https://www.drupal.org/drupal-cms/demo
+  - label: Lanceur de Drupal CMS
+    url: https://www.drupal.org/drupal-cms/trial/download
+  - label: Installer Drupal CMS
+    url: https://project.pages.drupalcode.org/drupal_cms/get-started/install/
+  - label: Démarrage rapide de DDEV
+    url: https://docs.ddev.com/en/stable/users/quickstart/
+  - label: Installer Drupal
+    url: https://www.drupal.org/docs/getting-started/installing-drupal
+related:
+  - decide/drupal-cms-or-core
+  - understand/how-drupal-fits-together
+  - try/developer-tools
+projects: [drupal, cms]
+checked: 2026-12-18
+---
+
+La [page de démo sur drupal.org](https://www.drupal.org/drupal-cms/demo) mène à Drupal Forge, qui héberge les sites d’essai. Vous répondez à une petite addition, vous cliquez sur « Express Launch », et vous obtenez un site Drupal CMS à vous. Il est temporaire : n’y mettez rien que vous vouliez garder.
+
+<Reading for="decide">
+
+### Que regarder en 30 minutes
+
+1. **Créez une page (10 minutes).** Prenez un vrai texte et une vraie image à vous. Composez-la dans Canvas, puis changez d’avis sur l’ordre.
+2. **Créez un contenu structuré (5 minutes).** Ajoutez un événement ou une actualité. Remarquez les champs séparés, et les listes où l’élément apparaît.
+3. **Regardez les rôles (5 minutes).** Dans l’administration, trouvez qui peut écrire et qui peut publier.
+4. **Cherchez une fonctionnalité (5 minutes).** Ouvrez Project Browser et cherchez quelque chose dont vous avez besoin.
+5. **Demandez à quelqu’un d’autre (5 minutes).** Laissez une personne qui écrira sur le site changer une phrase, sans l’aider.
+
+### Ce qu’il faut noter
+
+- Ce que vous avez trouvé sans chercher, et ce que vous n’avez pas trouvé
+- Les mots que vos collègues n’ont pas compris
+- Ce qui manquait, et s’il s’agit d’un réglage, d’un module ou d’un développement sur mesure
+
+### Ce que la démo ne montre pas
+
+Votre propre modèle de contenu, votre design, ni la vitesse de votre futur site. Elle montre ce que c’est de travailler avec Drupal chaque jour, et c’est cela que votre équipe vivra.
+
+### Pour garder votre travail
+
+Le lanceur de Drupal CMS est une application pour macOS, Windows et Linux. Il fait tourner un site sur votre ordinateur, sans ligne de commande.
+
+</Reading>
+
+<Reading for="build">
+
+### L’installer avec DDEV
+
+[DDEV](https://docs.ddev.com/en/stable/users/install/) fait tourner Drupal dans des conteneurs, avec les bonnes versions de PHP et de la base de données.
+
+**Drupal CMS :**
+
+```sh
+mkdir my-site && cd my-site
+ddev config --project-type=drupal11 --docroot=web
+ddev start
+ddev composer create-project drupal/cms
+ddev launch
+```
+
+**Drupal core :**
+
+```sh
+mkdir my-site && cd my-site
+ddev config --project-type=drupal12 --docroot=web
+ddev start
+ddev composer create-project drupal/recommended-project
+ddev launch
+```
+
+Le navigateur ouvre l’installateur. Drupal CMS demande un nom, un modèle de site et un compte : commencez avec le modèle appelé Starter. Drupal 12 installe un site vide avec les fonctionnalités habituelles.
+
+Utilisez `drupal11` et `"drupal/recommended-project:^11"` si les modules ou les outils qu’il vous faut ne sont pas prêts pour Drupal 12. Son installateur propose aussi Umami, un site de démonstration avec du contenu en deux langues.
+
+### Que faire en une heure
+
+1. Créez un type de contenu avec une date, une image et une référence vers un autre type.
+2. Listez-le avec Views, trié par date.
+3. Activez JSON:API et ouvrez `/jsonapi` dans votre navigateur.
+4. Ajoutez `$settings['config_sync_directory'] = '../config/sync';` à `web/sites/default/settings.php`, pour que la configuration arrive hors des fichiers envoyés, dans un dossier que vous pouvez versionner.
+5. Lancez `ddev drush config:export`, lisez les fichiers et faites un commit. Drupal CMS comprend Drush. Avec Drupal core, ajoutez-le d’abord, et utilisez Drupal 11 pour l’instant : [Drush n’est pas prêt pour Drupal 12](/fr/try/developer-tools).
+6. Changez un réglage, exportez à nouveau, et regardez la différence dans Git.
+
+La dernière étape montre le mieux en quoi Drupal diffère d’autres outils : ce que vous avez cliqué est devenu un changement que l’on peut relire.
+
+### Recommencer
+
+```sh
+ddev delete --omit-snapshot
+```
+
+Cette commande supprime la base de données. Supprimez aussi le dossier, et il ne reste rien.
+
+</Reading>

@@ -9,11 +9,20 @@ pnpm dev            # local server
 pnpm test           # unit tests and checks on the guides
 pnpm build          # writes dist/
 pnpm test:dist      # checks on the built site
+pnpm french         # no-break spaces and apostrophes of the French texts
 pnpm data:refresh   # versions, usage and end of life from drupal.org
 ```
 
 The guides are in `src/content/guides/en`, one file each. Versions, dates and maturity come from
 `src/data/drupal.json`, through components such as `<Version of="drupal" />`: do not write them in the text.
+
+## Two languages
+
+English is at the root of the site and French under `/fr`, with the same addresses. English comes first: change a guide
+there, then its translation in `src/content/guides/fr`. The tests compare the two, and fail when a source, a link, a
+piece of code, a title or the date of the last check differs. The other texts are in `src/i18n`, side by side.
+
+Type French with ordinary spaces and apostrophes, then run `pnpm french`.
 
 ## The ship
 

@@ -1,0 +1,105 @@
+---
+title: Que savoir avant d’écrire du code ?
+menu: Concepts de développement
+short: D’abord, que ce n’est peut-être pas nécessaire. Ensuite, cinq idées mènent loin, les services, les plugins, les hooks, la configuration et les render arrays.
+roles: [build]
+sources:
+  - label: Créer des modules
+    url: https://www.drupal.org/docs/creating-modules
+  - label: Les hooks sous forme de classes
+    url: https://www.drupal.org/node/3442349
+  - label: Plugin API
+    url: https://www.drupal.org/docs/drupal-apis/plugin-api
+  - label: Gestion de la configuration
+    url: https://www.drupal.org/docs/administering-a-drupal-site/configuration-management
+  - label: Single-directory components
+    url: https://www.drupal.org/docs/develop/theming-drupal/using-single-directory-components
+  - label: Examples for Developers
+    url: https://www.drupal.org/project/examples
+related:
+  - try/developer-tools
+  - understand/how-drupal-fits-together
+  - try/going-further
+projects: [drupal]
+checked: 2026-12-18
+---
+
+## Regardez avant d’écrire
+
+Dans cet ordre : un réglage du cœur, un [module contribué](/fr/understand/modules-and-project-browser), ECA pour une automatisation simple, puis votre propre module. Le code que vous écrivez est du code que vous entretenez. Une correction proposée à un module existant est entretenue par plus de monde que vous.
+
+## Un module est un dossier
+
+Placez-le dans `web/modules/custom`, avec un seul fichier obligatoire :
+
+```yaml
+# my_module.info.yml
+name: My module
+type: module
+core_version_requirement: ^11.3 || ^12
+```
+
+Les classes PHP vont dans `src`, dans l’espace de noms `Drupal\my_module`.
+
+## Les hooks : réagir à Drupal
+
+```php
+namespace Drupal\my_module\Hook;
+
+use Drupal\Core\Hook\Attribute\Hook;
+use Drupal\node\NodeInterface;
+
+class NodeHooks {
+
+  #[Hook('node_presave')]
+  public function presave(NodeInterface $node): void {
+    // Runs before each node is saved.
+  }
+
+}
+```
+
+La classe est déclarée comme service sans autre réglage. Beaucoup de tutoriels montrent encore des fonctions dans un fichier `.module`, l’ancienne façon de faire.
+
+## Les services : demandez ce dont vous avez besoin
+
+Un service fait une seule chose, comme envoyer des e-mails ou charger des entités. Demandez-le dans le constructeur de votre classe, et laissez le conteneur le fournir. Évitez `\Drupal::service()` dans les classes : il cache ce dont la classe dépend et la rend difficile à tester.
+
+## Les plugins : un de plus dans la famille
+
+Un bloc, un formateur de champ, un worker de file d’attente : chacun est un plugin. Vous écrivez une classe dans le dossier attendu, avec un attribut qui la décrit, et Drupal la trouve. Le code plus ancien utilise des annotations dans les commentaires.
+
+## Les événements : à la façon de Symfony
+
+Utilisez un abonné (event subscriber) pour agir sur les requêtes et les réponses, ou sur les événements que des modules annoncent. Pour le contenu, les hooks restent le choix habituel.
+
+## La configuration : des réglages qui voyagent
+
+Tout ce qu’un administrateur règle et que vous voulez déployer est de la configuration. Décrivez la vôtre dans un fichier de schéma. Utilisez la State API pour les valeurs propres à un seul site, comme l’heure du dernier import.
+
+## Les render arrays et le cache
+
+Renvoyez un render array, pas du HTML. Il porte les informations de cache :
+
+```php
+return [
+  '#theme' => 'my_list',
+  '#items' => $items,
+  '#cache' => [
+    'tags' => ['node_list:event'],
+    'contexts' => ['languages'],
+  ],
+];
+```
+
+**Les tags** disent de quoi dépend le résultat, **les contextes** disent ce qui le fait varier. En oublier un est la cause la plus courante d’une page qui ne se met pas à jour.
+
+## Les thèmes : Twig et des composants
+
+Un thème remplace des gabarits et fournit des single-directory components, chacun avec son Twig, son CSS et sa description dans un même dossier. [Canvas](/fr/understand/canvas) peut utiliser les mêmes composants. Gardez la logique hors des gabarits : préparez les données en PHP.
+
+## Apprendre en faisant
+
+- [Creating modules](https://www.drupal.org/docs/creating-modules), le tutoriel officiel
+- [Examples for Developers](https://www.drupal.org/project/examples), de petits modules qui marchent, à lire et à modifier
+- [Drupal at your Fingertips](https://selwynpolit.github.io/d9book/), des réponses courtes avec du code

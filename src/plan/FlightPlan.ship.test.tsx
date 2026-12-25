@@ -5,7 +5,7 @@ import { GUIDE_IDS } from '../lib/guides'
 import FlightPlan from './FlightPlan'
 
 const guides = GUIDE_IDS.map((id) => ({ id, title: `Guide ${id}`, url: `/${id}` }))
-const show = () => render(<FlightPlan guides={guides} />)
+const show = () => render(<FlightPlan locale="en" guides={guides} />)
 const option = (name: string) => screen.getByLabelText(name)
 const button = (name: string) => screen.getByRole('button', { name })
 

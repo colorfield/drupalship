@@ -1,0 +1,26 @@
+---
+import { texts } from '../i18n'
+import Page from '../layouts/Page.astro'
+import Band from './Band.astro'
+import GuideList from './GuideList.astro'
+
+const { ui } = texts(Astro.url)
+---
+
+<Page title={ui.notFoundTitle} description={ui.notFound} noindex night>
+  <slot name="head" slot="head" />
+  <Band of="lost" night>
+    <h1>{ui.notFoundTitle}</h1>
+    <p>{ui.notFound}</p>
+  </Band>
+  <section class="wrap">
+    <h2 class="visually-hidden">{ui.allGuides}</h2>
+    <GuideList />
+  </section>
+</Page>
+
+<style>
+  section {
+    padding-top: 3rem;
+  }
+</style>

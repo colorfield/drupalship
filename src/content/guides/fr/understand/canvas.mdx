@@ -1,0 +1,100 @@
+---
+title: Comment les auteurs construisent-ils des pages ?
+menu: Composer avec Canvas
+short: Avec Canvas, ils disposent des composants que vous fournissez, et voient le résultat au fur et à mesure. Le contenu qui suit une structure fixe a toujours sa place dans des champs.
+sources:
+  - label: Drupal Canvas
+    url: https://www.drupal.org/project/canvas
+  - label: Documentation de Canvas
+    url: https://project.pages.drupalcode.org/canvas/
+  - label: Les composants en Twig
+    url: https://project.pages.drupalcode.org/canvas/sdc-components/
+  - label: Les composants en code
+    url: https://project.pages.drupalcode.org/canvas/code-components/
+  - label: Canvas Headless
+    url: https://project.pages.drupalcode.org/canvas/headless/
+  - label: Paragraphs
+    url: https://www.drupal.org/project/paragraphs
+related:
+  - understand/content-modeling
+  - understand/recipes-and-site-templates
+  - understand/headless-and-integrations
+projects: [canvas, paragraphs]
+checked: 2026-12-17
+---
+
+Canvas est un module contribué, inclus dans Drupal CMS. <Maturity of="canvas" /> Version <Version of="canvas" />, pour <RunsOn of="canvas" />.
+
+<Reading for="decide">
+
+### Ce que les auteurs font sans aide
+
+- Composer une page d’atterrissage avec des composants tout prêts
+- Déplacer, dupliquer et remplir ces composants, et voir un aperçu du résultat
+- Changer une page sans demander à un développeur
+
+### Ce qui reste maîtrisé
+
+- Les composants eux-mêmes, et donc le design
+- Qui peut créer, modifier et publier
+
+Les auteurs choisissent les pièces, pas les couleurs ni les espacements. C’est ce qui garde un site cohérent après deux ans.
+
+### Des champs ou Canvas ?
+
+<div class="table">
+
+| Contenu                                                   | Utilisez   |
+| --------------------------------------------------------- | ---------- |
+| Une page d’accueil, une campagne, une page d’atterrissage | Canvas     |
+| Événements, actualités, personnes, publications           | Des champs |
+
+</div>
+
+Si vous devez avoir plus de dix pages de la même sorte, utilisez des champs. Vous pourrez alors les lister, les trier et en changer l’apparence d’un coup. Canvas a aussi des gabarits qui placent ces champs dans la page.
+
+### Ce que cela coûte
+
+Canvas a besoin d’un jeu de composants. Un modèle de site en apporte un, prêt à adapter. Avec votre propre design, chaque composant doit être conçu, construit et testé. Commencez avec une dizaine, et ajoutez-en quand les auteurs en demandent.
+
+</Reading>
+
+<Reading for="build">
+
+### Deux sortes de composants
+
+- **Les single-directory components :** du Twig, du CSS et un fichier YAML qui décrit les propriétés et les emplacements (slots). Ils vivent dans votre thème ou votre module, dans Git.
+- **Les composants en code :** du JavaScript et du CSS, rendus avec Preact. Vous pouvez les écrire dans le navigateur ou dans un projet local.
+
+Préférez les premiers quand le reste de votre thème est en Twig. Les seconds conviennent à une équipe habituée à React.
+
+Un composant commence ainsi :
+
+```yaml
+name: Card
+status: stable
+props:
+  type: object
+  required: [title]
+  properties:
+    title:
+      type: string
+      title: Title
+      examples: ['Open day']
+```
+
+Des titres et des exemples clairs comptent : c’est le formulaire que verront les auteurs.
+
+### Des gabarits pour le contenu structuré
+
+Un gabarit de contenu place les champs d’un type de contenu dans une mise en page Canvas. Des emplacements peuvent rester ouverts, pour qu’un article ajoute ses propres composants.
+
+### Avec un front-end séparé
+
+Canvas Headless permet à l’éditeur d’afficher les composants de votre propre application. Voyez [Drupal comme CMS headless](/fr/understand/headless-and-integrations).
+
+### Ce que vous trouverez sur les sites existants
+
+**Layout Builder**, dans le cœur, dispose des blocs et des champs en sections. **Paragraphs**, un module contribué, empile des morceaux de contenu typés dans un champ. Beaucoup de sites reposent sur eux, et les deux sont toujours disponibles. Rien ne presse de les remplacer. Pour un nouveau site, commencez avec Canvas.
+
+</Reading>

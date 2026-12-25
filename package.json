@@ -17,6 +17,7 @@
     "test:dist": "vitest run tests/dist.test.ts",
     "lint": "eslint .",
     "format": "prettier --write .",
+    "french": "tsx scripts/french.ts",
     "data:refresh": "tsx scripts/refresh-data.ts",
     "pictures": "tsx scripts/pictures.ts"
   },

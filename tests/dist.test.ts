@@ -66,11 +66,11 @@ test('every picture of the ship that a page names exists', () => {
   expect([...new Set(named)].filter((url) => !existsSync(join(DIST, url)))).toEqual([])
 })
 
-const guides = pages.filter(({ file }) => /^(decide|understand|ai|try)\//.test(file))
+const guides = pages.filter(({ file }) => /^(fr\/)?(decide|understand|ai|try)\//.test(file))
 
 test.each(guides)('$file holds both readings, or is marked for developers', ({ root }) => {
   const readings = root.querySelectorAll('section[data-for]').map((e) => e.getAttribute('data-for'))
-  const developersOnly = root.querySelector('.only')?.text.trim() === 'Written for developers'
+  const developersOnly = root.querySelector('.only') !== null
   expect(readings).toEqual(developersOnly ? [] : ['decide', 'build'])
 })
 
@@ -79,4 +79,43 @@ test.each(pages)('$file sets the role and the theme before the first stylesheet'
   const script = head.indexOf('dataset.role')
   expect(script).toBeGreaterThan(0)
   expect(script).toBeLessThan(head.search(/<link[^>]+rel="?stylesheet|<style/))
+})
+
+/** The address of a page, out of the name of its file. */
+const addressOf = (file: string) => `/${file.replace(/(^|\/)index\.html$|\.html$/, '')}`
+const addresses = new Map(pages.map(({ file, root }) => [addressOf(file), root]))
+const isFrench = (address: string) => /^\/fr(\/|$)/.test(address)
+
+test('every page exists in both languages', () => {
+  const [french, english] = [true, false].map((wanted) =>
+    [...addresses.keys()].filter((address) => isFrench(address) === wanted),
+  )
+  expect(french.sort()).toEqual(english.map((address) => (address === '/' ? '/fr' : `/fr${address}`)).sort())
+})
+
+test.each([...addresses])('%s says its language, and where the other one is', (address, root) => {
+  const lang = root.querySelector('html')!.getAttribute('lang')
+  expect(lang).toBe(isFrench(address) ? 'fr' : 'en')
+  const other = root.querySelector('header a.language')!
+  expect(other.getAttribute('lang')).toBe(lang === 'fr' ? 'en' : 'fr')
+  expect(addresses.has(other.getAttribute('href')!)).toBe(true)
+
+  const alternates = Object.fromEntries(
+    root
+      .querySelectorAll('link[rel=alternate]')
+      .map((e) => [e.getAttribute('hreflang'), new URL(e.getAttribute('href')!).pathname]),
+  )
+  if (address.endsWith('/404')) return expect(alternates).toEqual({})
+  expect(alternates[lang!]).toBe(address)
+  expect(alternates[lang === 'fr' ? 'en' : 'fr']).toBe(other.getAttribute('href'))
+  expect(alternates['x-default']).toBe(alternates.en)
+})
+
+test.each([...addresses])('%s only leads to pages that exist, in its language', (address, root) => {
+  const links = root
+    .querySelectorAll('a[href^="/"]')
+    .filter((e) => !e.classList.contains('language'))
+    .map((e) => e.getAttribute('href')!)
+  expect(links.length).toBeGreaterThan(5)
+  expect(links.filter((href) => !addresses.has(href) || isFrench(href) !== isFrench(address))).toEqual([])
 })

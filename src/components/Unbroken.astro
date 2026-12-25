@@ -1,0 +1,9 @@
+---
+interface Props {
+  text: string
+}
+// "convient-il" stays on one line: a browser would break it after its hyphen.
+const pieces = Astro.props.text.split(/(\S+-\S+)/)
+---
+
+{pieces.map((piece, i) => (i % 2 ? <span style="white-space: nowrap">{piece}</span> : piece))}

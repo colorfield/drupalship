@@ -1,0 +1,91 @@
+---
+title: Combien de temps une version est-elle prise en charge ?
+menu: Versions et sécurité
+short: Une version majeure est prise en charge quatre ans ou un peu plus. Entre-temps, des mises à jour de sécurité arrivent régulièrement. Décidez donc tôt qui les applique.
+sources:
+  - label: Calendrier des versions
+    url: https://www.drupal.org/about/core/policies/core-release-cycles/schedule
+  - label: Processus de publication des versions
+    url: https://www.drupal.org/about/core/policies/core-release-cycles/release-process-overview
+  - label: Politique des avis de sécurité
+    url: https://www.drupal.org/drupal-security-team/security-advisory-process-and-permissions-policy
+  - label: Fin de vie de Drupal 7
+    url: https://www.drupal.org/about/drupal-7/d7eol
+  - label: Mettre à niveau Drupal
+    url: https://www.drupal.org/docs/upgrading-drupal
+  - label: Upgrade Status
+    url: https://www.drupal.org/project/upgrade_status
+  - label: Prérequis PHP
+    url: https://www.drupal.org/docs/getting-started/system-requirements/php-requirements
+related:
+  - decide/hosting
+  - decide/cost-and-team
+  - understand/modules-and-project-browser
+projects: [drupal, upgrade_status]
+checked: 2026-12-17
+---
+
+<div class="table">
+
+| Version   | Fin de prise en charge   |
+| --------- | ------------------------ |
+| Drupal 12 | <EndOfLife major={12} /> |
+| Drupal 11 | <EndOfLife major={11} /> |
+| Drupal 10 | <EndOfLife major={10} /> |
+
+</div>
+
+La version actuelle est la <Version of="drupal" />.
+
+<Reading for="decide">
+
+### Ce qu’il faut prévoir
+
+- **Chaque mois :** de petites mises à jour. Une mise à jour de sécurité peut devoir s’appliquer dans la journée.
+- **Deux fois par an :** une version mineure. Chacune est prise en charge huit mois : vous ne pouvez pas en sauter beaucoup.
+- **Tous les deux ans :** une nouvelle version majeure. Vous pouvez attendre avant d’y passer, mais pas en sauter une : le chemin de la 10 à la 12 passe par la 11.
+
+Une mise à niveau majeure est un projet, pas un clic. Le travail dépend surtout du nombre de modules et de votre code sur mesure.
+
+### Avec quelle version commencer
+
+Drupal 12 a la plus longue prise en charge devant lui. Certains modules et outils très répandus ne sont pas encore prêts : vérifiez d’abord [ceux dont vous avez besoin](/fr/understand/modules-and-project-browser). Drupal 11 reste un bon choix, avec une mise à niveau majeure à prévoir avant sa fin de vie.
+
+### Si vous êtes sur Drupal 7
+
+La prise en charge de sécurité s’est arrêtée le 5 janvier 2025. Il n’y a pas de mise à jour vers une version actuelle : vous construisez un nouveau site et vous migrez le contenu. C’est un bon moment pour abandonner ce que personne ne lit. Quelques fournisseurs certifiés vendent une prise en charge étendue, qui fait gagner du temps mais ne remplace pas la migration.
+
+### La question à poser
+
+Si une faille grave est annoncée un mercredi soir, qui met notre site à jour, et quand ? Si personne ne sait répondre, réglez ce point avant l’ouverture.
+
+</Reading>
+
+<Reading for="build">
+
+### Passer à la version majeure suivante
+
+1. Passez à une version mineure récente de votre version majeure actuelle.
+2. Installez [Upgrade Status](https://www.drupal.org/project/upgrade_status). Il liste ce qui n’est pas compatible dans vos modules et dans votre propre code.
+3. Mettez à jour ou remplacez ces modules, et corrigez les appels dépréciés.
+4. Mettez PHP à niveau. Drupal 12 demande PHP 8.5, que Drupal 11.5 accepte déjà : vous pouvez donc changer PHP en premier.
+5. Mettez le cœur à niveau avec Composer, puis lancez les mises à jour de la base de données.
+
+On ne peut pas sauter de version majeure.
+
+### Les versions de sécurité
+
+Les versions de sécurité du cœur sortent en général le troisième mercredi du mois, à partir de midi à New York. Certains mois n’en ont pas. Une faille grave peut être corrigée en dehors de cette fenêtre.
+
+```sh
+composer outdated "drupal/*"
+composer audit
+```
+
+`composer audit` signale les vulnérabilités connues dans tout ce que vous avez installé, bibliothèques comprises. Lancez-le dans votre intégration continue.
+
+### Ce qui est couvert
+
+L’équipe de sécurité publie des avis pour les versions stables du cœur et des projets qui ont choisi d’en bénéficier. Ceux-ci portent un bouclier sur leur page. Les versions alpha, bêta, candidates et de développement ne sont pas couvertes, quel que soit le projet. L’équipe ne relit pas les modules à l’avance : un bouclier signifie qu’une faille signalée est traitée, pas que le code a été audité.
+
+</Reading>

@@ -1,11 +1,12 @@
 ---
-import { roles } from '../i18n/en'
+import { texts } from '../i18n'
 import type { Role } from '../lib/guides'
 
 interface Props {
   for: Role
 }
 const { for: role } = Astro.props
+const { roles } = texts(Astro.url)
 ---
 
 <section data-for={role}>

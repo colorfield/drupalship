@@ -1,0 +1,46 @@
+---
+import { texts } from '../i18n'
+import { localize, pathOf } from '../i18n/locale'
+
+const { locale, ui } = texts(Astro.url)
+const other = locale === 'en' ? 'fr' : 'en'
+const path = pathOf(Astro.url.pathname)
+// The page of a lost visitor has no counterpart: the home page of the other language will do.
+const href = localize(path === '/404' ? '/' : path, other)
+---
+
+<a
+  class="language"
+  href={href}
+  lang={other}
+  hreflang={other}
+  aria-label={ui.otherLanguage}
+  title={ui.otherLanguage}
+>
+  {other.toUpperCase()}
+</a>
+
+<script>
+  // The plan of the home page and the role are in the address: they go along.
+  const link = document.querySelector<HTMLAnchorElement>('.language')!
+  for (const event of ['pointerdown', 'focus', 'click'])
+    link.addEventListener(event, () => {
+      link.search = location.search
+    })
+</script>
+
+<style>
+  .language {
+    display: grid;
+    place-items: center;
+    min-width: 2.75rem;
+    height: 2.75rem;
+    font-family: var(--display);
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1;
+  }
+  .language:hover {
+    color: var(--link);
+  }
+</style>

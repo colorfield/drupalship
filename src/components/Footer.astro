@@ -1,6 +1,8 @@
 ---
 import { drupalData } from '../data/drupal'
-import { formatDate, ui } from '../i18n/en'
+import { texts } from '../i18n'
+
+const { formatDate, to, ui } = texts(Astro.url)
 ---
 
 <footer>
@@ -8,7 +10,7 @@ import { formatDate, ui } from '../i18n/en'
     <nav aria-label={ui.footerNav}>
       <ul>
         <li>
-          <a href="/about">{ui.about}</a>
+          <a href={to('/about')}>{ui.about}</a>
         </li>
         <li>
           <a href="https://github.com/colorfield/drupalship">GitHub</a>

@@ -1,11 +1,12 @@
 ---
 import { maturity, type Level } from '../data/drupal'
-import { ui } from '../i18n/en'
+import { texts } from '../i18n'
 
 // Either the drupal.org project behind the capability, or the level itself
 // when there is no release to read it from.
 type Props = { of: string; level?: never } | { level: Level; of?: never }
 const { of, level } = Astro.props
+const { ui } = texts(Astro.url)
 const shown = level ?? maturity(of!)
 ---
 

@@ -18,7 +18,7 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'never',
   build: { format: 'file' },
-  integrations: [mdx(), react(), sitemap(), studio],
+  integrations: [mdx(), react(), sitemap({ filter: (page) => !page.endsWith('/404') }), studio],
   // The comments of the default theme are too pale on our panels.
   markdown: { shikiConfig: { theme: 'github-dark-default' } },
 })

@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { describeShip, inside, type Note } from '../i18n/en.plan'
+import type { Note, PlanTexts } from '../i18n/plan'
 import type { Area } from '../ship/stage'
 import Inside from './Inside'
 import type { Need, Opinion, Size } from './rules'
@@ -15,6 +15,7 @@ const PICTURE = { size: 'editorial', needs: ['languages', 'review', 'ai'] } sati
 }
 
 interface Props {
+  texts: PlanTexts
   size: Size
   needs: Need[]
   opinion: Opinion
@@ -39,7 +40,8 @@ function room(slot: HTMLElement, canvas: HTMLElement): Area {
   return { x, y: title - box.top + 8, width, height: bottom - title - 24 }
 }
 
-export default function Ship({ size, needs, opinion, departed, notes }: Props) {
+export default function Ship({ texts, size, needs, opinion, departed, notes }: Props) {
+  const { describeShip, inside } = texts
   const slot = useRef<HTMLDivElement>(null)
   const host = useRef<HTMLDivElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
@@ -140,7 +142,7 @@ export default function Ship({ size, needs, opinion, departed, notes }: Props) {
         </button>
       )}
       {stage && view === 'inside' && (
-        <Inside stage={stage} notes={notes} onClose={() => setView('closing')} />
+        <Inside words={inside} stage={stage} notes={notes} onClose={() => setView('closing')} />
       )}
     </div>
   )

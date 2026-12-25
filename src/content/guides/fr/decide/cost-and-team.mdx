@@ -1,0 +1,103 @@
+---
+title: Combien coûte un projet Drupal, et qui faut-il ?
+menu: Coût et équipe
+short: Il n’y a pas de licence à payer. Vous payez le travail, c’est-à-dire la conception, la construction, la migration et l’entretien. Prévoyez l’entretien dès le départ.
+sources:
+  - label: Licence de Drupal
+    url: https://www.drupal.org/about/licensing
+  - label: Processus de publication des versions
+    url: https://www.drupal.org/about/core/policies/core-release-cycles/release-process-overview
+  - label: Calendrier des versions
+    url: https://www.drupal.org/about/core/policies/core-release-cycles/schedule
+  - label: Modèles de site
+    url: https://www.drupal.org/browse/site-templates
+  - label: Partenaires certifiés Drupal
+    url: https://www.drupal.org/drupal-services
+related:
+  - decide/versions-and-security
+  - decide/hosting
+  - understand/content-modeling
+projects: [drupal]
+checked: 2026-12-17
+---
+
+Drupal est gratuit, pour tout usage, sous licence GPL. Personne ne peut annoncer un prix sans connaître votre contenu : ce guide liste donc ce qui le fait varier.
+
+<Reading for="decide">
+
+### Ce qui augmente le coût
+
+- **Le modèle de contenu.** Dix types de contenu liés entre eux coûtent plus que trois qui ne le sont pas.
+- **La migration.** Déplacer le contenu est rarement le plus dur. Le trier, le nettoyer et décider quoi abandonner prend plus de temps que prévu.
+- **Les intégrations.** Chaque système relié ajoute du travail au départ, puis à chaque fois que ce système change.
+- **Les langues.** La mise en place est rapide. Traduire et tenir les traductions à jour ne l’est pas.
+- **Les modules contribués.** Ils font gagner du temps de développement, puis demandent de l’entretien chaque mois.
+- **Un design sur mesure.** Chaque composant doit être dessiné, construit et testé.
+
+### Ce qui le réduit
+
+- Partir de [Drupal CMS](/fr/decide/drupal-cms-or-core) et accepter ses choix
+- Partir d’un modèle de site : la plupart sont gratuits, quelques-uns sont payants
+- Ouvrir avec moins de contenu et moins de fonctionnalités
+- Passer une heure ou deux sur le [modèle de contenu](/fr/understand/content-modeling) avant de construire quoi que ce soit
+
+### Budgéter l’entretien
+
+Des mises à jour arrivent chaque mois, de plus grandes deux fois par an, et une version majeure tous les deux ans environ. Réservez du temps pour elles, ou un contrat qui les couvre. Un site sans entretien devient un risque de sécurité.
+
+### Qui il vous faut
+
+- Une personne qui décide du contenu, dans votre organisation
+- Une personne pour le site building, qui met en place les types de contenu, les listes et les permissions
+- Une personne pour le développement front-end, chargée du design
+- Une personne pour le développement back-end, chargée des intégrations et des fonctionnalités sur mesure
+- Une personne qui s’occupe de l’hébergement et des mises à jour
+
+Une même personne peut tenir plusieurs de ces rôles. Le premier est difficile à confier à d’autres.
+
+### Questions à poser à une agence
+
+- Peut-on voir un site que vous entretenez depuis plusieurs années ?
+- Qui applique une mise à jour de sécurité, et dans quel délai ?
+- Gardons-nous le code, le contenu et les accès si nous nous séparons ?
+- Que contribuez-vous à Drupal ?
+
+La Drupal Association tient une liste de partenaires certifiés, un point de départ pour votre recherche.
+
+</Reading>
+
+<Reading for="build">
+
+### Les compétences
+
+- **Site building :** types de contenu, Views, permissions et workflows, sans code
+- **Front-end :** Twig, single-directory components, CSS
+- **Back-end :** PHP, Composer et les idées de Symfony que Drupal utilise, comme les services et les événements
+- **Exploitation :** déploiement, sauvegardes, surveillance
+
+Qui connaît PHP peut commencer par le site building, puis passer aux [concepts](/fr/try/development-concepts).
+
+### Le rythme de l’entretien
+
+| Quand             | Quoi                                                      |
+| ----------------- | --------------------------------------------------------- |
+| Chaque mois       | Versions correctives du cœur, et mises à jour des modules |
+| Tous les six mois | Une version mineure du cœur                               |
+| Tous les deux ans | Une version majeure du cœur                               |
+
+Les versions de sécurité du cœur sortent en général le troisième mercredi du mois. Gardez quelqu’un de disponible ce soir-là ou le lendemain matin.
+
+### Estimer à partir d’un inventaire
+
+Comptez avant de chiffrer : types de contenu et leurs champs, listes et pages de recherche, rôles, langues, systèmes reliés, contenu à migrer, composants de page. Les inconnues de cette liste sont votre risque. Construisez d’abord l’intégration que vous connaissez le moins.
+
+### Quand faire appel à une agence
+
+- Pour une première migration depuis Drupal 7
+- Pour une première grande intégration
+- Pour un second avis sur le modèle de contenu, avant qu’il soit difficile à changer
+- Quand personne dans l’équipe ne peut suivre les versions de sécurité
+
+Une courte mission au début coûte en général moins cher qu’un sauvetage à la fin.
+
+</Reading>

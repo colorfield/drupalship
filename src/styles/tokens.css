@@ -57,7 +57,7 @@
   --cut: 1.1rem; /* what a panel loses of its corner */
 }
 
-@media (max-width: 52rem) {
+@media (max-width: 60rem) {
   :root {
     --bar: 6.25rem; /* two rows */
     --stuck: 3.25rem; /* the second one */

@@ -1,0 +1,124 @@
+---
+title: Quels outils utilisent les développeurs Drupal ?
+menu: Outils de développement
+short: DDEV pour le faire tourner, Composer pour installer, Drush pour piloter, et PHPStan avec Coder pour vérifier. Tous sont open source.
+roles: [build]
+sources:
+  - label: DDEV
+    url: https://docs.ddev.com/en/stable/
+  - label: Débogage pas à pas dans DDEV
+    url: https://docs.ddev.com/en/stable/users/debugging-profiling/step-debugging/
+  - label: Drush
+    url: https://www.drush.org
+  - label: PHPStan pour Drupal
+    url: https://github.com/mglaman/phpstan-drupal
+  - label: Coder
+    url: https://www.drupal.org/project/coder
+  - label: Les patchs avec Composer
+    url: https://www.drupal.org/docs/develop/using-composer/manage-dependencies
+  - label: Éditeurs et IDE
+    url: https://www.drupal.org/docs/develop/development-tools/editors-and-ides
+related:
+  - try/development-concepts
+  - try/try-drupal
+  - ai/building-with-ai
+projects: [drupal]
+checked: 2026-12-18
+---
+
+<div class="table">
+
+| Outil    | À quoi il sert                                   |
+| -------- | ------------------------------------------------ |
+| DDEV     | Faire tourner le site en local, en conteneurs    |
+| Composer | Installer et mettre à jour Drupal et ses modules |
+| Drush    | Piloter le site en ligne de commande             |
+| PHPStan  | Trouver des erreurs sans exécuter le code        |
+| Coder    | Vérifier et corriger le standard de code         |
+| Xdebug   | S’arrêter sur une ligne et regarder les valeurs  |
+
+</div>
+
+## Les commandes d’une journée ordinaire
+
+```sh
+ddev start
+ddev composer install
+ddev drush updatedb
+ddev drush config:import
+ddev drush cache:rebuild
+```
+
+Lancez-les après chaque `git pull`, et votre site correspond au code. `ddev drush user:login` vous donne un lien pour vous connecter sans mot de passe.
+
+## Drush et Drupal vont ensemble
+
+Chaque version de Drush prend en charge certaines versions de Drupal. Demandez `drush/drush` à Composer sans numéro de version, et il choisit la bonne pour Drupal 11.
+
+Sur Drupal 12, ni la version stable ni la version candidate ne s’installaient lors de notre vérification, seulement la branche de développement de Drush 14. Le cœur 12 a désormais sa propre commande pour l’essentiel :
+
+```sh
+ddev exec vendor/bin/dr ex:install some_module
+ddev exec vendor/bin/dr recipe:apply ../recipes/some_recipe
+ddev exec vendor/bin/dr cache:rebuild
+```
+
+Le chemin d’une recette part de la racine web. La commande n’exporte pas la configuration et ne lance pas les mises à jour de la base de données. Si votre travail dépend de Drush, commencez sur Drupal 11.
+
+## Vérifier votre code
+
+```sh
+ddev composer require --dev drupal/core-dev --update-with-all-dependencies
+ddev exec phpcs --standard=Drupal,DrupalPractice web/modules/custom
+ddev exec phpstan analyze web/modules/custom
+```
+
+`drupal/core-dev` apporte PHPUnit, Coder et PHPStan avec son extension pour Drupal, dans des versions qui conviennent à votre cœur. Sur Drupal CMS, Composer demande si vous faites confiance à deux plugins dont ces outils ont besoin. `phpcbf` corrige de lui-même la plupart des erreurs de mise en forme.
+
+Lancez les mêmes commandes dans votre intégration continue, avec `composer audit`.
+
+## Déboguer
+
+```sh
+ddev xdebug on
+```
+
+Désactivez-le ensuite, car il ralentit chaque page. Pour voir quel gabarit affiche un élément, activez le débogage Twig sous Configuration, Développement, Paramètres de développement. Les noms apparaissent en commentaires dans le HTML.
+
+## Choisir un éditeur
+
+Tout éditeur qui comprend PHP fait l’affaire. Deux options open source :
+
+- **VSCodium**, avec des extensions pour PHP, Twig et Xdebug
+- **Neovim** ou **Vim**, avec un serveur de langage PHP
+
+drupal.org décrit les réglages de plusieurs éditeurs.
+
+## Appliquer un patch
+
+Une correction existe souvent dans un ticket avant d’être publiée. Composer peut l’appliquer pour vous chaque fois qu’il installe le module :
+
+```sh
+ddev composer require cweagans/composer-patches:~2.0
+```
+
+Téléchargez le patch dans votre dépôt, et nommez-le dans `composer.json` :
+
+```json
+"extra": {
+  "patches": {
+    "drupal/some_module": {
+      "Short reason, with the issue number": "patches/some_module-fix.patch"
+    }
+  }
+}
+```
+
+Puis appliquez-le :
+
+```sh
+ddev composer patches-relock
+ddev composer patches-repatch
+```
+
+Mettez `patches.lock.json` dans le commit avec le reste. Ne faites pas de lien vers le fichier sur drupal.org : il peut changer après votre lecture. Retirez le patch une fois la correction publiée.

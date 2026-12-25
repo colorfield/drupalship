@@ -1,11 +1,12 @@
 ---
 import { latestMajor, project } from '../data/drupal'
-import { ui } from '../i18n/en'
+import { texts } from '../i18n'
 
 interface Props {
   /** drupal.org name, label and purpose of each module. */
   list: [name: string, label: string, purpose: string][]
 }
+const { formatNumber, ui } = texts(Astro.url)
 const major = latestMajor()
 const rows = Astro.props.list
   .map(([name, label, purpose]) => ({ name, label, purpose, ...project(name) }))
@@ -30,7 +31,7 @@ const rows = Astro.props.list
             <a href={`https://www.drupal.org/project/${name}`}>{label}</a>
             <span class="purpose">{purpose}</span>
           </th>
-          <td class="number">{usage?.toLocaleString('en-GB')}</td>
+          <td class="number">{usage && formatNumber(usage)}</td>
           <td class="ready">{core.includes(major) ? ui.modules.ready : ui.modules.notYet}</td>
         </tr>
       ))}

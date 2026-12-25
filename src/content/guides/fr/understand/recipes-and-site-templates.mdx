@@ -1,0 +1,93 @@
+---
+title: Que sont les recettes et les modèles de site ?
+menu: Recettes et modèles
+short: Une recette ajoute une fonctionnalité à votre site en une étape. Un modèle de site est un point de départ complet, avec un design et du contenu d’exemple.
+sources:
+  - label: Recettes
+    url: https://www.drupal.org/docs/extending-drupal/drupal-recipes
+  - label: Télécharger et appliquer une recette
+    url: https://www.drupal.org/docs/extending-drupal/drupal-recipes/how-to-download-and-apply-drupal-recipes
+  - label: L’initiative Recipes
+    url: https://project.pages.drupalcode.org/distributions_recipes/
+  - label: Modèles de site
+    url: https://www.drupal.org/browse/site-templates
+  - label: Distributions
+    url: https://www.drupal.org/docs/distributions
+related:
+  - decide/drupal-cms-or-core
+  - understand/modules-and-project-browser
+  - try/try-drupal
+projects: [drupal, cms]
+checked: 2026-12-17
+---
+
+Une recette (recipe) installe des modules et les règle, pour qu’une fonctionnalité marche tout de suite : un blog, un agenda, un workflow éditorial. Elle s’applique une fois, et le résultat appartient à votre site.
+
+<Reading for="decide">
+
+### Ce que vous donne un modèle de site
+
+Des pages, des types de contenu, un design et du contenu d’exemple, pour un usage donné : une association, un événement, un logiciel. Vous voyez un site qui fonctionne dès le premier jour. La plupart des modèles sont gratuits, quelques-uns sont payants.
+
+### Ce qui reste à faire
+
+- Votre propre contenu, l’essentiel du travail
+- Vos couleurs, votre logo et vos mots
+- Des rôles et des permissions qui correspondent à votre équipe
+- Les pages légales, les cookies, les contrôles d’accessibilité
+- Les fonctionnalités que le modèle n’a pas
+
+Un modèle épargne les premières semaines, pas le projet.
+
+### Avant d’en choisir un
+
+- Sa structure correspond-elle à votre contenu ? Le design est plus facile à changer que la structure.
+- Qui le maintient, et pour quelle version de Drupal ?
+- Les auteurs y sont-ils à l’aise ? Laissez l’un d’eux écrire une page.
+- S’il est payant, que comprend le prix : mises à jour, assistance, un site ou plusieurs ?
+
+Essayez-en deux ou trois sur un site de test. Cela prend moins de temps que de lire leurs descriptions.
+
+</Reading>
+
+<Reading for="build">
+
+### Appliquée, pas installée
+
+```sh
+composer require drupal/some_recipe
+drush recipe ../recipes/some_recipe
+drush cache:rebuild
+```
+
+Le cœur sait aussi le faire sans Drush, avec `php core/scripts/drupal recipe` et le chemin de la recette.
+
+Une fois la recette appliquée, Drupal n’en dépend plus. Vous changez la configuration comme n’importe quelle autre, et une version plus récente de la recette ne fait rien à votre site. Aucune commande ne l’annule.
+
+Sur un site existant, appliquez-la d’abord à une copie. Une configuration qui existe déjà sous le même nom peut créer un conflit. Puis exportez, lisez la différence et faites un commit.
+
+### Pas la même chose qu’une distribution
+
+Une **distribution** est une copie complète de Drupal avec son propre profil d’installation. Vous la choisissez au départ, et vos mises à jour dépendent de ses mainteneurs. Une **recette** peut s’appliquer à tout moment, se combiner avec d’autres, puis s’oublier.
+
+### Écrire la vôtre
+
+Une recette est un dossier avec un fichier `recipe.yml` :
+
+```yaml
+name: Event calendar
+type: Content type
+recipes:
+  - core/recipes/editorial_workflow
+install:
+  - datetime_range
+  - views
+config:
+  actions:
+    user.role.content_editor:
+      grantPermission: 'create event content'
+```
+
+Mettez les fichiers de configuration de la fonctionnalité dans un dossier `config` à côté. Si vous construisez des sites semblables, cela remplace la liste de contrôle que vous suivez à la main.
+
+</Reading>

@@ -1,0 +1,88 @@
+---
+title: Drupal CMS ou Drupal core ?
+menu: Drupal CMS ou core
+short: Ils répondent à deux besoins différents. Drupal CMS vous donne des fonctionnalités courantes prêtes à l’emploi. Drupal core, le cœur, vous donne les fondations, et vous choisissez tout le reste.
+sources:
+  - label: Drupal CMS, page du projet
+    url: https://www.drupal.org/project/cms
+  - label: Drupal CMS 2.3.1, paquets requis
+    url: https://git.drupalcode.org/project/cms/-/blob/2.3.1/composer.json
+  - label: Recette de base de Drupal CMS, modules installés
+    url: https://git.drupalcode.org/project/drupal_cms_site_template_base/-/blob/2.3.1/composer.json
+  - label: Guide d’utilisation de Drupal CMS, mise à jour du cœur
+    url: https://project.pages.drupalcode.org/drupal_cms/updates/core/
+  - label: Guide d’utilisation de Drupal CMS, modules
+    url: https://project.pages.drupalcode.org/drupal_cms/customize/modules/
+  - label: Appliquer une recette
+    url: https://www.drupal.org/docs/extending-drupal/drupal-recipes/how-to-download-and-apply-drupal-recipes
+  - label: Modules inclus dans le cœur 12
+    url: https://git.drupalcode.org/project/drupal/-/tree/12.0.1/core/modules
+related:
+  - decide/is-drupal-right-for-me
+  - understand/recipes-and-site-templates
+  - understand/modules-and-project-browser
+projects: [drupal, cms]
+checked: 2026-12-17
+---
+
+Les deux sont Drupal. Drupal CMS, c’est le cœur plus une sélection de modules contribués, installés et configurés pour vous. Une fois installé, c’est un site Drupal ordinaire.
+
+<Reading for="decide">
+
+### Drupal CMS, pour des fonctionnalités prêtes
+
+Il convient à un site aux besoins courants : pages composées visuellement, médiathèque, publication programmée, réglages pour les moteurs de recherche, consentement aux cookies. Vous partez d’un modèle de site et vous l’adaptez. Les fonctionnalités d’IA sont facultatives.
+
+### Drupal core, pour un ensemble plus réduit
+
+Il convient à un projet qui a sa propre structure de contenu, un front-end séparé, ou une équipe qui veut choisir chaque pièce. Le cœur couvre déjà les types de contenu, les médias, les rôles, le workflow éditorial, plusieurs langues et une API. Le reste est votre choix, et votre travail.
+
+### Ce que chacun vous demande
+
+Avec son modèle Starter, Drupal CMS apporte plus de 40 modules contribués. Chacun a ses mainteneurs, ses versions et ses mises à jour de sécurité. Le cœur seul a bien moins de pièces à suivre, mais chaque fonctionnalité ajoutée plus tard rejoint la liste. Dans les deux cas, prévoyez qui applique les mises à jour.
+
+### La version de départ
+
+Drupal CMS <Version of="cms" /> tourne sur Drupal 11 (fin de prise en charge : <EndOfLife major={11} />). Le cœur est disponible en version <Version of="drupal" /> (fin de prise en charge : <EndOfLife major={12} />). Commencer avec Drupal CMS aujourd’hui, c’est prévoir le passage à Drupal 12 dans ce délai. Commencer sur Drupal 12, c’est vérifier que [les modules dont vous avez besoin](/fr/understand/modules-and-project-browser) sont prêts.
+
+### Peut-on changer d’avis ?
+
+En partie. Vous pouvez ajouter plus tard des fonctionnalités au cœur, et retirer des modules d’un site Drupal CMS. Retirer demande plus de soin qu’ajouter : si vous pensez abandonner l’essentiel de ce qu’apporte Drupal CMS, partez du cœur.
+
+</Reading>
+
+<Reading for="build">
+
+### Deux points de départ
+
+```sh
+composer create-project drupal/cms
+composer create-project drupal/recommended-project
+```
+
+Le premier exige le cœur `^11.5` : il ne s’installe donc pas encore sur Drupal 12. Le second vous donne la version actuelle du cœur, <Version of="drupal" />.
+
+### Rien qui s’appelle Drupal CMS à mettre à jour
+
+Drupal CMS est un ensemble de recettes appliquées pendant l’installation. Une recette installe des modules et écrit la configuration une fois, puis son travail est fini. La configuration est à vous, et une version plus récente de Drupal CMS ne change pas votre site. Vous mettez à jour le cœur et chaque module, comme sur tout site Drupal.
+
+L’écran de mise à jour ne gère que les versions correctives du cœur. Les mises à jour mineures et majeures passent par Composer.
+
+### Les recettes fonctionnent aussi sur le cœur
+
+```sh
+composer require drupal/some_recipe
+drush recipe ../recipes/some_recipe
+```
+
+Le cœur en fournit quelques-unes, comme le workflow éditorial et les types de médias. Vous pouvez donc partir du cœur et n’ajouter que les fonctionnalités voulues. Aucune commande n’annule une recette : exportez votre configuration, faites un commit et sauvegardez la base de données avant d’en appliquer une.
+
+### Retirer ce qui ne sert pas
+
+Vous pouvez désinstaller les modules venus avec Drupal CMS. Lisez d’abord l’écran de confirmation : il liste la configuration qui part avec le module, et la suppression est définitive. Désinstallez et déployez ce changement avant de retirer le paquet avec Composer.
+
+### Recherche et formulaires sur le cœur 12
+
+Les modules Search et Contact ont quitté le cœur avec la version 12. La perte est mince : les sites les remplaçaient couramment par Search API et Webform. Avant de commencer, vérifiez que chaque module nécessaire tourne sur la version choisie. [Les plus courants sont listés ici](/fr/understand/modules-and-project-browser).
+
+</Reading>
