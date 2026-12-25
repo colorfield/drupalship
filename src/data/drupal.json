@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17",
+  "updated": "2026-12-25",
   "majors": [
     {
       "major": 10,
@@ -24,17 +24,16 @@
       "covered": true,
       "core": [],
       "branches": [
-        "10.6",
         "11.4",
         "11.5",
         "12.0"
       ],
-      "usage": 750000
+      "usage": 820000
     },
     "cms": {
       "stable": {
-        "version": "2.3.1",
-        "date": "2026-12-15"
+        "version": "2.3.2",
+        "date": "2026-12-21"
       },
       "preview": null,
       "covered": true,
@@ -60,7 +59,7 @@
         "1.13",
         "1.14"
       ],
-      "usage": 41000
+      "usage": 47000
     },
     "project_browser": {
       "stable": {
@@ -77,21 +76,18 @@
         "2.0",
         "2.1"
       ],
-      "usage": 19000
+      "usage": 17000
     },
     "ai": {
       "stable": {
-        "version": "1.5.4",
-        "date": "2026-12-16"
+        "version": "1.6.0",
+        "date": "2026-12-21"
       },
-      "preview": {
-        "version": "1.6.0-rc1",
-        "date": "2026-12-14"
-      },
+      "preview": null,
       "covered": true,
       "core": [
-        10,
-        11
+        11,
+        12
       ],
       "branches": [
         "1.4",
@@ -99,7 +95,7 @@
         "1.6",
         "2.0"
       ],
-      "usage": 24000
+      "usage": 27000
     },
     "ai_agents": {
       "stable": {
@@ -120,7 +116,7 @@
         "1.3",
         "1.4"
       ],
-      "usage": 11000
+      "usage": 12000
     },
     "ai_context": {
       "stable": {
@@ -136,24 +132,23 @@
       "branches": [
         "1.0"
       ],
-      "usage": 1000
+      "usage": 790
     },
     "mcp_server": {
       "stable": null,
       "preview": {
-        "version": "2.0.0-beta8",
-        "date": "2026-12-09"
+        "version": "2.0.0-beta9",
+        "date": "2026-12-18"
       },
       "covered": false,
       "core": [
-        10,
         11,
         12
       ],
       "branches": [
         "2.0"
       ],
-      "usage": 3300
+      "usage": 3000
     },
     "commerce": {
       "stable": {
@@ -171,7 +166,7 @@
         "3.4",
         "2"
       ],
-      "usage": 42000
+      "usage": 38000
     },
     "graphql": {
       "stable": {
@@ -190,7 +185,7 @@
         "3",
         "4"
       ],
-      "usage": 7700
+      "usage": 8500
     },
     "upgrade_status": {
       "stable": {
@@ -208,7 +203,7 @@
         "4.3",
         "5.1"
       ],
-      "usage": 84000
+      "usage": 83000
     },
     "paragraphs": {
       "stable": {
@@ -224,7 +219,7 @@
       "branches": [
         "1"
       ],
-      "usage": 290000
+      "usage": 300000
     },
     "graphql_compose": {
       "stable": {
@@ -244,7 +239,7 @@
         "2.4",
         "3.0"
       ],
-      "usage": 1900
+      "usage": 2200
     },
     "simple_oauth": {
       "stable": {
@@ -260,7 +255,7 @@
       "branches": [
         "6.1"
       ],
-      "usage": 30000
+      "usage": 31000
     },
     "scheduler": {
       "stable": {
@@ -298,14 +293,17 @@
         "1.4",
         "2.0"
       ],
-      "usage": 10000
+      "usage": 11000
     },
     "webform": {
       "stable": {
         "version": "6.3.2",
         "date": "2026-12-09"
       },
-      "preview": null,
+      "preview": {
+        "version": "6.3.3-beta1",
+        "date": "2026-12-25"
+      },
       "covered": true,
       "core": [
         10,
@@ -314,7 +312,7 @@
       "branches": [
         "6.3"
       ],
-      "usage": 420000
+      "usage": 380000
     },
     "search_api": {
       "stable": {
@@ -331,7 +329,7 @@
       "branches": [
         "1"
       ],
-      "usage": 210000
+      "usage": 200000
     },
     "pathauto": {
       "stable": {
@@ -382,7 +380,7 @@
       "branches": [
         "1"
       ],
-      "usage": 330000
+      "usage": 350000
     },
     "eca": {
       "stable": {
@@ -397,24 +395,26 @@
       ],
       "branches": [
         "2.1",
-        "3.0",
-        "3.1"
+        "3.1",
+        "3.2"
       ],
       "usage": 27000
     },
     "ai_image_alt_text": {
       "stable": {
-        "version": "1.0.4",
-        "date": "2026-11-16"
+        "version": "1.1.0",
+        "date": "2026-12-24"
       },
       "preview": null,
       "covered": true,
       "core": [
         10,
-        11
+        11,
+        12
       ],
       "branches": [
-        "1.0"
+        "1.0",
+        "1.1"
       ],
       "usage": 12000
     },
@@ -439,7 +439,7 @@
         "1.6",
         "2.0"
       ],
-      "usage": 9700
+      "usage": 10000
     },
     "ai_ckeditor": {
       "stable": {
@@ -459,7 +459,7 @@
         "1.4",
         "1.5"
       ],
-      "usage": 1500
+      "usage": 1300
     },
     "ai_deepchat": {
       "stable": {
@@ -476,7 +476,7 @@
         "1.0",
         "1.6"
       ],
-      "usage": 4
+      "usage": 940
     },
     "ai_search": {
       "stable": null,
@@ -493,7 +493,7 @@
         "1.3",
         "2.0"
       ],
-      "usage": 1200
+      "usage": 1100
     },
     "tool": {
       "stable": null,
@@ -509,7 +509,7 @@
       "branches": [
         "1.0"
       ],
-      "usage": 3400
+      "usage": 3100
     },
     "ai_logging": {
       "stable": {
@@ -530,7 +530,7 @@
         "1.3",
         "2.0"
       ],
-      "usage": 10000
+      "usage": 11000
     },
     "ai_metering": {
       "stable": {
@@ -547,7 +547,7 @@
         "1.0",
         "1.1"
       ],
-      "usage": 640
+      "usage": 590
     },
     "ai_provider_ollama": {
       "stable": null,
@@ -565,7 +565,7 @@
         "1.1",
         "1.2"
       ],
-      "usage": 830
+      "usage": 790
     }
   }
 }
