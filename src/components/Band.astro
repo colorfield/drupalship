@@ -15,6 +15,7 @@ type Props = ComponentProps<typeof View>
 
 <style>
   .band {
+    --horizon: 60%;
     display: grid;
     align-items: center;
     position: relative;
@@ -22,7 +23,7 @@ type Props = ComponentProps<typeof View>
     overflow: clip;
     min-height: min(33.3vw, 29rem);
     padding-block: calc(var(--bar) + 1.5rem) 4.5rem;
-    background: linear-gradient(var(--sky-top), var(--sky-bottom) 60%, var(--paper));
+    background: linear-gradient(var(--sky-top), var(--sky-bottom) var(--horizon), var(--paper));
     color: var(--ink);
   }
   .band :global(.view) {
@@ -33,16 +34,11 @@ type Props = ComponentProps<typeof View>
     width: 100%;
     max-width: 104rem;
     aspect-ratio: 3;
-    mask-image: linear-gradient(90deg, transparent, #000 40%);
-  }
-  /* The clouds end in the page. */
-  .band::after {
-    content: '';
-    position: absolute;
-    z-index: -1;
-    inset: auto 0 0;
-    height: 6rem;
-    background: linear-gradient(transparent, var(--paper));
+    max-height: 100%;
+    /* It clears for the title, and its clouds end in the page, however tall the text is. */
+    mask-image:
+      linear-gradient(90deg, transparent 20%, #000 50%), linear-gradient(#000 calc(100% - 6rem), transparent);
+    mask-composite: intersect;
   }
   .wrap > :global(*) {
     max-width: min(38rem, 48%);
@@ -56,6 +52,7 @@ type Props = ComponentProps<typeof View>
   @media (max-width: 60rem) {
     .band {
       --ship: clamp(16rem, 40vw, 23rem);
+      --horizon: calc(var(--bar) + var(--ship) - 6rem); /* its light stays above the title */
       min-height: 0;
       padding-block: calc(var(--bar) + var(--ship) - 4rem) 1.75rem;
     }
@@ -64,9 +61,6 @@ type Props = ComponentProps<typeof View>
       height: var(--ship);
       aspect-ratio: auto;
       mask-image: linear-gradient(transparent, #000 4.5rem, #000 60%, transparent 92%);
-    }
-    .band::after {
-      content: none;
     }
     .wrap > :global(*) {
       max-width: 40rem;
