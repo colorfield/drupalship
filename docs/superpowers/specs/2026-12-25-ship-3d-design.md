@@ -44,5 +44,6 @@ Everything below was decided without a discussion with the owner.
 ## Left out
 
 - Sound.
+- The name of the site on the hull. It was there at first, and the owner had it removed: its letters stood off the hull and cast a shadow on it.
 
 The logo, the favicon, the sharing image and the look of the site came next: see [the interface](2026-12-25-interface-design.md).

@@ -22,6 +22,8 @@ const both = (name: string, shot: Picture): [string, Picture][] => [
   [`ship/${name}-day.webp`, { ...banner, ...shot }],
   [`ship/${name}-night.webp`, { ...banner, ...shot, dark: true }],
 ]
+/** The planet in the corner, clear of the ship and of the robot. */
+const CORNER: Shot['planet'] = [0.95, 0.29, 0.21]
 /** The parts that would hide the heart of the ship. */
 const aft = ['aft', 'engine', 'pod', 'tank', 'satellite', 'arm']
 
@@ -56,7 +58,7 @@ const PICTURES: Record<string, Picture> = Object.fromEntries([
     {
       ...{ width: 1200, height: 630, type: 'image/jpeg', quality: 0.88, signed: true },
       ...{ needs: ['languages', 'integrations', 'visual', 'ai', 'review'], space: 'cms' },
-      ...{ at: [0.42, 0.57], room: [0.8, 0.72] },
+      ...{ at: [0.42, 0.57], room: [0.8, 0.72], planet: CORNER },
     },
   ],
   // What the home page shows when the ship itself cannot be drawn.
@@ -85,7 +87,7 @@ const PICTURES: Record<string, Picture> = Object.fromEntries([
     {
       ...{ ...banner, dark: true, space: 'cms' },
       ...{ needs: ['languages', 'integrations', 'visual', 'ai', 'review'] },
-      ...{ at: [0.66, 0.56], room: [0.4, 0.74] },
+      ...{ at: [0.66, 0.56], room: [0.4, 0.74], planet: CORNER },
     },
   ],
   [

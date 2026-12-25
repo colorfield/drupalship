@@ -83,7 +83,7 @@ def write(part, hull, text, font, facet, start, width, middle_t, height, mat):
         lettering(part, text, 1, font, project, mat)
 
 
-def build_head(parent, font):
+def build_head(parent):
     top = Hull(head_top, SKIN, HEAD_START, HEAD_END, 0.06)
     middle = len(SKIN) // 2
 
@@ -117,7 +117,6 @@ def build_head(parent, font):
     top.windows(skin, SLOPE, 0.2, 3.42, 4.42, 0.07, lift=0.026)
     top.windows(skin, SIDE, 0.5, 2.4, 5.6, 0.085, (0.03, 0.02), 0.55, 0.012)
     skin.greebles(0.5, 0.36, top.frame(2.52, middle, 0.5, 0.012) @ move(-0.25, -0.18), 0.11, 0.05)
-    write(skin, top, 'DRUPALSHIP', font, SLOPE, 4.93, 1.36, 0.56, 0.2, 'blue')
     skin.build('head_top', parent, explode=(0, 0, 1.45))
 
     bottom = Hull(head_bottom, SKIN, HEAD_START, HEAD_END, 0.06)

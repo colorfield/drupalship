@@ -32,7 +32,7 @@ def build():
     heart.build_ring(body)
     heart.build_beams(body)
     heart.build_neck(body)
-    hulls.build_head(head, font)
+    hulls.build_head(head)
     engines = hulls.engine_parts()
     hulls.build_stern(body, engines, font)
     hulls.build_small_stern(body, engines)

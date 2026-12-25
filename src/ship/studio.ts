@@ -19,6 +19,8 @@ export interface Shot {
   roll?: number
   /** Near the planet of this opinion. */
   space?: Opinion
+  /** The middle of this planet and its radius, as parts of the picture. Off the bow when there is none. */
+  planet?: [x: number, y: number, radius: number]
   /** Seconds since the departure, to see the engines at work under the sky. */
   since?: number
   /** Only these parts, by the start of their names. */
@@ -58,7 +60,7 @@ export async function openStudio(canvas: HTMLCanvasElement) {
   const sky = ground.fragmentShader
   let shot: Shot = {}
 
-  // The shot has the last word on the pose, on what shows and on the place of the robot.
+  // The shot has the last word on the pose, on what shows and on the places of the robot and of the planet.
   const pose = stage['pose'].bind(stage)
   stage['pose'] = (near) => {
     const { yaw, pitch, roll } = pose(near)
@@ -66,6 +68,13 @@ export async function openStudio(canvas: HTMLCanvasElement) {
   }
   const home = stage['home'].bind(stage)
   stage['home'] = () => shot.robot ?? home()
+  const spots = stage['spots'].bind(stage)
+  stage['spots'] = () => {
+    if (!shot.planet) return spots()
+    const [x, y, radius] = shot.planet
+    const spot = { x: x * 2 - 1, y: 1 - y * 2, radius: radius * 2 }
+    return [spot, spot]
+  }
   const hides = (name: string) => (shot.only ? !among(shot.only, name) : among(shot.without ?? [], name))
   const move = rig.update.bind(rig)
   rig.update = (...step) => {
