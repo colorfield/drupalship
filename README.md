@@ -17,6 +17,10 @@ pnpm data:refresh   # versions, usage and end of life from drupal.org
 The guides are in `src/content/guides/en`, one file each. Versions, dates and maturity come from
 `src/data/drupal.json`, through components such as `<Version of="drupal" />`: do not write them in the text.
 
+A workflow refreshes that file every Monday, and publishes it when something changed and the tests pass. When a source
+cannot be read, the last known value stays and the run fails. A new major version of Drupal core or Drupal CMS opens an
+issue with the guides to reread.
+
 ## Two languages
 
 English is at the root of the site and French under `/fr`, with the same addresses. English comes first: change a guide

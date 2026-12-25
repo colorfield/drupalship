@@ -1,0 +1,71 @@
+name: Refresh data
+# Reads drupal.org every week, and publishes only when something changed.
+on:
+  schedule:
+    - cron: '0 5 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency: refresh-data
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # Holds the key that may push to main. Only main can use it.
+    environment: data-refresh
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      # Good values are written even when a source failed: the last step then fails the run.
+      - id: data
+        run: pnpm data:refresh
+        continue-on-error: true
+
+      - name: List the guides to reread after a new major version
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          CORE: ${{ steps.data.outputs.drupal_major }}
+          CORE_GUIDES: ${{ steps.data.outputs.drupal_guides }}
+          CMS: ${{ steps.data.outputs.cms_major }}
+          CMS_GUIDES: ${{ steps.data.outputs.cms_guides }}
+        run: |
+          open_issue() {
+            gh issue list --state open --limit 200 --json title --jq '.[].title' | grep -qxF "$1" ||
+              gh issue create --title "$1" --body "$2"
+          }
+          if [ -n "$CORE" ]; then open_issue "Drupal core $CORE: guides to reread" "$CORE_GUIDES"; fi
+          if [ -n "$CMS" ]; then open_issue "Drupal CMS $CMS: guides to reread" "$CMS_GUIDES"; fi
+
+      - id: changed
+        run: git diff --quiet -- src/data/drupal.json || echo "yes=true" >> "$GITHUB_OUTPUT"
+      - if: steps.changed.outputs.yes
+        run: pnpm test && pnpm build && pnpm test:dist
+
+      - name: Publish
+        if: steps.changed.outputs.yes
+        env:
+          KEY: ${{ secrets.DATA_DEPLOY_KEY }}
+        run: |
+          umask 077
+          echo "$KEY" > "$RUNNER_TEMP/key"
+          echo 'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl' > "$RUNNER_TEMP/hosts"
+          export GIT_SSH_COMMAND="ssh -i $RUNNER_TEMP/key -o IdentitiesOnly=yes -o UserKnownHostsFile=$RUNNER_TEMP/hosts"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'data: refresh from drupal.org' -- src/data/drupal.json
+          git push "git@github.com:$GITHUB_REPOSITORY.git" HEAD:main
+
+      - if: steps.data.outcome == 'failure'
+        run: |
+          echo '::error::Some values could not be read on drupal.org. The last known ones are kept: see the refresh step.'
+          exit 1
