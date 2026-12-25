@@ -39,9 +39,10 @@ Everything below was decided without a discussion with the owner.
 - One material draws the whole ship. Colour, metal and light are stored in the vertices: there is no texture to load.
 - The clouds are volumes rendered in Blender, kept as light from the sun and light from the sky, so that one picture serves the day and the night.
 - The page loads three.js and the model after its own content.
+- The pictures of the other pages are taken from the same model, by `scripts/pictures.ts`.
 
 ## Left out
 
 - Sound.
-- The logo and the favicon: they still show the former ship.
-- The sharing image, `public/og.jpeg`: it is still the default picture of Nextra, from before the redesign.
+
+The logo, the favicon, the sharing image and the look of the site came next: see [the interface](2026-12-25-interface-design.md).

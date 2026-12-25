@@ -1,0 +1,54 @@
+---
+interface Props {
+  /** One of the skies of scripts/pictures.ts. The ship is in its right half. */
+  of: string
+  /** Whether it is dark in both themes. */
+  night?: boolean
+}
+const { of, night } = Astro.props
+/** The names of the pictures, and when each of them shows. */
+const pictures = night
+  ? [[of]]
+  : [
+      [`${of}-day`, 'day'],
+      [`${of}-night`, 'dark'],
+    ]
+---
+
+{/* Lazy: a browser loads the picture that shows, once it comes near, and not the other one. */}
+<div class="view">
+  {pictures.map(([name, when]) => (
+    <img class={when} src={`/ship/${name}.webp`} alt="" width="1920" height="640" loading="lazy" />
+  ))}
+</div>
+
+<style>
+  .view {
+    position: relative;
+  }
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: right;
+  }
+  .dark {
+    display: none;
+  }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme='light'])) .day {
+      display: none;
+    }
+    :global(:root:not([data-theme='light'])) .dark {
+      display: block;
+    }
+  }
+  :global(:is(:root[data-theme='dark'], :root.in-space)) .day {
+    display: none;
+  }
+  :global(:is(:root[data-theme='dark'], :root.in-space)) .dark {
+    display: block;
+  }
+</style>

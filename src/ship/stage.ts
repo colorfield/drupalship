@@ -664,7 +664,7 @@ export class Stage {
 
     // Destination.
     const aspect = width / height
-    const spots = this.spots(aspect)
+    const spots = this.spots()
     const from = { x: (px / width) * 2 - 1 + 0.1, y: 1 - (py / height) * 2 + 0.12 }
     const near = ({ x, y, radius }: Spot): Spot => ({
       x: lerp(from.x, x, approach) - this.glance.x * 0.012,
@@ -716,23 +716,17 @@ export class Stage {
     final.bloomAmount.value = lerp(0.16, 0.5, Math.max(night.value, space)) * (1 + rush * 0.6)
   }
 
-  /** Where the planets stand, for a wide or a tall picture. */
-  private spots(aspect: number): [Spot, Spot] {
-    const wide = aspect > 1
-    const two = this.destination.pair
-    const main = wide ? { x: 0.9, y: 0.42, radius: 0.42 } : { x: 0.5, y: 0.45, radius: 0.42 }
-    if (two === 'none') return [main, main]
-    if (two === 'link')
-      return wide
-        ? [
-            { x: 0.9, y: 0.5, radius: 0.33 },
-            { x: 0.4, y: 0.62, radius: 0.12 },
-          ]
-        : [
-            { x: 0.72, y: 0.55, radius: 0.32 },
-            { x: -0.6, y: 0.72, radius: 0.13 },
-          ]
-    return [main, wide ? { x: 0.5, y: 0.66, radius: 0.045 } : { x: -0.5, y: 0.75, radius: 0.05 }]
+  /** Where the planets stand: off the bow, and behind it. */
+  private spots(): [Spot, Spot] {
+    const { x, y, width, height } = this.inside?.area ?? this.area
+    const unit = Math.min(height, width / 2)
+    const at = (across: number, down: number, radius: number): Spot => ({
+      x: ((x + across * width) / this.width) * 2 - 1,
+      y: 1 - ((y + down * height) / this.height) * 2,
+      radius: (radius * unit * 2) / this.height,
+    })
+    if (this.destination.pair === 'link') return [at(0.95, 0.42, 0.29), at(0.2, 0.12, 0.11)]
+    return [at(0.93, 0.27, 0.37), at(0.66, 0.08, 0.045)]
   }
 
   private draw() {

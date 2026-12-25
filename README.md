@@ -29,7 +29,31 @@ blender --background --factory-startup --python assets/ship/clouds.py   # a few 
 The first command writes `public/ship/drupalship.glb.gz`, and `assets/ship/drupalship.blend` to open in
 Blender. The second one draws the sea of clouds. Made with Blender 5.2; `build.py` also needs `npx`.
 
-`public/ship/ship.webp` is a picture of the ship for browsers that cannot draw it. Take a new one when the
-model changes.
+## Pictures
+
+The pictures of the ship in `public/ship`, and the sharing image, are taken from the same model. The list is in
+`scripts/pictures.ts`. Take them again when the model changes: it needs Google Chrome, and `pnpm dev` in another
+terminal.
+
+```sh
+pnpm pictures           # all of them, 10 seconds
+pnpm pictures og need-  # only those whose names start like this
+```
+
+`public/favicon.svg` is the source of the other icons.
+
+## Look
+
+`src/styles/tokens.css` holds the colours, the fonts and the sizes, by day and by night. The
+[design notes](docs/superpowers/specs/2026-12-25-interface-design.md) say how to use them.
+
+The two fonts in `src/fonts` are cut from [Fontsource](https://fontsource.org) packages with
+[fontTools](https://github.com/fonttools/fonttools). Saira is a little wider than usual. Encode Sans keeps its normal
+width but not its name, which its license reserves for the original.
+
+```sh
+fonttools varLib.instancer saira-latin-wdth-normal.woff2 wdth=118 wght=400:700
+fonttools varLib.instancer encode-sans-latin-wdth-normal.woff2 wdth=100 wght=400:700
+```
 
 Corrections are welcome, as an issue or a pull request.

@@ -28,12 +28,16 @@ import { formatDate, ui } from '../i18n/en'
 </footer>
 
 <style>
+  /* The dark band of the hull, with its lit windows. */
   footer {
-    margin-top: 5rem;
-    padding-block: 1.75rem;
-    border-top: 1px solid var(--line);
+    margin-top: 5.5rem;
+    padding-block: 3.25rem 2rem;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='336' height='16' fill='%23ffdf94'%3E%3Cpath d='M0 0h6v4H0zM12 0h6v4h-6zM24 0h6v4h-6zM48 0h6v4h-6zM84 0h6v4h-6zM96 0h6v4h-6zM108 0h6v4h-6zM144 0h6v4h-6zM156 0h6v4h-6zM192 0h6v4h-6zM204 0h6v4h-6zM216 0h6v4h-6zM228 0h6v4h-6zM264 0h6v4h-6zM300 0h6v4h-6zM312 0h6v4h-6zM12 12h6v4h-6zM36 12h6v4h-6zM60 12h6v4h-6zM72 12h6v4h-6zM120 12h6v4h-6zM132 12h6v4h-6zM168 12h6v4h-6zM180 12h6v4h-6zM240 12h6v4h-6zM252 12h6v4h-6zM276 12h6v4h-6zM324 12h6v4h-6z'/%3E%3C/svg%3E")
+        50% 1.1rem repeat-x,
+      var(--deck);
+    color: var(--on-deck-soft);
     font-size: 0.95rem;
-    color: var(--soft);
   }
   .wrap {
     display: flex;
@@ -44,10 +48,13 @@ import { formatDate, ui } from '../i18n/en'
   ul {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem 1.5rem;
+    gap: 0.5rem 1.75rem;
     margin: 0;
     padding: 0;
     list-style: none;
+  }
+  a {
+    color: var(--on-deck);
   }
   p {
     margin: 0;

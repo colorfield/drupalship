@@ -1,0 +1,17 @@
+/* Two variable fonts, each cut to one width and to the letters of English: see README.md. */
+
+/* Titles and controls. */
+@font-face {
+  font-family: 'Saira Wide';
+  src: url('../fonts/saira-wide.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+/* Text. */
+@font-face {
+  font-family: 'Drupalship Text';
+  src: url('../fonts/drupalship-text.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}

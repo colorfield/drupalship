@@ -3,18 +3,17 @@ import type { ComponentProps } from 'astro/types'
 import Footer from '../components/Footer.astro'
 import Header from '../components/Header.astro'
 import { ui } from '../i18n/en'
-import type { Section } from '../lib/guides'
 import Base from './Base.astro'
 
-type Props = ComponentProps<typeof Base> & { section?: Section }
-const { section, ...head } = Astro.props
+type Props = ComponentProps<typeof Base> & ComponentProps<typeof Header>
+const { section, night, ...head } = Astro.props
 ---
 
 <Base {...head}>
   <a class="skip" href="#content">
     {ui.skip}
   </a>
-  <Header section={section} />
+  <Header section={section} night={night} />
   <main id="content" tabindex="-1">
     <slot />
   </main>
@@ -28,8 +27,8 @@ const { section, ...head } = Astro.props
     left: 1rem;
     top: -4rem;
     padding: 0.6rem 1rem;
-    background: var(--surface);
-    border-radius: 0 0 0.5rem 0.5rem;
+    background: var(--plate);
+    border-radius: 0 0 var(--radius) var(--radius);
   }
   .skip:focus {
     top: 0;

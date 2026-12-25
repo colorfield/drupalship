@@ -119,9 +119,9 @@ export class Rig {
     this.parted = this.gap
     shared.paint.value = soft(this.paint)
     // What leaves goes first, so that what comes finds the place free.
-    const leaving = [...this.modules].some(
-      ([name, { wanted, clock }]) => /^aft/.test(name) && !wanted && clock > 0.35,
-    )
+    const leaving =
+      Number.isFinite(dt) &&
+      [...this.modules].some(([name, { wanted, clock }]) => /^aft/.test(name) && !wanted && clock > 0.35)
     for (const [name, module] of this.modules)
       if (!(leaving && module.wanted && /^aft/.test(name)))
         module.clock = clamp(module.clock + (module.wanted ? dt : -dt * 1.5), 0, module.length)

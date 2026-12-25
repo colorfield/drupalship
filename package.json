@@ -17,13 +17,14 @@
     "test:dist": "vitest run tests/dist.test.ts",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "data:refresh": "tsx scripts/refresh-data.ts"
+    "data:refresh": "tsx scripts/refresh-data.ts",
+    "pictures": "tsx scripts/pictures.ts"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.2.0",
     "@astrojs/react": "^7.1.10",
     "@astrojs/sitemap": "^3.7.8",
-    "@fontsource-variable/gabarito": "^5.3.1",
+    "@fontsource/spline-sans-mono": "^6.0.0",
     "astro": "^7.5.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
@@ -50,6 +51,7 @@
     "pagefind": "^1.6.0",
     "prettier": "^3.10.3",
     "prettier-plugin-astro": "^1.1.2",
+    "puppeteer-core": "^26.3.0",
     "tsx": "^4.23.16",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.76.0",

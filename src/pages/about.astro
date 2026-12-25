@@ -1,4 +1,5 @@
 ---
+import Band from '../components/Band.astro'
 import { drupalData } from '../data/drupal'
 import { formatDate } from '../i18n/en'
 import Page from '../layouts/Page.astro'
@@ -8,13 +9,12 @@ import Page from '../layouts/Page.astro'
   title="About Drupalship"
   description="Why this site exists, who it is for and how it is kept up to date."
   canonical="/about"
+  night
 >
-  <div class="band">
-    <div class="wrap">
-      <h1>About Drupalship</h1>
-      <p>For people who wonder whether Drupal suits their project, and for those who will build it.</p>
-    </div>
-  </div>
+  <Band of="about" night>
+    <h1>About Drupalship</h1>
+    <p>For people who wonder whether Drupal suits their project, and for those who will build it.</p>
+  </Band>
   <div class="wrap text">
     <h2>What it is for</h2>
     <p>
@@ -59,33 +59,29 @@ import Page from '../layouts/Page.astro'
 
     <h2>Credits</h2>
     <p>
-      The code is under the MIT license. The site is built with <a href="https://astro.build">Astro</a> and
-      set in <a href="https://github.com/naipefoundry/gabarito">Gabarito</a>. Drupal is a registered trademark
-      of Dries Buytaert.
+      The code is under the MIT license. The site is built with <a href="https://astro.build">Astro</a>, the
+      ship with <a href="https://www.blender.org">Blender</a> and <a href="https://threejs.org">three.js</a>.
+      Its letters are <a href="https://github.com/Omnibus-Type/Saira">Saira</a>,{' '}
+      <a href="https://github.com/thundernixon/Encode-Sans">Encode Sans</a> and{' '}
+      <a href="https://github.com/SorkinType/SplineSansMono">Spline Sans Mono</a>. Drupal is a registered
+      trademark of Dries Buytaert.
     </p>
   </div>
 </Page>
 
 <style>
-  .band {
-    background: linear-gradient(var(--sky-top), var(--sky-bottom));
-    padding-block: 2.5rem 3rem;
-  }
-  .band p {
-    max-width: 42rem;
-    margin: 1rem 0 0;
-    font-size: 1.3rem;
-    line-height: 1.4;
-  }
   .text {
-    padding-top: 0.75rem;
+    padding-top: 2.75rem;
   }
   .text > * {
-    max-width: 42rem;
+    max-width: var(--prose);
   }
   .text h2 {
-    margin-top: 2.25rem;
-    font-size: 1.4rem;
+    margin-top: 2.5rem;
+    font-size: 1.35rem;
+  }
+  .text h2:first-child {
+    margin-top: 0;
   }
   .text p {
     margin: 0.75rem 0 0;

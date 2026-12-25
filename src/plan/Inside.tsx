@@ -11,6 +11,8 @@ const HEAD = 100
 /** On a phone, how far a number stands from its part, when the ship stands and when it lies. */
 const BESIDE = { x: 30, y: 13 }
 const OVER = { x: 8, y: 26 }
+/** The width that these two are for: the ship and its parts grow with the screen. */
+const PHONE_WIDTH = 480
 /** Pixels that an arrow key stands for. */
 const STEP = 26
 
@@ -21,6 +23,9 @@ const TURNS: Record<string, [number, number]> = {
   ArrowDown: [0, STEP],
 }
 const ZOOMS: Record<string, number> = { '+': 1.25, '=': 1.25, '-': 0.8 }
+
+/** As in flight-plan.css: the labels become a list under the ship. */
+const PHONE = '(max-width: 60rem)'
 
 interface Props {
   stage: Stage
@@ -53,13 +58,15 @@ export default function Inside({ stage, notes, onClose }: Props) {
 
     const arrange = () => {
       const { innerWidth: width, innerHeight: height } = window
-      const phone = width < 864
+      const phone = matchMedia(PHONE).matches
       setNarrow(phone)
       items.forEach((item) => item.removeAttribute('style'))
       ends = []
       if (phone) {
         const height = list.current!.offsetTop - 84
-        aside = stage.open({ x: 12, y: 64, width: width - 24, height }) ? BESIDE : OVER
+        const { x, y } = stage.open({ x: 12, y: 64, width: width - 24, height }) ? BESIDE : OVER
+        const scale = Math.max(1, width / PHONE_WIDTH)
+        aside = { x: x * scale, y: y * scale }
         return
       }
       const rows = (['above', 'below'] as const).map((row) =>
@@ -160,7 +167,7 @@ export default function Inside({ stage, notes, onClose }: Props) {
           <g key={id} className={near && (narrow || near !== id) ? 'away' : undefined}>
             <path />
             <g>
-              <circle r={narrow ? 10 : 4} />
+              {narrow ? <rect x="-10" y="-10" width="20" height="20" rx="2" /> : <circle r="4" />}
               {narrow && <text>{i + 1}</text>}
             </g>
           </g>

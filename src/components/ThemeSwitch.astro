@@ -2,14 +2,14 @@
 import { ui } from '../i18n/en'
 ---
 
-<button type="button" class="theme" aria-label={ui.darkMode} title={ui.darkMode}>
+<button type="button" class="moon" aria-label={ui.darkMode} title={ui.darkMode}>
   <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
     <path d="M20 14.5A8.5 8.5 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500z" fill="currentColor"></path>
   </svg>
 </button>
 
 <script>
-  const button = document.querySelector<HTMLButtonElement>('.theme')!
+  const button = document.querySelector<HTMLButtonElement>('.moon')!
   const root = document.documentElement
   const system = matchMedia('(prefers-color-scheme: dark)')
   const isDark = () => (root.dataset.theme ? root.dataset.theme === 'dark' : system.matches)
@@ -29,19 +29,20 @@ import { ui } from '../i18n/en'
 </script>
 
 <style>
-  .theme {
+  .moon {
     display: none;
-    width: 2.5rem;
-    height: 2.5rem;
+    width: 2.75rem;
+    height: 2.75rem;
     place-items: center;
     border: 0;
-    border-radius: 0.5rem;
+    border-radius: var(--radius);
     background: none;
+    color: inherit;
   }
-  :global(.js) .theme {
+  :global(.js) .moon {
     display: grid;
   }
-  .theme:hover {
-    background: color-mix(in srgb, var(--surface) 55%, transparent);
+  .moon:hover {
+    background: color-mix(in srgb, var(--plate) 60%, transparent);
   }
 </style>

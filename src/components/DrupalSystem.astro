@@ -1,95 +1,103 @@
 ---
-import { system } from '../i18n/en'
+import places from '../data/anatomy.json'
+import { system, ui } from '../i18n/en'
 import { guideUrl } from '../lib/guides'
-
-// Core in the center, the six other parts evenly spaced on one orbit.
-const [core, ...parts] = system
-const FILLS = ['#8cc4ff', '#ff7a2f', '#bdeccd', '#ffffff', '#ffb3a0', '#c9b8ff']
-const planets = parts.map(({ name }, i) => {
-  const angle = ((i * 60 - 90) * Math.PI) / 180
-  return {
-    name,
-    fill: FILLS[i],
-    x: Math.round(200 + 146 * Math.cos(angle)),
-    y: Math.round(170 + 124 * Math.sin(angle)),
-  }
-})
 ---
 
-<div class="system">
-  <svg viewBox="24 0 352 340" aria-hidden="true">
-    <ellipse class="orbit" cx="200" cy="170" rx="146" ry="124"></ellipse>
-    <circle cx="200" cy="170" r="52" fill="#ffc93c"></circle>
-    <text class="core" x="200" y="170">
-      {core.name}
-    </text>
-    {planets.map(({ name, fill, x, y }) => (
-      <>
-        <circle cx={x} cy={y} r="39" fill={fill} />
-        {name.split(' ').map((word, line, words) => (
-          <text x={x} y={y + (line - (words.length - 1) / 2) * 18}>
-            {word}
-          </text>
-        ))}
-      </>
-    ))}
-  </svg>
+<figure>
+  <div class="ship">
+    {/* scripts/pictures.ts takes it, and writes where each part is. */}
+    <div>
+      <img src="/ship/anatomy.webp" alt={ui.anatomy} width="1600" height="640" />
+      {places.map(([x, y], i) => (
+        <span class="number" style={{ left: `${x * 100}%`, top: `${y * 100}%` }} aria-hidden="true">
+          {i + 1}
+        </span>
+      ))}
+    </div>
+  </div>
   <dl>
-    {system.map(({ name, text, guide }) => (
+    {system.map(({ name, text, guide }, i) => (
       <div>
-        <dt>{guide ? <a href={guideUrl(guide)}>{name}</a> : name}</dt>
+        <dt>
+          <span class="number" aria-hidden="true">
+            {i + 1}
+          </span>
+          {guide ? <a href={guideUrl(guide)}>{name}</a> : name}
+        </dt>
         <dd>{text}</dd>
       </div>
     ))}
   </dl>
-</div>
+</figure>
 
 <style>
-  svg {
-    display: block;
-    width: 100%;
-    padding: 0.5rem;
-    border-radius: var(--radius);
-    background: var(--panel);
-  }
-  .orbit {
-    fill: none;
-    stroke: var(--on-panel-soft);
-    stroke-opacity: 0.5;
-    stroke-width: 1.5;
-    stroke-dasharray: 3 7;
-    stroke-linecap: round;
-  }
-  text {
-    fill: #14234b;
-    font-size: 17px;
-    font-weight: 600;
-    text-anchor: middle;
-    dominant-baseline: central;
-  }
-  .core {
-    font-size: 24px;
-    font-weight: 800;
-  }
-  dl {
+  /* It takes the room that the text leaves beside it. */
+  figure {
+    width: var(--room, 100%);
     margin: 1.5rem 0 0;
   }
-  dl div {
+  .ship {
+    position: relative;
+    isolation: isolate;
+    padding: clamp(0.75rem, 2vw, 1.75rem);
+  }
+  .ship::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: var(--livery), linear-gradient(#0d1936, #1d3570);
+    clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%);
+  }
+  .ship > div {
+    position: relative;
+  }
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .number {
     display: grid;
-    grid-template-columns: 7.5rem 1fr;
-    gap: 0.25rem 1rem;
-    padding-block: 0.6rem;
-    border-bottom: 1px solid var(--line);
+    flex: none;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 2px;
+    background: var(--paint-sun);
+    color: var(--on-paint);
+    font-family: var(--display);
+    font-size: 0.9rem;
+    font-weight: 650;
+    line-height: 1;
+  }
+  .ship .number {
+    position: absolute;
+    translate: -50% -50%;
+    box-shadow: 0 0 0 1px var(--on-paint);
+  }
+  dl {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+    gap: 1.25rem 2.5rem;
+    margin: 1.75rem 0 0;
   }
   dt {
-    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-family: var(--display);
+    font-size: 1.1rem;
+    font-weight: 620;
   }
   dd {
-    margin: 0;
+    margin: 0.35rem 0 0 2.15rem;
+    line-height: 1.5;
   }
-  @media (max-width: 30rem) {
-    dl div {
-      grid-template-columns: 1fr;
+  @media (max-width: 40rem) {
+    .ship .number {
+      scale: 0.75;
     }
   }
 </style>

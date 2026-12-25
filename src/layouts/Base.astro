@@ -1,7 +1,11 @@
 ---
-import '@fontsource-variable/gabarito'
+import '@fontsource/spline-sans-mono/latin-400.css'
+import '../styles/fonts.css'
 import '../styles/tokens.css'
 import '../styles/global.css'
+import text from '../fonts/drupalship-text.woff2?url'
+import saira from '../fonts/saira-wide.woff2?url'
+import { ui } from '../i18n/en'
 
 interface Props {
   title: string
@@ -58,9 +62,15 @@ const fullTitle = title === 'Drupalship' ? title : `${title} | Drupalship`
     <meta property="og:description" content={description} />
     <meta property="og:url" content={url} />
     <meta property="og:image" content={new URL('/og.jpeg', Astro.site).href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ui.shareImage} />
     <meta name="twitter:card" content="summary_large_image" />
+    {[saira, text].map((font) => (
+      <link rel="preload" as="font" type="font/woff2" href={font} crossorigin />
+    ))}
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
-    <link rel="icon" type="image/png" href="/favicon-32x32.png" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   </head>
   <body>

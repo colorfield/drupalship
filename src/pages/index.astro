@@ -21,14 +21,17 @@ const guides = (await publishedGuides()).map(({ id, entry }) => ({
 >
   <div class="band">
     <div class="wrap flight">
-      <h1>{labels.title}</h1>
-      <p class="with-plan">{labels.intro}</p>
-      <noscript>
-        <p>
-          Start with <a href="/decide/is-drupal-right-for-me">the signs for and against</a>, or pick a guide
-          below.
-        </p>
-      </noscript>
+      <div class="hello">
+        <h1>{labels.title}</h1>
+        <p class="with-plan">{labels.intro}</p>
+        <noscript>
+          <p>
+            Start with <a href="/decide/is-drupal-right-for-me">the signs for and against</a>, or pick a guide
+            below.
+          </p>
+          <img src="/ship/ship.webp" alt="" width="1200" height="585" />
+        </noscript>
+      </div>
       <FlightPlan client:load guides={guides} />
     </div>
   </div>
@@ -56,30 +59,39 @@ const guides = (await publishedGuides()).map(({ id, entry }) => ({
 </script>
 
 <style>
-  /* The sky starts at the very top of the page, under the header. */
-  :global(header) {
-    --header: none;
-    position: relative;
-    z-index: 2;
-  }
   .band {
-    --under: 9rem; /* more than the header is tall */
+    --view: clamp(36rem, 100svh, 64rem); /* the first screen */
     position: relative;
     isolation: isolate;
     overflow: clip;
-    margin-top: calc(-1 * var(--under));
-    padding-block: calc(var(--under) + 2.25rem) 4rem;
-    background: linear-gradient(var(--sky-top) var(--under), var(--sky-bottom) calc(100svh + var(--under)));
+    padding-top: var(--bar);
+    background: linear-gradient(
+      var(--sky-top),
+      var(--sky-bottom) calc(var(--view) - 8rem),
+      var(--paper) var(--view)
+    );
   }
-  :global(.in-space header),
-  :global(.in-space .band) {
+  /* Without scripts there is only the title and a picture. */
+  :global(:root:not(.js)) .band {
+    background: linear-gradient(var(--sky-top), var(--sky-bottom) 65%, var(--paper));
+  }
+  :global(.in-space) .band {
     --sky-top: #040816;
     --sky-bottom: #0c1a42;
-    color: var(--ink);
   }
-  .band p {
-    margin: 0.75rem 0 2.25rem;
-    font-size: 1.2rem;
+  h1 {
+    font-size: clamp(1.75rem, 0.75rem + 2.5vw, 2.9rem);
+  }
+  .hello p {
+    margin: 0.5rem 0 0;
+    font-size: 1.15rem;
+    line-height: 1.45;
+  }
+  .hello img {
+    display: block;
+    width: min(100%, 56rem);
+    height: auto;
+    margin: 1rem auto 3rem;
   }
   .with-plan {
     display: none;
@@ -93,19 +105,19 @@ const guides = (await publishedGuides()).map(({ id, entry }) => ({
   .all h2 {
     margin-bottom: 1.75rem;
   }
-  :global(.mark) {
-    padding: 0.05rem 0.5rem;
-    border-radius: 0.4rem;
-    background: var(--sun);
-    color: #14234b;
-    font-size: 0.85rem;
-    white-space: nowrap;
-  }
-  @media (max-width: 54rem) {
+  /* The picture of the ship takes the sky over where the title ends. */
+  @media (max-width: 60rem) {
     .band {
-      padding-bottom: 0;
-      background: var(--sky-top); /* as far as the picture, which takes over */
+      background: var(--sky-top);
       transition: background-color 0.6s;
     }
+  }
+  :global(.mark) {
+    padding: 0.05rem 0.5rem;
+    border-radius: var(--radius);
+    background: var(--paint-sun);
+    color: var(--on-paint);
+    font-size: 0.85rem;
+    white-space: nowrap;
   }
 </style>

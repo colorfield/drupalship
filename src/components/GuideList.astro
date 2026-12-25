@@ -2,6 +2,7 @@
 import { sections } from '../i18n/en'
 import { guideUrl, SECTIONS } from '../lib/guides'
 import { publishedGuides } from '../lib/published'
+import View from './View.astro'
 
 const guides = await publishedGuides()
 ---
@@ -12,6 +13,7 @@ const guides = await publishedGuides()
       <h3>
         <a href={`/${id}`}>{sections[id].name}</a>
       </h3>
+      <View of={id} />
       <ul>
         {guides
           .filter((g) => g.section === id)
@@ -28,24 +30,46 @@ const guides = await publishedGuides()
 <style>
   .guides {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-    gap: 2rem 2.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: 2.5rem clamp(1.25rem, 2.5vw, 2.5rem);
+  }
+  section {
+    display: grid;
+    align-content: start;
+    position: relative;
+  }
+  /* The name leads to the section, and so does the picture under it. */
+  h3 {
+    order: 1;
+    margin-top: 0.9rem;
+    font-size: 1.35rem;
   }
   h3 a {
     color: inherit;
     text-decoration: none;
   }
+  h3 a::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    aspect-ratio: 1.65;
+  }
   h3 a:hover {
     text-decoration: underline;
   }
+  section :global(.view) {
+    aspect-ratio: 1.65;
+    clip-path: polygon(0 0, calc(100% - 1.4rem) 0, 100% 1.4rem, 100% 100%, 0 100%);
+  }
   ul {
-    margin: 0.75rem 0 0;
+    order: 2;
+    margin: 0.6rem 0 0;
     padding: 0;
     list-style: none;
   }
   li {
-    position: relative;
-    padding-block: 0.4rem;
+    padding-block: 0.5rem;
+    border-top: 1px solid var(--seam);
     line-height: 1.35;
   }
 </style>

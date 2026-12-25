@@ -3,10 +3,20 @@ import react from '@astrojs/react'
 import sitemap from '@astrojs/sitemap'
 import { defineConfig } from 'astro/config'
 
+/** Where scripts/pictures.ts takes the pictures of the ship. Not part of the site. */
+const studio = {
+  name: 'studio',
+  hooks: {
+    'astro:config:setup': ({ command, injectRoute }) => {
+      if (command === 'dev') injectRoute({ pattern: '/studio', entrypoint: './src/ship/studio.astro' })
+    },
+  },
+}
+
 export default defineConfig({
   site: 'https://www.drupalship.org',
   output: 'static',
   trailingSlash: 'never',
   build: { format: 'file' },
-  integrations: [mdx(), react(), sitemap()],
+  integrations: [mdx(), react(), sitemap(), studio],
 })

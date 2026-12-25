@@ -19,6 +19,7 @@ body {
   font-family: var(--font);
   font-size: 1.0625rem;
   line-height: 1.6;
+  transition: background-color 0.6s;
 }
 
 main {
@@ -29,24 +30,27 @@ h1,
 h2,
 h3 {
   margin: 0;
+  font-family: var(--display);
   line-height: 1.12;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.012em;
   text-wrap: balance;
 }
 
 h1 {
-  font-size: clamp(2rem, 1.4rem + 2.6vw, 3.25rem);
-  font-weight: 800;
+  font-size: clamp(1.9rem, 1.3rem + 2.3vw, 3.1rem);
+  font-weight: 570;
+  line-height: 1.06;
 }
 
 h2 {
-  font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.75rem);
-  font-weight: 750;
+  font-size: clamp(1.4rem, 1.25rem + 0.7vw, 1.75rem);
+  font-weight: 600;
 }
 
 h3 {
-  font-size: 1.2rem;
-  font-weight: 700;
+  font-size: 1.15rem;
+  font-weight: 620;
+  letter-spacing: -0.005em;
 }
 
 a {
@@ -66,17 +70,23 @@ input {
 }
 
 button {
+  font-family: var(--display);
   cursor: pointer;
 }
 
 :focus-visible {
-  outline: 3px solid var(--flame);
+  outline: 3px solid var(--paint-flame);
   outline-offset: 3px;
-  border-radius: 4px;
+  border-radius: var(--radius);
+}
+
+code,
+pre {
+  font-family: var(--mono);
 }
 
 code {
-  font-size: 0.92em;
+  font-size: 0.86em;
 }
 
 /* A long setting or command in a sentence breaks rather than widening the page. */
@@ -89,6 +99,59 @@ code {
   max-width: calc(var(--page) + 2 * var(--gutter));
   margin-inline: auto;
   padding-inline: var(--gutter);
+}
+
+/* A panel of the hull: a thin seam, and one corner cut off. */
+.plate {
+  position: relative;
+  isolation: isolate;
+}
+
+.plate::before,
+.plate::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--edge, var(--seam));
+  clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%);
+}
+
+.plate::after {
+  --cut: 1.06rem;
+  inset: 1px;
+  background: var(--fill, var(--plate));
+}
+
+/* A row of choices, of which one is pressed. */
+.segments {
+  display: flex;
+  gap: 1px;
+  padding: 1px;
+  border-radius: calc(var(--radius) + 1px);
+  background: var(--seam);
+}
+
+.segment {
+  flex: 1 1 auto;
+  padding: 0.45rem 0.9rem;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--plate);
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: 0.95rem;
+  font-weight: 540;
+  line-height: 1.25;
+  text-align: center;
+  white-space: nowrap;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+
+.segment:hover {
+  background: var(--well);
 }
 
 .visually-hidden {
@@ -116,7 +179,15 @@ code {
   white-space: nowrap;
 }
 
+@view-transition {
+  navigation: auto;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+
   *,
   *::before,
   *::after {

@@ -1,8 +1,11 @@
+import { existsSync } from 'node:fs'
 import { act, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { GUIDE_IDS } from '../lib/guides'
 import { applyRole } from '../lib/role'
+import { labels } from '../i18n/en.plan'
 import FlightPlan from './FlightPlan'
+import { NEEDS, SIZES } from './rules'
 
 const guides = GUIDE_IDS.map((id) => ({ id, title: `Guide ${id}`, url: `/${id}` }))
 const show = () => render(<FlightPlan guides={guides} />)
@@ -79,6 +82,22 @@ test('the role changes what each need brings', () => {
   expect(screen.queryByText(/Content Moderation/)).toBeNull()
   act(() => applyRole('build', window))
   expect(screen.getByText(/Content Moderation/)).toBeVisible()
+})
+
+test('each need, each size and each gain has its own picture', async () => {
+  const { container } = show()
+  for (const need of NEEDS) {
+    const box = option(labels.needNames[need])
+    if (!(box as HTMLInputElement).checked) await userEvent.click(box)
+  }
+  const pictures = (selector: string) =>
+    [...container.querySelectorAll(`${selector} img`)].map((img) => img.getAttribute('src')!)
+  const ofNeeds = NEEDS.map((need) => `/ship/need-${need}.webp`)
+  expect(pictures('.plan-sizes')).toEqual(SIZES.map((size) => `/ship/size-${size}.webp`))
+  expect(pictures('.plan-needs')).toEqual(ofNeeds)
+  expect(pictures('.plan-gains')).toEqual(ofNeeds)
+  for (const url of [...pictures('.plan-sizes'), ...ofNeeds])
+    expect(existsSync(`public${url}`), url).toBe(true)
 })
 
 test('the live region only holds the title of the opinion', async () => {

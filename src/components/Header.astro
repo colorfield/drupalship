@@ -7,11 +7,13 @@ import ThemeSwitch from './ThemeSwitch.astro'
 
 interface Props {
   section?: Section
+  /** Whether the sky behind it is dark in both themes. */
+  night?: boolean
 }
-const { section } = Astro.props
+const { section, night } = Astro.props
 ---
 
-<header>
+<header class:list={{ night }}>
   <div class="wrap bar">
     <a class="logo" href="/" aria-label={ui.home}>
       <Logo />
@@ -28,7 +30,7 @@ const { section } = Astro.props
         ))}
       </ul>
     </nav>
-    <div class="tools">
+    <div class="theme">
       <ThemeSwitch />
     </div>
     <div class="role">
@@ -38,72 +40,108 @@ const { section } = Astro.props
 </header>
 
 <style>
+  /* Over the sky that every page starts with. */
   header {
-    background: var(--header, var(--sky-top));
+    position: relative;
+    z-index: 2;
+    height: var(--bar);
+    margin-bottom: calc(-1 * var(--bar));
+    color: var(--ink);
   }
   .bar {
-    display: grid;
-    grid-template-columns: auto 1fr auto auto;
+    display: flex;
     align-items: center;
-    gap: 0.5rem 1.5rem;
-    padding-block: 0.8rem;
+    gap: 0.75rem;
+    height: 100%;
   }
   .logo {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    font-size: 1.25rem;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    color: var(--ink);
+    gap: 0.6rem;
+    margin-right: 1.5rem;
+    color: inherit;
+    font-family: var(--display);
+    font-size: 1.3rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
     text-decoration: none;
+  }
+  nav {
+    margin-right: auto;
   }
   ul {
     display: flex;
-    gap: 0.25rem;
     margin: 0;
     padding: 0;
     list-style: none;
   }
   nav a {
     display: block;
-    padding: 0.35rem 0.7rem;
-    border-radius: 0.5rem;
-    color: var(--ink);
-    font-weight: 500;
+    position: relative;
+    padding: 0.6rem 0.9rem;
+    color: inherit;
+    font-family: var(--display);
+    font-weight: 540;
+    line-height: 1.2;
     text-decoration: none;
   }
-  nav a:hover {
-    background: color-mix(in srgb, var(--surface) 55%, transparent);
+  nav a::after {
+    content: '';
+    position: absolute;
+    inset: auto 0.9rem 0.25rem;
+    height: 3px;
+    background: var(--blue);
+    scale: 0 1;
+    transform-origin: left;
+    transition: scale 0.2s;
   }
-  nav a[aria-current] {
-    background: var(--surface);
-    font-weight: 700;
-  }
-  .tools {
-    display: flex;
-    gap: 0.25rem;
+  nav a:hover::after,
+  nav a[aria-current]::after {
+    scale: 1 1;
   }
   @media (max-width: 52rem) {
     .bar {
-      display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
-      column-gap: 0.5rem;
+      place-content: center space-between;
+      gap: 0 0.5rem;
     }
-    .role {
-      order: 1;
+    .logo {
+      margin-right: 0;
+      font-size: 1.2rem;
     }
     nav {
       order: 2;
-      flex-basis: calc(100% - 6rem);
-      margin-left: -0.5rem;
-    }
-    .tools {
-      order: 3;
+      flex-basis: calc(100% - 3.5rem);
+      margin: 0 0 0 -0.6rem;
     }
     nav a {
-      padding-inline: 0.5rem;
+      padding-inline: 0.6rem;
+    }
+    nav a::after {
+      inset-inline: 0.6rem;
+    }
+    .theme {
+      order: 3;
+    }
+  }
+  /* The narrowest screens, or a page seen at 400%: still two rows. */
+  @media (max-width: 22rem) {
+    .logo {
+      gap: 0.4rem;
+      font-size: 1.05rem;
+    }
+    .role :global(.segment) {
+      padding-inline: 0.55rem;
+    }
+    nav {
+      margin-left: -0.35rem;
+    }
+    nav a {
+      padding-inline: 0.35rem;
+      font-size: 0.95rem;
+    }
+    nav a::after {
+      inset-inline: 0.35rem;
     }
   }
 </style>

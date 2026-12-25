@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { readdirSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { parse } from 'node-html-parser'
 
@@ -40,6 +40,12 @@ test('no stylesheet loads anything from another host', () => {
   const css = readdirSync(DIST, { recursive: true, encoding: 'utf8' }).filter((f) => f.endsWith('.css'))
   for (const file of css)
     expect(readFileSync(join(DIST, file), 'utf8')).not.toMatch(/url\(["']?(https?:)?\/\//)
+})
+
+test('every picture of the ship that a page names exists', () => {
+  const named = pages.flatMap(({ root }) => root.toString().match(/\/ship\/[\w-]+\.webp/g) ?? [])
+  expect(named.length).toBeGreaterThan(0)
+  expect([...new Set(named)].filter((url) => !existsSync(join(DIST, url)))).toEqual([])
 })
 
 const guides = pages.filter(({ file }) => /^(decide|understand|ai|try)\//.test(file))

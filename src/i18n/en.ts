@@ -26,6 +26,8 @@ export const ui = {
   mainNav: 'Main',
   sectionNav: (section: string) => `Guides in ${section}`,
   home: 'Drupalship, home',
+  shareImage: 'A white, blue and orange spaceship on its way to a planet',
+  anatomy: 'A spaceship taken apart, with a number on each part',
   roleSwitch: 'Your role',
   darkMode: 'Dark mode',
   sources: 'Sources',
@@ -52,7 +54,7 @@ export const ui = {
 export const formatDate = (date: Date) =>
   date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
 
-/** The parts of the illustration "How does Drupal fit together?", core first. */
+/** The numbered parts of the illustration "How does Drupal fit together?". */
 export const system: { name: string; text: string; guide?: string }[] = [
   {
     name: 'Core',

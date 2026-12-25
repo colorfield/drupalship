@@ -7,26 +7,44 @@
   display: contents;
 }
 
-/* The title and the questions on the left, the ship then the opinion on the right. */
+/* The ship under the title and over the opinion, the questions beside them. */
 .js .flight {
   display: grid;
-  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
-  grid-template-rows: auto auto 1fr;
-  column-gap: clamp(2rem, 5vw, 5rem);
+  grid-template-columns: minmax(0, 1fr) 26rem;
+  column-gap: clamp(1.25rem, 2.5vw, 2.5rem);
 }
 
+.hello {
+  position: relative;
+  z-index: 1;
+  grid-area: 1 / 1;
+  align-self: start;
+  padding-top: 0.75rem;
+}
+
+/* It stays in sight when the questions are taller than the window. */
 .plan-side {
-  grid-area: 1 / 2 / span 3;
+  position: sticky;
+  z-index: 0;
+  top: 0;
+  grid-area: 1 / 1;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  height: calc(var(--view) - var(--bar));
+  padding-bottom: 1.25rem;
 }
 
 /* Questions */
 
 .plan-form {
-  display: grid;
-  gap: 1.6rem;
+  z-index: 1;
+  grid-area: 1 / 2;
   align-self: start;
-  position: sticky;
-  top: 1.5rem;
+  display: grid;
+  gap: 1.05rem;
+  margin-block: 0.25rem 1.25rem;
+  padding: 0.95rem 1.2rem 1.25rem;
 }
 
 .plan-peek {
@@ -42,159 +60,211 @@
 
 .plan legend {
   padding: 0;
-  margin-bottom: 0.6rem;
-  font-size: 1.2rem;
-  font-weight: 700;
+  margin-bottom: 0.45rem;
+  font-family: var(--display);
+  font-size: 1.05rem;
+  font-weight: 620;
+  line-height: 1.25;
 }
 
-.plan-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.55rem;
+.plan .plan-example {
+  margin: 0;
+  padding-right: 1.5rem;
+  color: var(--soft);
+  font-size: 0.92rem;
+  line-height: 1.35;
 }
 
-.plan-chips label {
+.plan-form label {
   position: relative;
+  display: block;
   cursor: pointer;
 }
 
-.plan-chips input {
+.plan-form input {
   position: absolute;
   inset: 0;
+  width: 100%;
+  height: 100%;
   margin: 0;
   opacity: 0;
   cursor: pointer;
 }
 
-.plan-chips span {
-  display: block;
-  padding: 0.55rem 0.95rem;
-  border-radius: var(--radius);
-  background: var(--surface);
-  box-shadow: inset 0 0 0 1.5px var(--line);
-  line-height: 1.3;
-  transition: background-color 0.15s;
-}
-
-.plan-chips label:hover span {
-  box-shadow: inset 0 0 0 1.5px var(--blue);
-}
-
-.plan-chips input:checked + span {
-  background: var(--blue);
-  color: var(--on-blue);
-  box-shadow: none;
-}
-
-.plan-chips input:focus-visible + span {
-  outline: 3px solid var(--flame);
+.plan-form input:focus-visible + span {
+  outline: 3px solid var(--paint-flame);
   outline-offset: 2px;
 }
 
+.plan-sizes,
+.plan-needs {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.plan-sizes {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.plan-needs {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* A part of the ship: grey in its hollow, then painted and lit once it is chosen. */
+.plan-tile > span {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  height: 100%;
+  min-height: 3.9rem;
+  padding: 0.25rem 0.3rem 0.25rem 0.55rem;
+  border-radius: var(--radius);
+  background: var(--well);
+  box-shadow: inset 0 0 0 1px transparent;
+  font-size: 0.89rem;
+  font-weight: 520;
+  line-height: 1.22;
+  transition:
+    background-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.plan-tile img {
+  flex: none;
+  width: 4.1rem;
+  height: auto;
+  filter: var(--unlit);
+  transition:
+    filter 0.3s,
+    scale 0.3s;
+}
+
+.plan-tile > span::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: 0.35rem;
+  left: 0.35rem;
+  width: 0.95rem;
+  height: 0.95rem;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1.5px var(--soft);
+}
+
+.plan-tile > input[type='radio'] + span::before {
+  border-radius: 50%;
+}
+
+.plan-tile:hover > span {
+  box-shadow: inset 0 0 0 1px var(--blue);
+}
+
+.plan-tile:hover img {
+  scale: 1.04;
+}
+
+.plan-tile > input:checked + span {
+  background: var(--plate);
+  box-shadow: inset 0 0 0 2px var(--blue);
+}
+
+.plan-tile > input:checked + span img {
+  filter: none;
+}
+
+.plan-tile > input:checked + span::before {
+  background: var(--paint-sun);
+  box-shadow:
+    0 0 0 1px var(--on-paint),
+    0 0 0.6rem 0.05rem color-mix(in srgb, var(--paint-sun) 80%, transparent);
+}
+
+.plan-tile > input:checked + span::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: 0.35rem;
+  left: 0.35rem;
+  width: 0.95rem;
+  height: 0.95rem;
+  background: var(--on-paint);
+  clip-path: polygon(18% 50%, 30% 38%, 44% 53%, 71% 24%, 83% 36%, 44% 78%);
+}
+
+.plan-tile > input[type='radio']:checked + span::after {
+  clip-path: circle(22%);
+}
+
+/* The last of an odd number takes the whole row. */
+.plan-needs > :last-child:nth-child(odd) {
+  grid-column: span 2;
+}
+
+.plan-sizes .plan-tile > span {
+  flex-direction: column;
+  gap: 0;
+  padding: 0.5rem 0.2rem 0.5rem;
+  text-align: center;
+}
+
+.plan-sizes img {
+  width: 100%;
+}
+
+.plan-form .segments label {
+  flex: 1 1 auto;
+}
+
+.plan-form .segment {
+  display: block;
+  padding-inline: 0.4rem;
+  font-size: 0.92rem;
+}
+
+.plan-form input:checked + .segment {
+  background: var(--blue);
+  color: var(--on-blue);
+}
+
 .plan-hint {
-  margin: 0.6rem 0 0;
-  max-width: 34rem;
-  line-height: 1.45;
+  margin: 0.4rem 0 0;
+  color: var(--soft);
+  font-size: 0.89rem;
+  line-height: 1.35;
+}
+
+@media (forced-colors: active) {
+  .plan-form input:checked + span {
+    outline: 3px solid Highlight;
+  }
 }
 
 /* Opinion */
 
-.plan-panel .plan-example {
-  display: inline-block;
-  margin: 0 0 0.9rem;
-  padding: 0.2rem 0.7rem;
-  border-radius: 0.5rem;
-  background: var(--sun);
-  color: #14234b;
-  font-size: 0.95rem;
-  font-weight: 500;
-}
-
 .plan-panel {
-  position: relative;
-  padding: 1.5rem clamp(1.25rem, 3vw, 2rem) 1.75rem;
-  border-radius: 1.25rem;
-  background: var(--panel);
-  color: var(--on-panel);
-  line-height: 1.5;
+  --fill: var(--livery), var(--deck);
+  --edge: var(--deck-seam);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, auto);
+  align-items: center;
+  gap: 1rem 2.5rem;
+  padding: 1.2rem 4.5rem 1.3rem 1.5rem;
+  color: var(--on-deck);
 }
 
 .plan-panel h2 {
-  font-size: clamp(1.5rem, 1.3rem + 0.9vw, 1.9rem);
+  font-size: clamp(1.4rem, 1.15rem + 0.8vw, 1.75rem);
 }
 
 .plan-panel p {
-  margin: 0.6rem 0 0;
+  margin: 0.45rem 0 0;
+  max-width: 44rem;
+  color: var(--on-deck-soft);
+  line-height: 1.5;
 }
 
-.plan-panel h3 {
-  margin-top: 1.35rem;
+.plan-next h3 {
   font-size: 1.05rem;
-  letter-spacing: -0.01em;
-}
-
-.plan-panel ul {
-  margin: 0.4rem 0 0;
-  padding: 0;
-  list-style: none;
-  color: var(--on-panel-soft);
-}
-
-.plan-panel ul li {
-  position: relative;
-  padding: 0.2rem 0 0.2rem 1.4rem;
-}
-
-/* A drop, the shape of the ship. */
-.plan-panel ul li::before {
-  content: '';
-  position: absolute;
-  left: 0.15rem;
-  top: 0.7rem;
-  width: 0.55rem;
-  height: 0.55rem;
-  border-radius: 0 50% 50% 50%;
-  rotate: 45deg;
-  background: var(--flame);
-}
-
-.plan-panel .plan-gains li::before {
-  background: var(--sun);
-}
-
-.plan-panel .plan-also {
-  margin-top: 1rem;
-  color: var(--on-panel-soft);
-}
-
-.plan-panel .plan-also + .plan-also {
-  margin-top: 0.5rem;
-}
-
-.plan-lift {
-  margin-top: 1.1rem;
-  padding: 0.7rem 1.6rem;
-  border: 0;
-  border-radius: var(--radius);
-  background: var(--sun);
-  color: #14234b;
-  font-size: 1.15rem;
-  font-weight: 700;
-}
-
-.plan-lift:hover {
-  background: #ffd76b;
-}
-
-.plan-next {
-  margin-top: 1.25rem;
-  padding: 0.25rem 1.1rem 0.9rem;
-  border-radius: var(--radius);
-  background: color-mix(in srgb, var(--on-panel) 10%, transparent);
-}
-
-.plan-panel .plan-next h3 {
-  margin-top: 0.7rem;
 }
 
 .plan-next h3:focus {
@@ -202,32 +272,119 @@
 }
 
 .plan-next ol {
-  margin: 0.5rem 0 0;
-  padding-left: 1.4rem;
-  font-size: 1.1rem;
+  margin: 0.35rem 0 0;
+  padding-left: 1.3rem;
 }
 
 .plan-next li {
-  padding: 0.25rem 0 0.25rem 0.25rem;
+  padding: 0.12rem 0 0.12rem 0.2rem;
+  line-height: 1.35;
 }
 
 .plan-next li::marker {
-  color: var(--sun);
-  font-weight: 700;
+  color: var(--paint-sun);
+  font-family: var(--display);
+  font-weight: 650;
 }
 
 .plan-next a {
-  color: var(--on-panel);
+  color: var(--on-deck);
+}
+
+/* The one button that leads on. */
+.plan-lift,
+.inside-close {
+  position: relative;
+  isolation: isolate;
+  padding: 0.8rem 1.7rem 0.85rem 1.6rem;
+  border: 0;
+  background: none;
+  color: var(--on-paint);
+  font-size: 1.2rem;
+  font-weight: 650;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.plan-lift::before,
+.inside-close::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--paint-flame);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 0.8rem), calc(100% - 0.8rem) 100%, 0 100%);
+  transition: background-color 0.15s;
+}
+
+.plan-lift:hover::before,
+.inside-close:hover::before {
+  background: #ff9350;
+}
+
+/* What the opinion rests on */
+
+.plan-more {
+  grid-area: 2 / 1 / 3 / 3;
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 2.5rem clamp(2rem, 5vw, 5rem);
+  padding-block: 2.25rem 1rem;
+}
+
+.plan-more h3 {
+  font-size: 1.35rem;
+}
+
+.plan-more ul {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.plan-more li {
+  line-height: 1.45;
+}
+
+.plan-gains {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: 0.5rem 2rem;
+}
+
+.plan-gains li {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.plan-gains img {
+  flex: none;
+  width: 6rem;
+  height: auto;
+}
+
+.plan-more ul:not(.plan-gains) li {
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--seam);
+}
+
+.plan-more p {
+  margin: 0;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--seam);
+  color: var(--soft);
 }
 
 /* Scene */
 
 .plan-stage {
+  flex: 1;
   display: flex;
   align-items: flex-end;
   justify-content: flex-end;
-  height: clamp(18rem, 52svh, 36rem);
-  padding-bottom: 1rem;
+  min-height: 0;
+  padding-bottom: 0.75rem;
   cursor: grab;
   touch-action: pan-y;
   user-select: none;
@@ -241,17 +398,18 @@
 /* Where the ship cannot be drawn. */
 .plan-stage > img {
   width: 100%;
-  height: 100%;
+  height: calc(100% - 7rem);
   object-fit: contain;
 }
 
-/* Behind the text, from one side of the window to the other: .band places it. */
+/* The whole first screen, behind the text. */
 .ship {
   position: absolute;
   z-index: -1;
-  inset: 0 0 auto;
-  height: calc(100svh + var(--under));
-  max-height: 100%;
+  top: calc(-1 * var(--bar));
+  left: calc(-1 * max(var(--gutter), (100vw - var(--page)) / 2));
+  width: 100vw;
+  height: var(--view);
   opacity: 0;
   transition: opacity 0.9s;
 }
@@ -266,27 +424,42 @@
   height: 100%;
 }
 
+/* The clouds end in the page. */
+.ship::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 8rem;
+  background: linear-gradient(transparent, var(--paper));
+  transition: opacity 0.4s;
+}
+
 .ship.full {
   position: fixed;
   inset: 0;
+  width: auto;
   height: auto;
-  max-height: none;
+}
+
+.ship.full::after {
+  opacity: 0;
 }
 
 .plan-open {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.5rem 0.95rem 0.5rem 0.75rem;
+  padding: 0.55rem 1rem 0.55rem 0.75rem;
   border: 0;
   border-radius: var(--radius);
-  background: color-mix(in srgb, var(--surface) 82%, transparent);
+  background: color-mix(in srgb, var(--plate) 85%, transparent);
   color: var(--ink);
-  font-weight: 600;
+  font-weight: 580;
+  line-height: 1.25;
 }
 
 .plan-open:hover {
-  background: var(--surface);
+  background: var(--plate);
 }
 
 /* The ship taken apart */
@@ -325,7 +498,7 @@
 /* From nearby, parts of the ship pass behind the title. */
 .inside-title:has(button),
 .inside li button {
-  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  background: color-mix(in srgb, var(--plate) 92%, transparent);
 }
 
 .inside-title p {
@@ -337,6 +510,7 @@
   padding: 0;
   border: 0;
   background: none;
+  font-family: var(--font);
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
@@ -345,16 +519,8 @@
   position: absolute;
   right: 2.5rem;
   top: 1.4rem;
-  padding: 0.5rem 1.1rem;
-  border: 0;
-  border-radius: var(--radius);
-  background: var(--sun);
-  color: #14234b;
-  font-weight: 700;
-}
-
-.inside-close:hover {
-  background: #ffd76b;
+  padding: 0.6rem 1.5rem 0.65rem 1.3rem;
+  font-size: 1.05rem;
 }
 
 .inside svg {
@@ -373,9 +539,9 @@
   opacity: 0.75;
 }
 
-.inside circle {
-  fill: var(--sun);
-  stroke: #14234b;
+.inside svg :is(circle, rect) {
+  fill: var(--paint-sun);
+  stroke: var(--on-paint);
   stroke-width: 1.5;
 }
 
@@ -388,9 +554,10 @@
 }
 
 .inside svg text {
-  fill: #14234b;
+  fill: var(--on-paint);
+  font-family: var(--display);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 650;
   text-anchor: middle;
   dominant-baseline: central;
 }
@@ -416,26 +583,29 @@
   border: 0;
   border-radius: var(--radius);
   color: var(--ink);
+  font-family: var(--font);
   line-height: 1.35;
   text-align: left;
   transition: background-color 0.2s;
 }
 
 .inside li .lit {
-  background: var(--surface);
+  background: var(--plate);
 }
 
 .inside li [aria-pressed='true'] {
-  box-shadow: 0 0 0 2.5px var(--sun);
+  box-shadow: 0 0 0 2.5px var(--paint-sun);
 }
 
 .inside li strong {
   display: block;
+  font-family: var(--display);
+  font-weight: 620;
 }
 
 .inside li span {
   display: block;
-  margin-top: 0.15rem;
+  margin-top: 0.2rem;
   color: var(--soft);
   font-size: 0.95rem;
 }
@@ -452,8 +622,7 @@
 }
 
 header > .bar,
-.flight > h1,
-.flight > p,
+.hello,
 .plan-form,
 .plan-open,
 .plan-panel {
@@ -462,23 +631,38 @@ header > .bar,
     visibility 0.35s;
 }
 
-:root:has(.inside[open]) :is(header > .bar, .flight > h1, .flight > p, .plan-form, .plan-open, .plan-panel) {
+:root:has(.inside[open]) :is(header > .bar, .hello, .plan-form, .plan-open, .plan-panel) {
   opacity: 0;
   visibility: hidden;
 }
 
-@media (max-width: 54rem) {
+/* No room for two columns beside the questions. */
+@media (max-width: 74rem) {
+  .plan-panel {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+  }
+}
+
+@media (max-width: 60rem) {
+  :root:has(.plan) {
+    --strip: clamp(13rem, 36svh, 24rem);
+    --peek: 4rem;
+    /* Neither the ship above nor the opinion below may hide what has the focus. */
+    scroll-padding-block: calc(var(--strip) + 0.75rem) calc(var(--peek) + 0.5rem);
+  }
   .js .flight {
     display: block;
   }
-  /* The picture ends the sky: the questions stand on the colour of its foot. */
+  .hello {
+    padding-bottom: 1rem;
+  }
+  /* The picture ends the sky: the questions stand on the page. */
   .js .plan {
     display: flex;
     flex-direction: column;
-    gap: 1.5rem;
     margin-inline: calc(-1 * var(--gutter));
-    padding-inline: var(--gutter);
-    background: var(--sky-bottom);
+    background: var(--paper);
     transition: background-color 0.6s;
   }
   .plan-side {
@@ -486,17 +670,25 @@ header > .bar,
   }
   /* The ship stays in sight while the questions scroll. */
   .plan-stage {
+    flex: none;
     order: -1;
     position: sticky;
     top: 0;
-    z-index: 2;
-    height: clamp(13rem, 36svh, 22rem);
-    margin-inline: calc(-1 * var(--gutter));
+    z-index: 3;
+    height: var(--strip);
     background: linear-gradient(var(--sky-top), var(--sky-bottom));
+  }
+  .plan-stage > img {
+    height: 100%;
   }
   .ship {
     z-index: 0;
+    inset: 0;
+    width: auto;
     height: 100%;
+  }
+  .ship::after {
+    height: 2.5rem;
   }
   .ship.full {
     z-index: 3;
@@ -513,27 +705,61 @@ header > .bar,
     bottom: 0.75rem;
   }
   .plan-form {
-    position: static;
+    gap: 1.6rem;
+    margin: 0;
+    padding: 1.25rem var(--gutter) 0;
+  }
+  .plan-form::before,
+  .plan-form::after {
+    content: none;
+  }
+  .plan-tile > span {
+    background: var(--plate);
+    box-shadow: inset 0 0 0 1px var(--seam);
+    font-size: 0.95rem;
   }
   .plan-peek {
-    display: block;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
     position: sticky;
     bottom: 0;
     z-index: 1;
-    margin-inline: calc(-1 * var(--gutter));
-    padding: 0.7rem var(--gutter);
-    background: var(--panel);
-    color: var(--on-panel-soft);
+    height: var(--peek);
+    margin: 0 calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+    border-top: 3px solid var(--paint-flame);
+    background: var(--deck);
+    color: var(--on-deck);
+    line-height: 1.25;
+    text-decoration: none;
   }
   .plan-peek strong {
-    display: block;
-    color: var(--on-panel);
+    font-family: var(--display);
     font-size: 1.1rem;
-    line-height: 1.25;
+    font-weight: 600;
+  }
+  .plan-peek span {
+    flex: none;
+    text-decoration: underline;
+  }
+  /* It slides over the line that announced it, unless that line has the focus. */
+  .plan-form:has(.plan-peek:focus-visible) {
+    z-index: 2;
   }
   .plan-panel {
-    margin-inline: calc(-1 * var(--gutter));
-    border-radius: 0;
+    z-index: 1;
+    margin-top: calc(-1 * var(--peek));
+    padding: 1.15rem var(--gutter) 1.75rem;
+    border-top: 3px solid var(--paint-flame);
+    background: var(--deck);
+  }
+  .plan-panel::before,
+  .plan-panel::after {
+    content: none;
+  }
+  .plan-more {
     padding-inline: var(--gutter);
   }
 
@@ -557,8 +783,7 @@ header > .bar,
     max-height: 44svh;
     overflow-y: auto;
     padding: 0.5rem calc(var(--gutter) - 0.7rem) 1rem;
-    border-radius: 1.25rem 1.25rem 0 0;
-    background: var(--surface);
+    background: var(--plate);
     counter-reset: note;
     touch-action: pan-y;
   }
@@ -579,13 +804,37 @@ header > .bar,
     top: 0.6rem;
     width: 1.5rem;
     height: 1.5rem;
-    border-radius: 50%;
-    background: var(--sun);
-    color: #14234b;
+    border-radius: 2px;
+    background: var(--paint-sun);
+    color: var(--on-paint);
+    font-family: var(--display);
     font-size: 0.85rem;
-    font-weight: 700;
+    font-weight: 650;
     line-height: 1.5rem;
     text-align: center;
+  }
+}
+
+@media (max-width: 44rem) {
+  .plan-more {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .plan-form .segment {
+    height: 100%;
+    font-size: clamp(0.8rem, 3.7vw, 0.92rem);
+  }
+}
+
+/* The narrowest screens, or a page seen at 400%. */
+@media (max-width: 22rem) {
+  .plan-needs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .plan-needs > :last-child:nth-child(odd) {
+    grid-column: auto;
+  }
+  .plan-form .segments {
+    flex-wrap: wrap;
   }
 }
 

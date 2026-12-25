@@ -1,5 +1,6 @@
 ---
 import { render } from 'astro:content'
+import Band from '../../components/Band.astro'
 import DrupalSystem from '../../components/DrupalSystem.astro'
 import EndOfLife from '../../components/EndOfLife.astro'
 import Maturity from '../../components/Maturity.astro'
@@ -32,15 +33,11 @@ const next = related.flatMap((r) => guides.filter((g) => g.id === r))
 
 <Page title={title} description={short} canonical={guideUrl(id)} section={section}>
   <article>
-    <div class="band">
-      <div class="wrap columns">
-        <header>
-          <h1>{title}</h1>
-          <p class="short">{short}</p>
-          {roles.length === 1 && roles[0] === 'build' && <p class="only">{ui.developersOnly}</p>}
-        </header>
-      </div>
-    </div>
+    <Band of={section}>
+      <h1>{title}</h1>
+      <p>{short}</p>
+      {roles.length === 1 && roles[0] === 'build' && <p class="only">{ui.developersOnly}</p>}
+    </Band>
     <div class="wrap columns">
       <div class="body">
         <div class="prose">
@@ -89,37 +86,29 @@ const next = related.flatMap((r) => guides.filter((g) => g.id === r))
 </Page>
 
 <style>
-  .band {
-    background: linear-gradient(var(--sky-top), var(--sky-bottom));
-    padding-block: 2.5rem 3rem;
-  }
   .columns {
+    --aside: 17rem;
+    --room: calc(min(var(--page), 100vw - 2 * var(--gutter)) - var(--aside) - clamp(3rem, 4.5vw, 4rem));
     display: grid;
-    grid-template-columns: 13rem minmax(0, 42rem);
-    column-gap: 3.5rem;
+    grid-template-columns: var(--aside) minmax(0, var(--prose));
+    gap: 3rem clamp(3rem, 4.5vw, 4rem);
+    padding-top: 0.75rem;
   }
-  .band header,
   .body {
     grid-column: 2;
   }
   .siblings {
     grid-area: 1 / 1;
-    padding-top: 2.75rem;
-  }
-  .short {
-    margin: 1rem 0 0;
-    font-size: clamp(1.2rem, 1.1rem + 0.5vw, 1.4rem);
-    line-height: 1.4;
   }
   .only {
     display: inline-block;
-    margin: 1.25rem 0 0;
-    padding: 0.25rem 0.75rem;
-    border-radius: 0.5rem;
-    background: var(--sun);
-    color: #14234b;
-    font-weight: 600;
+    padding: 0.3rem 0.8rem;
+    border-radius: var(--radius);
+    background: var(--deck);
+    color: var(--on-deck);
+    font-family: var(--display);
     font-size: 0.95rem;
+    font-weight: 560;
   }
   .siblings ul {
     position: sticky;
@@ -127,73 +116,84 @@ const next = related.flatMap((r) => guides.filter((g) => g.id === r))
     margin: 0;
     padding: 0;
     list-style: none;
-    font-size: 1rem;
     line-height: 1.3;
+  }
+  .siblings li {
+    border-top: 1px solid var(--seam);
+  }
+  .siblings li:last-child {
+    border-bottom: 1px solid var(--seam);
   }
   .siblings a {
     display: block;
-    padding: 0.45rem 0.75rem;
-    margin-left: -0.75rem;
-    border-radius: 0.5rem;
+    position: relative;
+    padding: 0.65rem 0.75rem;
     color: var(--ink);
     text-decoration: none;
   }
   .siblings a:hover {
-    background: var(--sky-bottom);
+    background: var(--well);
   }
   .siblings a[aria-current] {
-    background: var(--panel);
-    color: var(--on-panel);
+    background: var(--plate);
+    font-weight: 620;
   }
-  .body {
-    padding-top: 2.5rem;
+  .siblings a[aria-current]::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 3px;
+    background: var(--blue);
   }
   .next,
   .sources {
-    margin-top: 3rem;
-  }
-  .next h2,
-  .sources h2 {
-    font-size: 1.2rem;
+    margin-top: 3.5rem;
   }
   .next ul {
-    margin: 0.5rem 0 0;
+    margin: 0.9rem 0 0;
     padding: 0;
     list-style: none;
-    font-size: 1.15rem;
   }
   .next li {
-    padding-block: 0.3rem;
+    border-top: 1px solid var(--seam);
+  }
+  .next a {
+    display: block;
+    padding: 0.8rem 0;
+    font-family: var(--display);
+    font-size: 1.15rem;
+    font-weight: 540;
+    line-height: 1.3;
   }
   .sources {
     padding-top: 1.5rem;
-    border-top: 1px solid var(--line);
+    border-top: 1px solid var(--seam);
     font-size: 0.97rem;
   }
+  .sources h2 {
+    font-size: 1.15rem;
+  }
   .sources ul {
-    margin: 0.5rem 0;
+    margin: 0.6rem 0;
     padding-left: 1.1rem;
   }
   .sources p {
     margin: 1rem 0 0;
     color: var(--soft);
   }
-  @media (max-width: 60rem) {
+  @media (max-width: 68rem) {
     .columns {
-      grid-template-columns: minmax(0, 42rem);
+      --room: calc(100vw - 2 * var(--gutter));
+      grid-template-columns: minmax(0, var(--prose));
     }
-    .band header,
     .body {
       grid-column: 1;
     }
     .siblings {
-      grid-area: auto;
-      padding-top: 3rem;
+      grid-area: 2 / 1;
     }
     .siblings ul {
       position: static;
-      padding-top: 1.5rem;
-      border-top: 1px solid var(--line);
     }
   }
 </style>
@@ -218,35 +218,81 @@ const next = related.flatMap((r) => guides.filter((g) => g.id === r))
   }
   .prose h2,
   .prose h3 {
-    margin-top: 2.25rem;
+    margin-top: 2.5rem;
   }
   .prose [data-for]:first-child > .reading-title {
     margin-top: 0;
   }
   .prose h3 {
-    font-size: 1.3rem;
+    font-size: 1.35rem;
+    font-weight: 600;
+  }
+  .prose :is(ul, ol) {
+    padding-left: 1.4rem;
+  }
+  .prose li {
+    padding-left: 0.2rem;
   }
   .prose li + li {
-    margin-top: 0.35rem;
+    margin-top: 0.4rem;
+  }
+  .prose ul > li::marker {
+    content: '■  ';
+    color: var(--blue);
+    font-size: 0.55em;
+  }
+  .prose ol > li::marker {
+    color: var(--blue);
+    font-family: var(--display);
+    font-weight: 620;
   }
   .prose pre {
-    margin: 1rem 0 0;
-    padding: 1rem 1.2rem;
+    margin: 1.1rem 0 0;
+    padding: 1.1rem 1.3rem;
+    border: 1px solid var(--deck-seam);
     border-radius: var(--radius);
+    background-color: var(--deck) !important; /* rather than the one of the colour scheme */
+    font-size: 0.9rem;
+    line-height: 1.65;
     overflow-x: auto;
   }
+  .prose pre code {
+    font-size: inherit;
+  }
+  .prose :not(pre) > code {
+    padding: 0.1em 0.35em;
+    border-radius: 2px;
+    background: var(--well);
+  }
   .prose .table {
+    margin-top: 1.25rem;
     overflow-x: auto;
   }
   .prose table {
     width: 100%;
     border-collapse: collapse;
+    line-height: 1.45;
+  }
+  .prose .table > table {
+    margin: 0;
   }
   .prose th,
   .prose td {
-    padding: 0.6rem 1rem 0.6rem 0;
-    border-bottom: 1px solid var(--line);
+    padding: 0.7rem 0.9rem;
+    border-bottom: 1px solid var(--seam);
     text-align: left;
     vertical-align: top;
+  }
+  .prose thead th {
+    border-bottom: 0;
+    background: color-mix(in srgb, var(--deck), var(--blue) 14%);
+    color: var(--on-deck);
+    font-family: var(--display);
+    font-size: 0.95rem;
+    font-weight: 560;
+    line-height: 1.3;
+  }
+  .prose tbody th {
+    font-weight: 620;
   }
 </style>

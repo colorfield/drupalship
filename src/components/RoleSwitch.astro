@@ -2,11 +2,11 @@
 import { roles, ui } from '../i18n/en'
 ---
 
-<div class="switch" role="group" aria-label={ui.roleSwitch}>
-  <button type="button" data-value="decide">
+<div class="switch segments" role="group" aria-label={ui.roleSwitch}>
+  <button type="button" class="segment" data-value="decide">
     {roles.decide.choice}
   </button>
-  <button type="button" data-value="build">
+  <button type="button" class="segment" data-value="build">
     {roles.build.choice}
   </button>
 </div>
@@ -31,26 +31,14 @@ import { roles, ui } from '../i18n/en'
 <style>
   .switch {
     display: none;
-    padding: 3px;
-    border-radius: 99px;
-    background: var(--surface);
   }
   :global(.js) .switch {
-    display: inline-flex;
-  }
-  button {
-    border: 0;
-    border-radius: 99px;
-    padding: 0.3rem 0.85rem;
-    background: none;
-    font-size: 0.95rem;
-    font-weight: 500;
-    white-space: nowrap;
+    display: flex;
   }
   /* From the page's role and not aria-pressed, so it is right at first paint. */
   :global([data-role='decide']) [data-value='decide'],
   :global([data-role='build']) [data-value='build'] {
-    background: var(--ink);
-    color: var(--paper);
+    background: var(--blue);
+    color: var(--on-blue);
   }
 </style>

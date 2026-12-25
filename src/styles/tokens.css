@@ -1,58 +1,96 @@
+/*
+ * The page is made of the same matter as the ship. By day, the painted hull:
+ * white panels, dark seams, blue paint. By night, its dark deck and lit windows.
+ * docs/superpowers/specs/2026-12-25-interface-design.md says how to use them.
+ */
 :root {
   color-scheme: light;
-  --paper: #f6faff;
-  --surface: #ffffff;
+  --paper: #f1f4f9;
+  --plate: #ffffff; /* a panel */
+  --well: #e4ebf5; /* a hollow in a panel */
+  --seam: #c3cfe1; /* the line between two panels */
+  --ink: #0d1936;
+  --soft: #46547a;
+  --blue: #0b5cad; /* links, and what is chosen */
+  --on-blue: #ffffff;
+  --deck: #0d1936; /* a dark panel */
+  --on-deck: #ffffff;
+  --on-deck-soft: #c5d1ee;
+  --deck-seam: #33436f;
   --sky-top: #bfe0ff;
   --sky-bottom: #eaf5ff;
-  --ink: #14234b;
-  --soft: #4a5b86;
-  --line: #bcd3ee;
-  --blue: #0b5cad;
-  --on-blue: #ffffff;
-  --flame: #ff7a2f;
-  --sun: #ffc93c;
-  --panel: #14234b;
-  --on-panel: #ffffff;
-  --on-panel-soft: #cfdcf7;
+  --unlit: grayscale(1) opacity(0.6); /* a part of the ship that is not chosen */
 
-  --font: 'Gabarito Variable', system-ui, sans-serif;
-  --page: 72rem;
-  --gutter: clamp(1rem, 4vw, 2.5rem);
-  --radius: 0.75rem;
+  /* The livery of the ship, the same by day and by night. */
+  --paint-blue: #0b5cad;
+  --paint-sun: #ffc93c; /* also what is lit */
+  --paint-flame: #ff7a2f; /* also the focus, and the one button that leads on */
+  --on-paint: #0d1936;
+  /* Its stripes, across the corner that is cut off a panel. */
+  --livery: linear-gradient(
+      225deg,
+      var(--paint-blue) 1.9rem,
+      transparent 1.9rem 2.05rem,
+      var(--paint-sun) 2.05rem 2.6rem,
+      transparent 2.6rem 2.75rem,
+      var(--paint-flame) 2.75rem 3.05rem,
+      transparent 3.05rem
+    )
+    no-repeat;
+
+  --display: 'Saira Wide', 'Drupalship Text', system-ui, sans-serif;
+  --font: 'Drupalship Text', system-ui, sans-serif;
+  --mono: 'Spline Sans Mono', ui-monospace, Menlo, Consolas, monospace;
+
+  --page: 90rem;
+  --prose: 43rem;
+  --gutter: clamp(1rem, 2.8vw, 2.5rem);
+  --bar: 4.25rem; /* the header */
+  --radius: 3px;
+  --cut: 1.1rem; /* what a panel loses of its corner */
+}
+
+@media (max-width: 52rem) {
+  :root {
+    --bar: 6.25rem; /* two rows */
+  }
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
     color-scheme: dark;
-    --paper: #0d1733;
-    --surface: #182750;
+    --paper: #0a1230;
+    --plate: #16224d;
+    --well: #0e1839;
+    --seam: #35477f;
+    --ink: #eaf1ff;
+    --soft: #b0bfe3;
+    --blue: #8cc4ff;
+    --on-blue: #0a1230;
+    --deck: #0e1839;
+    --deck-seam: #35477f;
     --sky-top: #101d44;
     --sky-bottom: #24407e;
-    --ink: #e6efff;
-    --soft: #aebfe4;
-    --line: #3a5290;
-    --blue: #8cc4ff;
-    --on-blue: #0d1733;
-    --panel: #1d2f61;
-    --on-panel: #ffffff;
-    --on-panel-soft: #cfdcf7;
+    --unlit: grayscale(1) brightness(1.7) opacity(0.6);
   }
 }
 
-/* The same values again, for a visitor who chose the dark mode, and for what the ship takes to space. */
+/* The same values again: for who chose the dark mode, for a page in space, for a part of a page. */
 :root[data-theme='dark'],
-.in-space :is(header, .band) {
+:root.in-space,
+.night {
   color-scheme: dark;
-  --paper: #0d1733;
-  --surface: #182750;
+  --paper: #0a1230;
+  --plate: #16224d;
+  --well: #0e1839;
+  --seam: #35477f;
+  --ink: #eaf1ff;
+  --soft: #b0bfe3;
+  --blue: #8cc4ff;
+  --on-blue: #0a1230;
+  --deck: #0e1839;
+  --deck-seam: #35477f;
   --sky-top: #101d44;
   --sky-bottom: #24407e;
-  --ink: #e6efff;
-  --soft: #aebfe4;
-  --line: #3a5290;
-  --blue: #8cc4ff;
-  --on-blue: #0d1733;
-  --panel: #1d2f61;
-  --on-panel: #ffffff;
-  --on-panel-soft: #cfdcf7;
+  --unlit: grayscale(1) brightness(1.7) opacity(0.6);
 }
