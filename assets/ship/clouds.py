@@ -86,7 +86,8 @@ def folds(x, y, z, scale, seed):
 def density(band):
     """How thick the cloud is, on a grid that covers one period."""
     voxel = band['voxel']
-    balls = puffs(band['rows'], random.Random(band['seed']))
+    rng = random.Random(band['seed'])
+    balls = band['balls'](rng) if 'balls' in band else puffs(band['rows'], rng)
     low = np.array([0, min(b[1] - b[3] for b in balls) - 0.6, min(b[2] for b in balls) - 0.4])
     high = np.array([PERIOD, max(b[1] + b[3] for b in balls) + 0.6, max(b[2] + b[3] for b in balls) + 0.8])
     count = np.round((high - low) / voxel).astype(int)
@@ -106,7 +107,7 @@ def density(band):
         # A soft union, so that the balls melt into each other.
         blend = np.clip(0.5 + (old - new) / 0.5, 0, 1)
         depth[window] = new * (1 - blend) + old * blend + 0.25 * blend * (1 - blend)
-    size = band['rows'][-1][2]
+    size = band.get('size') or band['rows'][-1][2]
     x, y, z = np.meshgrid(*axes, indexing='ij', sparse=False)
     for scale, amount, seed in ((0.7, 0.6, 1), (1.5, 0.32, 2), (3.2, 0.15, 3), (6.6, 0.07, 4)):
         depth += (folds(x, y, z, scale / size * 1.4, seed) - 0.42) * amount * size * 0.75
@@ -123,21 +124,21 @@ def cloud(band):
     vdb.write(str(path), grids=[grid])
     data = bpy.data.volumes.new('cloud')
     data.filepath = str(path)
-    data.materials.append(vapour())
+    data.materials.append(vapour(band.get('thick', 16)))
     for shift in (-1, 0, 1):
         copy = bpy.data.objects.new('cloud', data)
         copy.location = Vector(low) + Vector(((shift - 0.5) * PERIOD, 0, 0))
         bpy.context.scene.collection.objects.link(copy)
 
 
-def vapour():
+def vapour(thick):
     material = bpy.data.materials.new('vapour')
     tree = material.node_tree
     tree.nodes.clear()
     volume = tree.nodes.new('ShaderNodeVolumePrincipled')
     volume.inputs['Color'].default_value = (0.985, 0.985, 0.985, 1)
     volume.inputs['Anisotropy'].default_value = 0.4
-    volume.inputs['Density'].default_value = 16
+    volume.inputs['Density'].default_value = thick
     out = tree.nodes.new('ShaderNodeOutputMaterial')
     tree.links.new(volume.outputs[0], out.inputs['Volume'])
     return material
@@ -154,8 +155,10 @@ def render(name, width, samples):
     lens.ortho_scale = PERIOD
     lens.clip_end = 200
     camera = bpy.data.objects.new('camera', lens)
-    camera.location = (0, -40, 40 * math.tan(math.radians(9)) + band['middle'])
-    camera.rotation_euler = (math.radians(90 - 9), 0, 0)
+    # Seen from a little above.
+    tilt = math.radians(band.get('tilt', 9))
+    camera.location = (0, -40, 40 * math.tan(tilt) + band['middle'])
+    camera.rotation_euler = (math.radians(90) - tilt, 0, 0)
     scene.collection.objects.link(camera)
     scene.camera = camera
 

@@ -66,6 +66,22 @@ pnpm pictures og need-  # only those whose names start like this
 
 `public/favicon.svg` is the source of the other icons.
 
+## Film
+
+A short film announces the site: 25 seconds, without sound, for LinkedIn (4 by 5) and Mastodon (16 by 9). It is made of
+the same model, drawn one picture at a time in a page that only `pnpm dev` serves, at `/film`. `src/ship/film/shots.ts`
+holds the shots: their camera, their words, what docks and when.
+
+```sh
+pnpm film               # everything, 5 minutes
+pnpm film wide ai cms   # films two shots again, and puts the wide film back together
+```
+
+It needs Google Chrome, ffmpeg, and `pnpm dev` in another terminal. The films go to `../drupalship-promo`, with one file
+for each shot in `rushes`: keep them to film a single shot again.
+
+The clouds that the camera goes through are drawn by `assets/ship/puffs.py`, in half a minute.
+
 ## Look
 
 `src/styles/tokens.css` holds the colours, the fonts and the sizes, by day and by night. The

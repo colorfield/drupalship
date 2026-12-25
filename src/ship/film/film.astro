@@ -1,0 +1,27 @@
+---
+// Only served by `pnpm dev`: scripts/film.ts films the ship here.
+import '../../styles/tokens.css'
+import '../../styles/fonts.css'
+import './film.css'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>Film</title>
+  </head>
+  <body>
+    <canvas></canvas>
+    <div class="words"></div>
+  </body>
+</html>
+
+<script>
+  import { openFilm } from './film'
+
+  Object.assign(window, {
+    film: openFilm(document.querySelector('canvas')!, document.querySelector<HTMLElement>('.words')!),
+  })
+</script>

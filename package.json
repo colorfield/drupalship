@@ -20,7 +20,8 @@
     "french": "tsx scripts/french.ts",
     "redirects": "tsx scripts/write-vercel-json.ts",
     "data:refresh": "tsx scripts/refresh-data.ts",
-    "pictures": "tsx scripts/pictures.ts"
+    "pictures": "tsx scripts/pictures.ts",
+    "film": "tsx scripts/film.ts"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.2.0",
