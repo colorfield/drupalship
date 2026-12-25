@@ -19,4 +19,6 @@ export default defineConfig({
   trailingSlash: 'never',
   build: { format: 'file' },
   integrations: [mdx(), react(), sitemap(), studio],
+  // The comments of the default theme are too pale on our panels.
+  markdown: { shikiConfig: { theme: 'github-dark-default' } },
 })
