@@ -31,6 +31,7 @@ h1,
 h2,
 h3 {
   margin: 0;
+  color: var(--title);
   font-family: var(--display);
   line-height: 1.12;
   letter-spacing: -0.012em;
@@ -52,6 +53,11 @@ h3 {
   font-size: 1.15rem;
   font-weight: 620;
   letter-spacing: -0.005em;
+}
+
+/* A title that leads somewhere looks like the other links. */
+:is(h2, h3):has(> a) {
+  color: inherit;
 }
 
 /* Nothing is underlined: a link changes colour under the pointer. */

@@ -263,6 +263,7 @@
   --fill: var(--livery), var(--deck);
   --edge: var(--deck-seam);
   --link: var(--glow);
+  --title: var(--pale);
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, auto);
   align-items: center;

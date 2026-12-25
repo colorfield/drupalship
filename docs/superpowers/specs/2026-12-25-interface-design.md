@@ -1,6 +1,6 @@
 # The interface around the ship — design
 
-Date: 2026-12-25. Status: built, approved by the owner on 2026-12-25 with three remarks, applied since.
+Date: 2026-12-25. Status: built, approved by the owner on 2026-12-25 with a few remarks, applied since.
 
 It replaces the "Visual system" of the [redesign of 2026-12-17](2026-12-17-drupalship-redesign-design.md), and gives the [ship in 3D](2026-12-25-ship-3d-design.md) a site to match. The questions, the rules, the opinions, the texts and the anti-goals do not change.
 
@@ -20,6 +20,10 @@ The remarks of the owner on the first version:
 - the choices side by side have double borders: they should form one group, round at both ends;
 - on the home page, the texts pass under the opinion while one scrolls. A header of glass that stays at the top would be welcome.
 
+And on the second:
+
+- all the type looks alike: the titles should stand out, in a pale blue on dark and in a deep blue on light.
+
 ## Idea
 
 **The page is made of the same matter as the ship.** By day, the painted hull: white panels, thin seams, blue paint. By night, its dark deck and lit windows. Every page starts in the sky where the ship flies.
@@ -36,7 +40,7 @@ The remarks of the owner on the first version:
 
 | Element | Rule |
 |---|---|
-| Blue | What is chosen |
+| Blue | What is chosen, and every title: deep by day, pale in the dark. A title that is a link keeps the colour of the text, like the other links |
 | Links | Never underlined. The text takes the colour of links under the pointer: blue by day, by night the cyan of the ship's core. Among words, it has that colour from the start and more weight |
 | Arrow | On a link that nothing else gives away: up to another site, or ahead in this one |
 | Choices side by side | One outline, round at both ends, filled where the choice is |
