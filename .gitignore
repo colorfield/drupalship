@@ -7,3 +7,5 @@ dist
 .DS_Store
 .superpowers
 .remember
+__pycache__
+assets/ship/*.blend*

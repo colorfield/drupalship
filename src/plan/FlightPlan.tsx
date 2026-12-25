@@ -1,12 +1,10 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { also, expectations, gainsFor, labels, opinions, why } from '../i18n/en.plan'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { also, expectations, gainsFor, labels, notesFor, opinions, why } from '../i18n/en.plan'
 import './flight-plan.css'
 import { NEEDS, opinionFor, ORIGINS, readingList, SIZES, STARTS, type Plan } from './rules'
 import Ship from './Ship'
 import { parsePlan, serializePlan } from './url'
 import { useRole, useSearch } from './use-page'
-
-const FLIGHT = 1600 // milliseconds, as in flight-plan.css
 
 interface Props {
   guides: { id: string; title: string; url: string }[]
@@ -16,26 +14,20 @@ const tell = (name: string, detail?: unknown) => window.dispatchEvent(new Custom
 
 export default function FlightPlan({ guides }: Props) {
   const [search, pushSearch] = useSearch()
-  const { plan, isExample } = parsePlan(search)
+  const { plan, isExample } = useMemo(() => parsePlan(search), [search])
   const role = useRole()
   const [lifted, setLifted] = useState(false)
-  const [launching, setLaunching] = useState(false)
   const listTitle = useRef<HTMLHeadingElement>(null)
 
   const opinion = opinionFor(plan)
   const gained = gainsFor(plan, role)
+  const notes = useMemo(() => notesFor(plan, role), [plan, role])
   const reading = readingList(plan, role).flatMap((id) => guides.filter((guide) => guide.id === id))
   const readingIds = reading.map((guide) => guide.id).join()
 
   useEffect(() => {
     tell('planchange', readingIds.split(','))
   }, [readingIds])
-
-  useEffect(() => {
-    if (!launching) return
-    const landed = setTimeout(() => setLaunching(false), FLIGHT)
-    return () => clearTimeout(landed)
-  }, [launching])
 
   useEffect(() => {
     if (lifted) listTitle.current?.focus({ preventScroll: true })
@@ -45,7 +37,6 @@ export default function FlightPlan({ guides }: Props) {
 
   const liftOff = () => {
     setLifted(true)
-    setLaunching(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)
     tell('plancompleted')
   }
 
@@ -112,8 +103,8 @@ export default function FlightPlan({ guides }: Props) {
         </a>
       </form>
 
-      <div className="plan-result">
-        <Ship size={plan.size} needs={plan.needs} launching={launching} />
+      <div className="plan-side">
+        <Ship size={plan.size} needs={plan.needs} opinion={opinion} departed={lifted} notes={notes} />
         <p className="visually-hidden" role="status">
           {opinions[opinion]}
         </p>

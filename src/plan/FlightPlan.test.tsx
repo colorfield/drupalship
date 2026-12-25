@@ -10,10 +10,10 @@ const option = (name: string | RegExp) => screen.getByLabelText(name)
 const opinion = () => screen.getByRole('heading', { level: 2 })
 const list = () => screen.queryByRole('list', { name: 'Read next' })
 
-let reducedMotion = false
+// The ship has tests of its own: see FlightPlan.ship.test.tsx.
+vi.mock('./use-stage', () => ({ useStage: () => ({ failed: true }) }))
+
 beforeEach(() => {
-  reducedMotion = false
-  window.matchMedia = ((query: string) => ({ matches: reducedMotion, media: query })) as never
   document.documentElement.dataset.role = 'decide'
   history.replaceState(null, '', '/')
 })
@@ -89,23 +89,6 @@ test('the live region only holds the title of the opinion', async () => {
   expect(live).toHaveTextContent(/^Heading for Drupal CMS$/)
   await userEvent.click(option('Made to measure'))
   expect(live).toHaveTextContent(/^Heading for Drupal core$/)
-})
-
-test('with reduced motion the ship stays on the ground and the list still shows', async () => {
-  reducedMotion = true
-  const { container } = show()
-  await userEvent.click(screen.getByRole('button', { name: 'Lift off' }))
-  expect(list()).toBeVisible()
-  expect(container.querySelector('.ship-launching')).toBeNull()
-})
-
-test('each need adds its part to the ship', async () => {
-  const { container } = show()
-  const shown = () =>
-    [...container.querySelectorAll('[data-part].on')].map((e) => e.getAttribute('data-part'))
-  expect(shown().sort()).toEqual(['ai', 'languages', 'review'])
-  await userEvent.click(option('Online sales'))
-  expect(shown()).toContain('shop')
 })
 
 test('tells the page what happens', async () => {

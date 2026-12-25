@@ -39,7 +39,7 @@ const { section } = Astro.props
 
 <style>
   header {
-    background: var(--sky-top);
+    background: var(--header, var(--sky-top));
   }
   .bar {
     display: grid;

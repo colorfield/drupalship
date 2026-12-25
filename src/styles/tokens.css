@@ -39,8 +39,9 @@
   }
 }
 
-/* The same values again, for a visitor who chose the dark mode. */
-:root[data-theme='dark'] {
+/* The same values again, for a visitor who chose the dark mode, and for what the ship takes to space. */
+:root[data-theme='dark'],
+.in-space :is(header, .band) {
   color-scheme: dark;
   --paper: #0d1733;
   --surface: #182750;

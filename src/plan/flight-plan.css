@@ -4,17 +4,27 @@
 }
 
 .js .plan {
+  display: contents;
+}
+
+/* The title and the questions on the left, the ship then the opinion on the right. */
+.js .flight {
   display: grid;
-  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
-  gap: 2rem clamp(2rem, 5vw, 5rem);
-  align-items: start;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+  grid-template-rows: auto auto 1fr;
+  column-gap: clamp(2rem, 5vw, 5rem);
+}
+
+.plan-side {
+  grid-area: 1 / 2 / span 3;
 }
 
 /* Questions */
 
 .plan-form {
   display: grid;
-  gap: 1.75rem;
+  gap: 1.6rem;
+  align-self: start;
   position: sticky;
   top: 1.5rem;
 }
@@ -89,10 +99,6 @@
 
 /* Opinion */
 
-.plan-result {
-  position: relative;
-}
-
 .plan-panel .plan-example {
   display: inline-block;
   margin: 0 0 0.9rem;
@@ -107,7 +113,7 @@
 .plan-panel {
   position: relative;
   padding: 1.5rem clamp(1.25rem, 3vw, 2rem) 1.75rem;
-  border-radius: 0 0 1.25rem 1.25rem;
+  border-radius: 1.25rem;
   background: var(--panel);
   color: var(--on-panel);
   line-height: 1.5;
@@ -216,131 +222,295 @@
 
 /* Scene */
 
+.plan-stage {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  height: clamp(18rem, 52svh, 36rem);
+  padding-bottom: 1rem;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.plan-stage:active {
+  cursor: grabbing;
+}
+
+/* Where the ship cannot be drawn. */
+.plan-stage > img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Behind the text, from one side of the window to the other: .band places it. */
 .ship {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: calc(100svh + var(--under));
+  max-height: 100%;
+  opacity: 0;
+  transition: opacity 0.9s;
+}
+
+.ship.ready {
+  opacity: 1;
+}
+
+.ship canvas {
   display: block;
   width: 100%;
+  height: 100%;
+}
+
+.ship.full {
+  position: fixed;
+  inset: 0;
   height: auto;
-  margin-bottom: -1px;
+  max-height: none;
+}
+
+.plan-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.95rem 0.5rem 0.75rem;
+  border: 0;
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--surface) 82%, transparent);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.plan-open:hover {
+  background: var(--surface);
+}
+
+/* The ship taken apart */
+
+.inside {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: none;
+  color: var(--ink);
+  cursor: grab;
+  touch-action: none;
+}
+
+.inside::backdrop {
+  background: none;
+}
+
+.inside-title {
+  position: absolute;
+  z-index: 1;
+  left: 1.6rem;
+  top: 0.7rem;
+  padding: 0.4rem 0.9rem 0.5rem;
+  border-radius: var(--radius);
+  transition: background-color 0.3s;
+}
+
+/* From nearby, parts of the ship pass behind the title. */
+.inside-title:has(button),
+.inside li button {
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+}
+
+.inside-title p {
+  margin: 0.1rem 0 0;
+}
+
+.inside-title button {
+  margin: 0.1rem 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.inside-close {
+  position: absolute;
+  right: 2.5rem;
+  top: 1.4rem;
+  padding: 0.5rem 1.1rem;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--sun);
+  color: #14234b;
+  font-weight: 700;
+}
+
+.inside-close:hover {
+  background: #ffd76b;
+}
+
+.inside svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  animation: appear 0.6s 1.3s both;
+}
+
+.inside path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  opacity: 0.75;
+}
+
+.inside circle {
+  fill: var(--sun);
+  stroke: #14234b;
+  stroke-width: 1.5;
+}
+
+.inside svg > g {
+  transition: opacity 0.3s;
+}
+
+.inside svg > .away {
+  opacity: 0;
+}
+
+.inside svg text {
+  fill: #14234b;
+  font-size: 12px;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.inside ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.inside li {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--note);
+  animation: appear 0.6s 1.1s both;
+}
+
+.inside li button {
+  display: block;
+  width: 100%;
+  padding: 0.7rem 0.9rem 0.8rem;
+  border: 0;
+  border-radius: var(--radius);
+  color: var(--ink);
+  line-height: 1.35;
+  text-align: left;
+  transition: background-color 0.2s;
+}
+
+.inside li .lit {
+  background: var(--surface);
+}
+
+.inside li [aria-pressed='true'] {
+  box-shadow: 0 0 0 2.5px var(--sun);
+}
+
+.inside li strong {
+  display: block;
+}
+
+.inside li span {
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--soft);
+  font-size: 0.95rem;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+/* The page steps back while the ship fills the window. */
+:root:has(.inside[open]) {
   overflow: hidden;
 }
 
-.ship-moon {
-  fill: #fff;
-}
-
-.ship-stars {
-  fill: #fff;
-  opacity: 0;
-}
-
-.ship-hill-far {
-  fill: #7fb2e5;
-}
-
-.ship-hill {
-  fill: var(--panel);
-}
-
-.ship-dash {
-  stroke: var(--ink);
-  stroke-width: 2;
-  stroke-dasharray: 3 6;
-}
-
-.ship-size {
-  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.3, 1);
-}
-
-.ship .part {
-  opacity: 0;
-  transform: translateY(14px);
+header > .bar,
+.flight > h1,
+.flight > p,
+.plan-form,
+.plan-open,
+.plan-panel {
   transition:
-    opacity 0.3s,
-    transform 0.4s cubic-bezier(0.2, 0.8, 0.3, 1);
+    opacity 0.35s,
+    visibility 0.35s;
 }
 
-.ship .part.on {
-  opacity: 1;
-  transform: none;
-}
-
-.ship-companion {
-  animation: companion 3.2s ease-in-out infinite;
-}
-
-@keyframes companion {
-  50% {
-    transform: translateY(-7px);
-  }
-}
-
-.ship-launching {
-  animation: launch 1.6s both;
-}
-
-.ship-launching .ship-flame {
-  transform-origin: 200px 218px;
-  animation: flame 0.12s linear infinite alternate;
-}
-
-@keyframes launch {
-  0% {
-    transform: none;
-    animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.4);
-  }
-  12% {
-    transform: translateY(4px);
-    animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.4);
-  }
-  55% {
-    transform: translateY(-330px);
-    opacity: 1;
-  }
-  56% {
-    transform: translateY(-330px);
-    animation-timing-function: cubic-bezier(0.1, 0.7, 0.3, 1);
-  }
-  100% {
-    transform: none;
-  }
-}
-
-@keyframes flame {
-  from {
-    transform: scaleY(1.5);
-  }
-  to {
-    transform: scaleY(2.1);
-  }
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) .ship-stars {
-    opacity: 0.9;
-  }
-  :root:not([data-theme='light']) .ship-hill-far {
-    fill: #34589f;
-  }
-  :root:not([data-theme='light']) .ship-moon {
-    fill: #ffe9ad;
-  }
-}
-
-:root[data-theme='dark'] .ship-stars {
-  opacity: 0.9;
-}
-
-:root[data-theme='dark'] .ship-hill-far {
-  fill: #34589f;
-}
-
-:root[data-theme='dark'] .ship-moon {
-  fill: #ffe9ad;
+:root:has(.inside[open]) :is(header > .bar, .flight > h1, .flight > p, .plan-form, .plan-open, .plan-panel) {
+  opacity: 0;
+  visibility: hidden;
 }
 
 @media (max-width: 54rem) {
+  .js .flight {
+    display: block;
+  }
+  /* The picture ends the sky: the questions stand on the colour of its foot. */
   .js .plan {
-    grid-template-columns: minmax(0, 1fr);
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+    background: var(--sky-bottom);
+    transition: background-color 0.6s;
+  }
+  .plan-side {
+    display: contents;
+  }
+  /* The ship stays in sight while the questions scroll. */
+  .plan-stage {
+    order: -1;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    height: clamp(13rem, 36svh, 22rem);
+    margin-inline: calc(-1 * var(--gutter));
+    background: linear-gradient(var(--sky-top), var(--sky-bottom));
+  }
+  .ship {
+    z-index: 0;
+    height: 100%;
+  }
+  .ship.full {
+    z-index: 3;
+    clip-path: inset(0);
+    animation: unfold 0.6s;
+  }
+  .ship.closing {
+    clip-path: inset(var(--above, 0) 0 var(--beyond, 0));
+    transition: clip-path 0.7s;
+  }
+  .plan-open {
+    position: absolute;
+    right: var(--gutter);
+    bottom: 0.75rem;
   }
   .plan-form {
     position: static;
@@ -361,14 +531,72 @@
     font-size: 1.1rem;
     line-height: 1.25;
   }
-  .plan-result {
-    margin-inline: calc(-1 * var(--gutter));
-  }
   .plan-panel {
+    margin-inline: calc(-1 * var(--gutter));
     border-radius: 0;
     padding-inline: var(--gutter);
   }
-  .ship {
-    max-height: 19rem;
+
+  .inside-title {
+    left: calc(var(--gutter) - 0.6rem);
+    top: 0.4rem;
+    max-width: calc(100% - 7rem);
+    padding: 0.3rem 0.6rem 0.4rem;
+    line-height: 1.3;
+  }
+  .inside h2 {
+    font-size: 1.15rem;
+  }
+  .inside-close {
+    right: var(--gutter);
+    top: 0.65rem;
+  }
+  .inside ul {
+    position: absolute;
+    inset: auto 0 0;
+    max-height: 44svh;
+    overflow-y: auto;
+    padding: 0.5rem calc(var(--gutter) - 0.7rem) 1rem;
+    border-radius: 1.25rem 1.25rem 0 0;
+    background: var(--surface);
+    counter-reset: note;
+    touch-action: pan-y;
+  }
+  .inside li {
+    position: relative;
+    width: auto;
+    animation: none;
+    counter-increment: note;
+  }
+  .inside li button {
+    padding: 0.6rem 0.75rem 0.6rem 2.9rem;
+    background: none;
+  }
+  .inside li::before {
+    content: counter(note);
+    position: absolute;
+    left: 0.7rem;
+    top: 0.6rem;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    background: var(--sun);
+    color: #14234b;
+    font-size: 0.85rem;
+    font-weight: 700;
+    line-height: 1.5rem;
+    text-align: center;
+  }
+}
+
+@keyframes unfold {
+  from {
+    clip-path: inset(var(--above, 0) 0 var(--beyond, 0));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inside :is(svg, li) {
+    animation-delay: 0s;
   }
 }

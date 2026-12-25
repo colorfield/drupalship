@@ -1,133 +1,144 @@
-import { describeShip } from '../i18n/en.plan'
-import type { Need, Size } from './rules'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { describeShip, inside, type Note } from '../i18n/en.plan'
+import type { Area } from '../ship/stage'
+import Inside from './Inside'
+import type { Need, Opinion, Size } from './rules'
+import { turning } from './turning'
+import { useStage } from './use-stage'
+
+const CLOSING = 750 // milliseconds, as in flight-plan.css
+
+/** What public/ship/ship.webp shows, for the browsers that cannot draw the ship. */
+const PICTURE = { size: 'editorial', needs: ['languages', 'review', 'ai'] } satisfies {
+  size: Size
+  needs: Need[]
+}
 
 interface Props {
   size: Size
   needs: Need[]
-  launching: boolean
+  opinion: Opinion
+  /** Whether the visitor pressed "Lift off". */
+  departed: boolean
+  notes: Note[]
 }
 
-const HULL = 'M200 22c16 36 58 68 58 122 0 46-26 76-58 76s-58-30-58-76c0-54 42-86 58-122z'
-const SCALE: Record<Size, number> = { few: 0.74, editorial: 1, platform: 1 }
-const STARS = [
-  [30, 40],
-  [78, 128],
-  [112, 24],
-  [290, 34],
-  [318, 84],
-  [376, 150],
-  [24, 190],
-  [326, 196],
-]
+/** On a phone the picture is a strip across the page. */
+const isStrip = (slot: HTMLElement) => slot.offsetWidth > window.innerWidth - 40
 
-export default function Ship({ size, needs, launching }: Props) {
-  const part = (need: Need) => ({
-    'data-part': need,
-    className: needs.includes(need) ? 'part on' : 'part',
-  })
+/** The part of the canvas left to the ship: all of a strip, the side of the panel elsewhere. */
+function room(slot: HTMLElement, canvas: HTMLElement): Area {
+  const box = canvas.getBoundingClientRect()
+  const { left, top, width, height } = slot.getBoundingClientRect()
+  if (isStrip(slot))
+    return { x: left - box.left + 12, y: top - box.top + 12, width: width - 24, height: height - 40 }
+  const x = left - box.left - 30
+  return { x, y: top - box.top, width: box.width - x - 28, height }
+}
+
+export default function Ship({ size, needs, opinion, departed, notes }: Props) {
+  const slot = useRef<HTMLDivElement>(null)
+  const host = useRef<HTMLDivElement>(null)
+  const canvas = useRef<HTMLCanvasElement>(null)
+  const opener = useRef<HTMLButtonElement>(null)
+  const before = useRef<DOMRect>(null)
+  const { stage, failed } = useStage(canvas)
+  const [view, setView] = useState<'page' | 'inside' | 'closing'>('page')
+  const wanted = needs.join()
+
+  useEffect(() => {
+    stage?.set({ size, needs: wanted.split(',').filter(Boolean) as Need[], opinion })
+  }, [stage, size, wanted, opinion])
+
+  useEffect(() => {
+    if (departed) stage?.depart()
+  }, [stage, departed])
+
+  useEffect(() => {
+    if (!stage || view !== 'page') return
+    const place = () => stage.place(room(slot.current!, canvas.current!), isStrip(slot.current!))
+    place()
+    const watcher = new ResizeObserver(place)
+    watcher.observe(slot.current!)
+    watcher.observe(host.current!)
+    return () => watcher.disconnect()
+  }, [stage, view])
+
+  // The canvas fills the window and leaves it again: the ship itself must not jump.
+  useLayoutEffect(() => {
+    const from = before.current
+    if (!stage || !from) return
+    const to = canvas.current!.getBoundingClientRect()
+    stage.shift(from.left - to.left, from.top - to.top)
+    before.current = null
+  }, [stage, view])
+
+  useEffect(() => {
+    if (view !== 'closing' || !stage) return
+    stage.close(room(slot.current!, canvas.current!))
+    const wait = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : CLOSING
+    const end = setTimeout(() => {
+      before.current = canvas.current!.getBoundingClientRect()
+      setView('page')
+      // The button was hidden when the dialog closed: the browser could not give it the focus back.
+      if (document.activeElement === document.body) opener.current?.focus({ preventScroll: true })
+    }, wait)
+    return () => clearTimeout(end)
+  }, [stage, view])
+
+  if (failed)
+    return (
+      <div className="plan-stage">
+        <img
+          src="/ship/ship.webp"
+          alt={describeShip(PICTURE.size, PICTURE.needs)}
+          width="1200"
+          height="585"
+        />
+      </div>
+    )
 
   return (
-    <svg className="ship" viewBox="0 0 400 290" role="img" aria-label={describeShip(size, needs)}>
-      <clipPath id="hull">
-        <path d={HULL} />
-      </clipPath>
-      <g className="ship-stars">
-        {STARS.map(([x, y]) => (
-          <circle key={x} cx={x} cy={y} r={x % 4 ? 1.6 : 2.4} />
-        ))}
-      </g>
-      <circle className="ship-moon" cx="354" cy="46" r="20" />
-      <ellipse className="ship-hill-far" cx="200" cy="312" rx="290" ry="76" />
-
-      <g className={launching ? 'ship-launching' : undefined}>
-        <g
-          style={{ transform: `scale(${SCALE[size]})`, transformOrigin: '200px 252px' }}
-          className="ship-size"
+    <div className="plan-stage" ref={slot} {...turning(stage)}>
+      <div
+        className={['ship', stage && 'ready', view !== 'page' && 'full', view === 'closing' && 'closing']
+          .filter(Boolean)
+          .join(' ')}
+        ref={host}
+        role="img"
+        aria-label={describeShip(size, needs)}
+      >
+        <canvas ref={canvas} />
+      </div>
+      {stage && (
+        <button
+          type="button"
+          className="plan-open"
+          ref={opener}
+          onClick={() => {
+            before.current = canvas.current!.getBoundingClientRect()
+            const { top, bottom } = slot.current!.getBoundingClientRect()
+            host.current!.style.setProperty('--above', `${Math.max(0, top)}px`)
+            host.current!.style.setProperty('--beyond', `${Math.max(0, window.innerHeight - bottom)}px`)
+            setView('inside')
+          }}
         >
-          <g {...part('headless')}>
-            <path d="M150 88C128 70 116 66 104 66" fill="none" className="ship-dash" />
-            <path d="M84 34c7 12 18 20 18 36 0 13-8 21-18 21s-18-8-18-21c0-16 11-24 18-36z" fill="#ff7a2f" />
-            <circle cx="84" cy="68" r="7.500" fill="#fff" />
-          </g>
-          <g {...part('integrations')}>
-            <path d="M140 118h120" stroke="#14234b" strokeWidth="5" />
-            <path d="M84 100h56v36H84zM260 100h56v36h-56z" fill="#0b5cad" stroke="#14234b" strokeWidth="2" />
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
             <path
-              d="M102.700 100v36M121.300 100v36M278.700 100v36M297.300 100v36M84 118h56M260 118h56"
-              stroke="#9ccbfa"
-              strokeWidth="2"
+              d="M9.5 9.5h5v5h-5zM12 6.500V2M9.500 4 12 2l2.500 2M12 17.500V22M9.500 20l2.500 2 2.500-2M6.500 12H2M4 9.500 2 12l2 2.500M17.500 12H22M20 9.500l2 2.500-2 2.500"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.800"
+              strokeLinecap="round"
+              strokeLinejoin="round"
             />
-          </g>
-          <g className={size === 'platform' ? 'part on' : 'part'}>
-            <path
-              d="M122 152c5 14 16 24 16 44 0 18-7 30-16 30s-16-12-16-30c0-20 11-30 16-44z"
-              fill="#d5e5f7"
-            />
-            <path
-              d="M278 152c5 14 16 24 16 44 0 18-7 30-16 30s-16-12-16-30c0-20 11-30 16-44z"
-              fill="#b9d0ec"
-            />
-            <path d="M113 226h18l-9 22zM269 226h18l-9 22z" fill="#ffc93c" />
-          </g>
-
-          <g className={needs.includes('ai') ? 'part on' : 'part'}>
-            <path d="M58 146a142 13 0 0 1 284 0" fill="none" className="ship-dash" />
-          </g>
-          <path d="M160 188l-32 54 46-14zM240 188l32 54-46-14z" fill="#ff7a2f" />
-          <g className="ship-flame">
-            <path d="M181 218h38l-19 40z" fill="#ffc93c" />
-            <path d="M189 218h22l-11 24z" fill="#ff7a2f" />
-          </g>
-          <path d={HULL} fill="#fff" />
-          <g clipPath="url(#hull)">
-            <g {...part('visual')}>
-              <path d="M130 96l140-44v34l-140 44z" fill="#ffc93c" />
-              <path d="M130 196l140-44v28l-140 44z" fill="#ff7a2f" />
-              <circle cx="168" cy="160" r="9" fill="#8cc4ff" />
-            </g>
-            <path d="M200 0h80v240h-80z" fill="#14234b" opacity=".13" />
-          </g>
-          <circle cx="200" cy="122" r="23" fill="#14234b" />
-          <circle cx="200" cy="122" r="16" fill="#7cc4ff" />
-          <path
-            d="M190 116a12 12 0 0 1 9-6"
-            stroke="#fff"
-            strokeWidth="3"
-            strokeLinecap="round"
-            fill="none"
-          />
-
-          <g {...part('languages')}>
-            <path d="M176 76V36M224 76V36" stroke="#5f78ad" strokeWidth="3" strokeLinecap="round" />
-            <path d="M175 36h-32l8 8-8 8h32z" fill="#0b5cad" />
-            <path d="M225 36h32l-8 8 8 8h-32z" fill="#ff7a2f" />
-          </g>
-          <g {...part('review')}>
-            <rect x="164" y="168" width="72" height="16" rx="8" fill="#14234b" />
-            <circle cx="180" cy="176" r="4" fill="#ff7a2f" />
-            <circle cx="200" cy="176" r="4" fill="#ffc93c" />
-            <circle cx="220" cy="176" r="4" fill="#7ee0a8" />
-          </g>
-          <g {...part('shop')}>
-            <path d="M258 205c18 0 30 6 42 14" fill="none" className="ship-dash" />
-            <path d="M296 216h50v36h-50z" fill="#b9793f" />
-            <path d="M296 216h50v9h-50z" fill="#8d5524" />
-            <path d="M315 216h12v16l-6-4-6 4z" fill="#ffc93c" />
-          </g>
-          <g {...part('ai')}>
-            <path d="M58 146a142 13 0 0 0 284 0" fill="none" className="ship-dash" />
-            <g className="ship-companion">
-              <path d="M342 130v-9" stroke="#5f78ad" strokeWidth="2.500" />
-              <circle cx="342" cy="119" r="3" fill="#ff7a2f" />
-              <circle cx="342" cy="146" r="16" fill="#ffc93c" />
-              <rect x="331" y="139" width="22" height="11" rx="5.500" fill="#14234b" />
-              <circle cx="337.500" cy="144.500" r="2.200" fill="#fff" />
-              <circle cx="346.500" cy="144.500" r="2.200" fill="#fff" />
-            </g>
-          </g>
-        </g>
-      </g>
-      <ellipse className="ship-hill" cx="200" cy="342" rx="330" ry="84" />
-    </svg>
+          </svg>
+          {inside.open}
+        </button>
+      )}
+      {stage && view === 'inside' && (
+        <Inside stage={stage} notes={notes} onClose={() => setView('closing')} />
+      )}
+    </div>
   )
 }

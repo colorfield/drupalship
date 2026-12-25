@@ -1,4 +1,5 @@
 import type { Role } from '../lib/guides'
+import { system } from './en'
 import {
   NEEDS,
   opinionFor,
@@ -187,17 +188,61 @@ export function gainsFor(plan: Plan, role: Role): string[] {
   )
 }
 
+/** The view that takes the ship apart. */
+export const inside = {
+  open: 'Look inside',
+  close: 'Close',
+  title: 'What it would be made of',
+  turn: 'Turn it, or pick a part.',
+  whole: 'See the whole ship',
+}
+
+export interface Note {
+  id: 'engine' | 'cms' | 'look' | Need
+  name: string
+  text: string
+}
+
+/** What each part of the ship stands for, in the words of each role. */
+export function notesFor(plan: Plan, role: Role): Note[] {
+  const opinion = opinionFor(plan)
+  const described = (name: string) => system.find((part) => part.name === name)!.text
+  const engines: Record<Opinion, Omit<Note, 'id'>> = {
+    medusa: { name: 'Medusa', text: 'An open source commerce engine: products, cart and orders.' },
+    wordpress: { name: 'WordPress', text: 'An open source CMS, quick to set up.' },
+    headless: { name: 'Drupal core', text: described('Core') },
+    cms: { name: 'Drupal core', text: described('Core') },
+    core: { name: 'Drupal core', text: described('Core') },
+  }
+  const look: Omit<Note, 'id'> =
+    opinion === 'medusa'
+      ? { name: 'Storefront', text: 'Yours to build or adapt.' }
+      : { name: 'Theme', text: described('Themes') }
+  const gained = gainsFor(plan, role)
+  return [
+    { id: 'engine', ...engines[opinion] },
+    ...(opinion === 'cms' ? [{ id: 'cms' as const, name: 'Drupal CMS', text: described('Drupal CMS') }] : []),
+    // A separate frontend draws the pages itself: there is no theme.
+    ...(plan.needs.includes('headless') ? [] : [{ id: 'look' as const, ...look }]),
+    ...plan.needs.map((need, i) => ({ id: need, name: labels.needNames[need], text: gained[i] ?? '' })),
+  ]
+}
+
 const PART_NAMES: Record<Need, string> = {
-  languages: 'two flags',
+  languages: 'two dish antennas',
   review: 'a row of signal lights',
-  headless: 'a small capsule flying apart',
-  integrations: 'solar panels',
-  ai: 'a round companion in orbit',
+  headless: 'a bow that flies on its own',
+  integrations: 'two arms holding satellites',
+  ai: 'a round robot at its side',
   visual: 'a painted hull',
-  shop: 'a cargo crate',
+  shop: 'six cargo containers',
 }
 
 export function describeShip(size: Size, needs: Need[]): string {
-  const ship = { few: 'A small ship', editorial: 'A ship', platform: 'A ship with side boosters' }[size]
+  const ship = {
+    few: 'A small spaceship',
+    editorial: 'A spaceship',
+    platform: 'A large spaceship with side engines',
+  }[size]
   return needs.length ? `${ship}, with ${and(needs.map((need) => PART_NAMES[need]))}` : ship
 }

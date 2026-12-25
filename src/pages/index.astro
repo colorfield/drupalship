@@ -20,7 +20,7 @@ const guides = (await publishedGuides()).map(({ id, entry }) => ({
   canonical="/"
 >
   <div class="band">
-    <div class="wrap">
+    <div class="wrap flight">
       <h1>{labels.title}</h1>
       <p class="with-plan">{labels.intro}</p>
       <noscript>
@@ -56,9 +56,26 @@ const guides = (await publishedGuides()).map(({ id, entry }) => ({
 </script>
 
 <style>
+  /* The sky starts at the very top of the page, under the header. */
+  :global(header) {
+    --header: none;
+    position: relative;
+    z-index: 2;
+  }
   .band {
-    background: linear-gradient(var(--sky-top), var(--sky-bottom));
-    padding-block: 2.25rem 4rem;
+    --under: 9rem; /* more than the header is tall */
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    margin-top: calc(-1 * var(--under));
+    padding-block: calc(var(--under) + 2.25rem) 4rem;
+    background: linear-gradient(var(--sky-top) var(--under), var(--sky-bottom) calc(100svh + var(--under)));
+  }
+  :global(.in-space header),
+  :global(.in-space .band) {
+    --sky-top: #040816;
+    --sky-bottom: #0c1a42;
+    color: var(--ink);
   }
   .band p {
     margin: 0.75rem 0 2.25rem;
@@ -87,6 +104,8 @@ const guides = (await publishedGuides()).map(({ id, entry }) => ({
   @media (max-width: 54rem) {
     .band {
       padding-bottom: 0;
+      background: var(--sky-top); /* as far as the picture, which takes over */
+      transition: background-color 0.6s;
     }
   }
 </style>
