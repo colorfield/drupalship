@@ -608,6 +608,9 @@ export class Stage {
     camera.setViewOffset(width, height, width / 2 - px, height / 2 - py, width, height)
     camera.updateMatrixWorld()
 
+    // The parts move first: the sky depends on how far apart they are.
+    rig?.update(dt, power, time)
+
     // Light and sky.
     const { night, space } = this
     this.light.update(night.value, space, this.destination.air)
@@ -681,7 +684,6 @@ export class Stage {
 
     // The ship itself.
     if (rig && crew) {
-      rig.update(dt, power, time)
       for (const [name, { uniforms }] of rig.model.parts) {
         if (!uniforms) continue
         const aim = !this.lit.length ? 0 : this.lit.some((start) => name.startsWith(start)) ? 1 : -1
