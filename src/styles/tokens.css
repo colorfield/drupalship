@@ -11,20 +11,24 @@
   --seam: #c3cfe1; /* the line between two panels */
   --ink: #0d1936;
   --soft: #46547a;
-  --blue: #0b5cad; /* links, and what is chosen */
+  --blue: #0b5cad; /* what is chosen */
   --on-blue: #ffffff;
+  --link: #0b69c6; /* a link among words, or under the pointer */
   --deck: #0d1936; /* a dark panel */
   --on-deck: #ffffff;
   --on-deck-soft: #c5d1ee;
   --deck-seam: #33436f;
   --sky-top: #bfe0ff;
   --sky-bottom: #eaf5ff;
+  --sky-link: #083c92; /* a link over it, under the pointer */
   --unlit: grayscale(1) opacity(0.6); /* a part of the ship that is not chosen */
+  --glass: color-mix(in srgb, var(--paper) 76%, transparent); /* what the page passes under */
 
   /* The livery of the ship, the same by day and by night. */
   --paint-blue: #0b5cad;
   --paint-sun: #ffc93c; /* also what is lit */
   --paint-flame: #ff7a2f; /* also the focus, and the one button that leads on */
+  --glow: #6edcff; /* the light of its core: a link in the dark */
   --on-paint: #0d1936;
   /* Its stripes, across the corner that is cut off a panel. */
   --livery: linear-gradient(
@@ -46,6 +50,7 @@
   --prose: 43rem;
   --gutter: clamp(1rem, 2.8vw, 2.5rem);
   --bar: 4.25rem; /* the header */
+  --stuck: var(--bar); /* what stays of it at the top of the window */
   --radius: 3px;
   --cut: 1.1rem; /* what a panel loses of its corner */
 }
@@ -53,6 +58,14 @@
 @media (max-width: 52rem) {
   :root {
     --bar: 6.25rem; /* two rows */
+    --stuck: 3.25rem; /* the second one */
+  }
+}
+
+/* A phone on its side, or a page seen at 400%: nothing stays in the way. */
+@media (max-height: 30rem) {
+  :root {
+    --stuck: 0px;
   }
 }
 
@@ -67,11 +80,14 @@
     --soft: #b0bfe3;
     --blue: #8cc4ff;
     --on-blue: #0a1230;
+    --link: var(--glow);
     --deck: #0e1839;
     --deck-seam: #35477f;
     --sky-top: #101d44;
     --sky-bottom: #24407e;
+    --sky-link: var(--glow);
     --unlit: grayscale(1) brightness(1.7) opacity(0.6);
+    --glass: color-mix(in srgb, var(--paper) 64%, transparent);
   }
 }
 
@@ -88,9 +104,12 @@
   --soft: #b0bfe3;
   --blue: #8cc4ff;
   --on-blue: #0a1230;
+  --link: var(--glow);
   --deck: #0e1839;
   --deck-seam: #35477f;
   --sky-top: #101d44;
   --sky-bottom: #24407e;
+  --sky-link: var(--glow);
   --unlit: grayscale(1) brightness(1.7) opacity(0.6);
+  --glass: color-mix(in srgb, var(--paper) 64%, transparent);
 }

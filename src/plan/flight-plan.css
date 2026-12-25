@@ -22,13 +22,17 @@
   padding-top: 0.75rem;
 }
 
+/* As tall as the questions: what sticks in it stops there, before the next row. */
+.plan-view {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
 /* It stays in sight when the questions are taller than the window. */
 .plan-side {
   position: sticky;
   z-index: 0;
-  top: 0;
-  grid-area: 1 / 1;
-  align-self: start;
+  top: var(--stuck);
   display: flex;
   flex-direction: column;
   height: calc(var(--view) - var(--bar));
@@ -215,10 +219,24 @@
   flex: 1 1 auto;
 }
 
+/* Between two choices that are not made. */
+.plan-form .segments label:not(:has(:checked)) + label:not(:has(:checked)) {
+  box-shadow: inset 2px 0 var(--blue);
+}
+
 .plan-form .segment {
   display: block;
   padding-inline: 0.4rem;
-  font-size: 0.92rem;
+  font-size: 0.89rem;
+}
+
+/* Further from the round ends. */
+.plan-form .segments > :first-child > .segment {
+  padding-left: 0.7rem;
+}
+
+.plan-form .segments > :last-child > .segment {
+  padding-right: 0.7rem;
 }
 
 .plan-form input:checked + .segment {
@@ -244,6 +262,7 @@
 .plan-panel {
   --fill: var(--livery), var(--deck);
   --edge: var(--deck-seam);
+  --link: var(--glow);
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, auto);
   align-items: center;
@@ -285,10 +304,6 @@
   color: var(--paint-sun);
   font-family: var(--display);
   font-weight: 650;
-}
-
-.plan-next a {
-  color: var(--on-deck);
 }
 
 /* The one button that leads on. */
@@ -449,17 +464,23 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.55rem 1rem 0.55rem 0.75rem;
-  border: 0;
-  border-radius: var(--radius);
-  background: color-mix(in srgb, var(--plate) 85%, transparent);
-  color: var(--ink);
-  font-weight: 580;
+  padding: 0.5rem 1.1rem 0.5rem 0.9rem;
+  border: 2px solid var(--blue);
+  border-radius: 99rem;
+  background: color-mix(in srgb, var(--plate) 80%, transparent);
+  color: var(--blue);
+  font-weight: 600;
   line-height: 1.25;
+  transition:
+    background-color 0.15s,
+    color 0.15s,
+    opacity 0.35s,
+    visibility 0.35s;
 }
 
 .plan-open:hover {
-  background: var(--plate);
+  background: var(--blue);
+  color: var(--on-blue);
 }
 
 /* The ship taken apart */
@@ -510,9 +531,14 @@
   padding: 0;
   border: 0;
   background: none;
+  color: var(--link);
   font-family: var(--font);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
+  font-weight: 600;
+  transition: color 0.15s;
+}
+
+.inside-title button:hover {
+  color: var(--ink);
 }
 
 .inside-close {
@@ -621,17 +647,16 @@
   overflow: hidden;
 }
 
-header > .bar,
+header,
 .hello,
 .plan-form,
-.plan-open,
 .plan-panel {
   transition:
     opacity 0.35s,
     visibility 0.35s;
 }
 
-:root:has(.inside[open]) :is(header > .bar, .hello, .plan-form, .plan-open, .plan-panel) {
+:root:has(.inside[open]) :is(header, .hello, .plan-form, .plan-open, .plan-panel) {
   opacity: 0;
   visibility: hidden;
 }
@@ -665,6 +690,7 @@ header > .bar,
     background: var(--paper);
     transition: background-color 0.6s;
   }
+  .plan-view,
   .plan-side {
     display: contents;
   }
@@ -676,6 +702,7 @@ header > .bar,
     top: 0;
     z-index: 3;
     height: var(--strip);
+    padding-top: var(--stuck); /* the header passes over it */
     background: linear-gradient(var(--sky-top), var(--sky-bottom));
   }
   .plan-stage > img {
@@ -713,6 +740,9 @@ header > .bar,
   .plan-form::after {
     content: none;
   }
+  .plan-form .segment {
+    padding-block: 0.65rem;
+  }
   .plan-tile > span {
     background: var(--plate);
     box-shadow: inset 0 0 0 1px var(--seam);
@@ -733,7 +763,6 @@ header > .bar,
     background: var(--deck);
     color: var(--on-deck);
     line-height: 1.25;
-    text-decoration: none;
   }
   .plan-peek strong {
     font-family: var(--display);
@@ -742,7 +771,10 @@ header > .bar,
   }
   .plan-peek span {
     flex: none;
-    text-decoration: underline;
+  }
+  /* The opinion is further down. */
+  .plan-peek span::after {
+    rotate: 135deg;
   }
   /* It slides over the line that announced it, unless that line has the focus. */
   .plan-form:has(.plan-peek:focus-visible) {
@@ -821,7 +853,23 @@ header > .bar,
   }
   .plan-form .segment {
     height: 100%;
-    font-size: clamp(0.8rem, 3.7vw, 0.92rem);
+    font-size: clamp(0.8rem, 3.6vw, 0.92rem);
+  }
+}
+
+/* Nothing stays in the way there: see --stuck. */
+@media (max-width: 60rem) and (max-height: 30rem) {
+  :root:has(.plan) {
+    scroll-padding-block: 0.75rem;
+  }
+  .plan-stage {
+    position: relative;
+  }
+  .plan-peek {
+    display: none;
+  }
+  .plan-panel {
+    margin-top: 1.75rem;
   }
 }
 
@@ -833,8 +881,19 @@ header > .bar,
   .plan-needs > :last-child:nth-child(odd) {
     grid-column: auto;
   }
-  .plan-form .segments {
-    flex-wrap: wrap;
+  /* Three choices, one above the other. */
+  .plan-form .segments:has(> :nth-child(3)) {
+    flex-direction: column;
+    border-radius: 1.3rem;
+  }
+  .plan-form .segments > :first-child:nth-last-child(3) {
+    --ends: 1.3rem 1.3rem 0 0;
+  }
+  .plan-form .segments > :last-child:nth-child(3) {
+    --ends: 0 0 1.3rem 1.3rem;
+  }
+  .plan-form .segments:has(> :nth-child(3)) label:not(:has(:checked)) + label:not(:has(:checked)) {
+    box-shadow: inset 0 2px var(--blue);
   }
 }
 

@@ -120,40 +120,42 @@ export default function FlightPlan({ guides }: Props) {
         {choices('from', ORIGINS, labels.origins)}
         {/* On a phone the opinion is below the questions: this keeps it in sight. */}
         <a className="plan-peek" href="#opinion">
-          <strong>{opinions[opinion]}</strong> <span>{labels.seeOpinion}</span>
+          <strong>{opinions[opinion]}</strong> <span className="arrow">{labels.seeOpinion}</span>
         </a>
       </form>
 
-      <div className="plan-side">
-        <Ship size={plan.size} needs={plan.needs} opinion={opinion} departed={lifted} notes={notes} />
-        <p className="visually-hidden" role="status">
-          {opinions[opinion]}
-        </p>
-        <div className="plan-panel plate" id="opinion">
-          <div className="plan-why">
-            <h2>{opinions[opinion]}</h2>
-            <p>{why(plan)}</p>
-          </div>
-          {lifted ? (
-            <div className="plan-next">
-              <h3 id="plan-next" ref={listTitle} tabIndex={-1}>
-                {labels.readNext}
-              </h3>
-              <ol aria-labelledby="plan-next">
-                {reading.map(({ id, title, url }) => (
-                  <li key={id}>
-                    <a href={url} onClick={() => tell('planguide', id)}>
-                      {title}
-                    </a>
-                  </li>
-                ))}
-              </ol>
+      <div className="plan-view">
+        <div className="plan-side">
+          <Ship size={plan.size} needs={plan.needs} opinion={opinion} departed={lifted} notes={notes} />
+          <p className="visually-hidden" role="status">
+            {opinions[opinion]}
+          </p>
+          <div className="plan-panel plate" id="opinion">
+            <div className="plan-why">
+              <h2>{opinions[opinion]}</h2>
+              <p>{why(plan)}</p>
             </div>
-          ) : (
-            <button type="button" className="plan-lift" onClick={liftOff}>
-              {labels.liftOff}
-            </button>
-          )}
+            {lifted ? (
+              <div className="plan-next">
+                <h3 id="plan-next" ref={listTitle} tabIndex={-1}>
+                  {labels.readNext}
+                </h3>
+                <ol aria-labelledby="plan-next">
+                  {reading.map(({ id, title, url }) => (
+                    <li key={id}>
+                      <a href={url} onClick={() => tell('planguide', id)}>
+                        {title}
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            ) : (
+              <button type="button" className="plan-lift" onClick={liftOff}>
+                {labels.liftOff}
+              </button>
+            )}
+          </div>
         </div>
       </div>
 

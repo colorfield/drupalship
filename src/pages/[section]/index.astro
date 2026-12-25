@@ -47,10 +47,6 @@ const guides = (await publishedGuides()).filter((g) => g.section === section)
   li:first-child {
     border-top: 0;
   }
-  h2 a {
-    color: inherit;
-    text-decoration: none;
-  }
   /* The whole row leads to the guide. */
   h2 a::before {
     content: '';
@@ -58,8 +54,7 @@ const guides = (await publishedGuides()).filter((g) => g.section === section)
     inset: 0;
   }
   li:hover h2 a {
-    color: var(--blue);
-    text-decoration: underline;
+    color: var(--link);
   }
   li p {
     max-width: 40rem;

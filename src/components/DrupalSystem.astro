@@ -23,7 +23,13 @@ import { guideUrl } from '../lib/guides'
           <span class="number" aria-hidden="true">
             {i + 1}
           </span>
-          {guide ? <a href={guideUrl(guide)}>{name}</a> : name}
+          {guide ? (
+            <a class="arrow" href={guideUrl(guide)}>
+              {name}
+            </a>
+          ) : (
+            name
+          )}
         </dt>
         <dd>{text}</dd>
       </div>
@@ -90,6 +96,13 @@ import { guideUrl } from '../lib/guides'
     font-family: var(--display);
     font-size: 1.1rem;
     font-weight: 620;
+  }
+  dt a {
+    color: inherit;
+    font-weight: inherit;
+  }
+  dt a:hover {
+    color: var(--link);
   }
   dd {
     margin: 0.35rem 0 0 2.15rem;

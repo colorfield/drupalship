@@ -1,6 +1,6 @@
 # The ship in 3D — design
 
-Date: 2026-12-25. Status: built, waiting for the owner's review.
+Date: 2026-12-25. Status: built, approved by the owner on 2026-12-25.
 
 It replaces the drawing of the ship in the [redesign of 2026-12-17](2026-12-17-drupalship-redesign-design.md). Everything else in that document still holds: the questions, the rules, the opinions, the texts, the anti-goals.
 

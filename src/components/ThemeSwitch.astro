@@ -35,14 +35,14 @@ import { ui } from '../i18n/en'
     height: 2.75rem;
     place-items: center;
     border: 0;
-    border-radius: var(--radius);
     background: none;
     color: inherit;
+    transition: color 0.15s;
   }
   :global(.js) .moon {
     display: grid;
   }
   .moon:hover {
-    background: color-mix(in srgb, var(--plate) 60%, transparent);
+    color: var(--link);
   }
 </style>

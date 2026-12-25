@@ -26,12 +26,15 @@ interface Props {
 /** On a phone the picture is a strip across the page. */
 const isStrip = (slot: HTMLElement) => slot.offsetWidth > window.innerWidth - 40
 
-/** The part of the canvas left to the ship: all of a strip, what is under the title elsewhere. */
+/** The part of the canvas left to the ship: what is under the header in a strip, under the title elsewhere. */
 function room(slot: HTMLElement, canvas: HTMLElement): Area {
   const box = canvas.getBoundingClientRect()
   const { left, top, width, height, bottom } = slot.getBoundingClientRect()
   const x = left - box.left
-  if (isStrip(slot)) return { x: x + 12, y: top - box.top + 12, width: width - 24, height: height - 40 }
+  if (isStrip(slot)) {
+    const header = parseFloat(getComputedStyle(slot).paddingTop)
+    return { x: x + 12, y: top - box.top + header + 4, width: width - 24, height: height - header - 32 }
+  }
   const title = document.querySelector('.hello')?.getBoundingClientRect().bottom ?? top
   return { x, y: title - box.top + 8, width, height: bottom - title - 24 }
 }

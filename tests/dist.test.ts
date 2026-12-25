@@ -42,6 +42,24 @@ test('no stylesheet loads anything from another host', () => {
     expect(readFileSync(join(DIST, file), 'utf8')).not.toMatch(/url\(["']?(https?:)?\/\//)
 })
 
+/** What the pages are dressed with, as the minifier leaves it. */
+const css = [
+  ...readdirSync(join(DIST, '_astro'))
+    .filter((file) => file.endsWith('.css'))
+    .map((file) => readFileSync(join(DIST, '_astro', file), 'utf8')),
+  ...pages.flatMap(({ root }) => root.querySelectorAll('style').map((e) => e.text)),
+].join('\n')
+
+test('nothing is underlined', () => {
+  expect(css).not.toContain('underline')
+})
+
+// The minifier moves `animation-timeline` into the `animation` beside it, which browsers then refuse.
+test('what follows the scroll says so outside of the animation shorthand', () => {
+  expect(css).toMatch(/[;{]animation-timeline:scroll\(/)
+  expect(css).not.toMatch(/[;{]animation:[^;}]*(scroll|view)\(/)
+})
+
 test('every picture of the ship that a page names exists', () => {
   const named = pages.flatMap(({ root }) => root.toString().match(/\/ship\/[\w-]+\.webp/g) ?? [])
   expect(named.length).toBeGreaterThan(0)

@@ -1,6 +1,6 @@
 # The interface around the ship — design
 
-Date: 2026-12-25. Status: built, waiting for the owner's review.
+Date: 2026-12-25. Status: built, approved by the owner on 2026-12-25 with three remarks, applied since.
 
 It replaces the "Visual system" of the [redesign of 2026-12-17](2026-12-17-drupalship-redesign-design.md), and gives the [ship in 3D](2026-12-25-ship-3d-design.md) a site to match. The questions, the rules, the opinions, the texts and the anti-goals do not change.
 
@@ -13,6 +13,12 @@ Once the ship was there, the owner asked for:
 - another design, since the one in place looked dated next to the ship. The choice was left open.
 
 Everything below was decided without a discussion with the owner. No other site was studied: the direction comes from the ship.
+
+The remarks of the owner on the first version:
+
+- the underlines weigh the pages down: a change of colour under the pointer is enough;
+- the choices side by side have double borders: they should form one group, round at both ends;
+- on the home page, the texts pass under the opinion while one scrolls. A header of glass that stays at the top would be welcome.
 
 ## Idea
 
@@ -30,7 +36,11 @@ Everything below was decided without a discussion with the owner. No other site 
 
 | Element | Rule |
 |---|---|
-| Blue | Links, and what is chosen |
+| Blue | What is chosen |
+| Links | Never underlined. The text takes the colour of links under the pointer: blue by day, by night the cyan of the ship's core. Among words, it has that colour from the start and more weight |
+| Arrow | On a link that nothing else gives away: up to another site, or ahead in this one |
+| Choices side by side | One outline, round at both ends, filled where the choice is |
+| Header | It stays at the top, as a pane of glass that comes with the scroll. On a phone, only the menu stays |
 | Yellow | What is lit: a ticked box, a number, "in your plan" |
 | Orange | The focus, and the one button that leads on |
 | Stripes | The livery of the ship, on the corner of one dark panel per page |
@@ -54,6 +64,7 @@ B612 Mono, drawn for the screens of Airbus cockpits, was the first choice for co
 
 - Text has a contrast of 4.5 or more, on pictures too, by day and by night.
 - The page works from 320 pixels wide, with a keyboard, with reduced motion, without a graphics card, and without scripts.
+- What stays in place while one scrolls never hides the focus, and stops before the next part of the page. In a low window, such as a phone on its side, nothing stays.
 - The opinion, what to expect and what the visitor gets are always there. Only the reading list waits for "Lift off".
 - Nothing loads from another host. A picture loads once it comes near.
 

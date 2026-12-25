@@ -39,14 +39,67 @@ const { section, night } = Astro.props
   </div>
 </header>
 
+<script>
+  // Past the dark sky that some pages start with, it takes the colours of the page.
+  const header = document.querySelector('header.night')
+  const sky = document.querySelector('.band')
+  if (header && sky)
+    new IntersectionObserver(([{ isIntersecting }]) => header.classList.toggle('night', isIntersecting), {
+      rootMargin: '-32px 0px 0px',
+    }).observe(sky)
+</script>
+
 <style>
-  /* Over the sky that every page starts with. */
+  /* Over the sky that every page starts with, then over what scrolls. */
   header {
-    position: relative;
-    z-index: 2;
+    --link: var(--sky-link);
+    position: sticky;
+    z-index: 5;
+    top: calc(var(--stuck) - var(--bar));
     height: var(--bar);
     margin-bottom: calc(-1 * var(--bar));
     color: var(--ink);
+  }
+  /* What the page passes under. */
+  header::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: auto 0 0;
+    height: var(--stuck);
+    border-bottom: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+    background: var(--paper);
+    transition: background-color 0.15s;
+    animation: glaze linear both;
+  }
+  /* A pane of glass, where a browser can blur what is behind it. */
+  @supports (backdrop-filter: blur(1px)) {
+    header::before {
+      background: var(--glass);
+      backdrop-filter: blur(0.9rem) saturate(1.8);
+    }
+  }
+  /* It comes with the scroll, where a browser can tie the two, and is there from the start elsewhere. */
+  @supports (animation-timeline: scroll()) {
+    header::before {
+      animation-timeline: scroll(root);
+      animation-range: 0 2rem;
+    }
+  }
+  /* It stays dark over a light page: less of that shows. */
+  :global(:root:not(.js)) .night {
+    --glass: color-mix(in srgb, var(--paper) 90%, transparent);
+  }
+  @keyframes glaze {
+    from {
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    header::before {
+      background: var(--paper);
+      backdrop-filter: none;
+    }
   }
   .bar {
     display: flex;
@@ -59,12 +112,10 @@ const { section, night } = Astro.props
     align-items: center;
     gap: 0.6rem;
     margin-right: 1.5rem;
-    color: inherit;
     font-family: var(--display);
     font-size: 1.3rem;
     font-weight: 600;
     letter-spacing: -0.01em;
-    text-decoration: none;
   }
   nav {
     margin-right: auto;
@@ -77,51 +128,44 @@ const { section, night } = Astro.props
   }
   nav a {
     display: block;
-    position: relative;
-    padding: 0.6rem 0.9rem;
-    color: inherit;
+    padding: 0.45rem 0.9rem;
+    border-radius: 99rem;
     font-family: var(--display);
     font-weight: 540;
     line-height: 1.2;
-    text-decoration: none;
   }
-  nav a::after {
-    content: '';
-    position: absolute;
-    inset: auto 0.9rem 0.25rem;
-    height: 3px;
-    background: var(--blue);
-    scale: 0 1;
-    transform-origin: left;
-    transition: scale 0.2s;
+  /* At night, a word that has changed colour stays clear when an engine passes behind it. */
+  a:hover {
+    --halo: 0 0 0.3em light-dark(transparent, var(--paper));
+    text-shadow: var(--halo), var(--halo);
   }
-  nav a:hover::after,
-  nav a[aria-current]::after {
-    scale: 1 1;
+  nav a[aria-current] {
+    background: color-mix(in srgb, var(--blue) 15%, transparent);
   }
   @media (max-width: 52rem) {
+    /* The first row leaves with the page, the second one stays. */
     .bar {
-      flex-wrap: wrap;
-      place-content: center space-between;
-      gap: 0 0.5rem;
+      display: grid;
+      grid-template: calc(var(--bar) - 3.25rem) 3.25rem / auto 1fr auto;
+      gap: 0;
     }
     .logo {
       margin-right: 0;
       font-size: 1.2rem;
     }
     nav {
-      order: 2;
-      flex-basis: calc(100% - 3.5rem);
+      grid-area: 2 / 1 / auto / span 2;
       margin: 0 0 0 -0.6rem;
     }
     nav a {
       padding-inline: 0.6rem;
     }
-    nav a::after {
-      inset-inline: 0.6rem;
-    }
     .theme {
-      order: 3;
+      grid-area: 2 / 3;
+    }
+    .role {
+      grid-area: 1 / 2 / auto / span 2;
+      justify-self: end;
     }
   }
   /* The narrowest screens, or a page seen at 400%: still two rows. */
@@ -131,7 +175,7 @@ const { section, night } = Astro.props
       font-size: 1.05rem;
     }
     .role :global(.segment) {
-      padding-inline: 0.55rem;
+      padding-inline: 0.7rem;
     }
     nav {
       margin-left: -0.35rem;
@@ -139,9 +183,6 @@ const { section, night } = Astro.props
     nav a {
       padding-inline: 0.35rem;
       font-size: 0.95rem;
-    }
-    nav a::after {
-      inset-inline: 0.35rem;
     }
   }
 </style>

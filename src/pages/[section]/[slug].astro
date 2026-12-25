@@ -60,7 +60,9 @@ const next = related.flatMap((r) => guides.filter((g) => g.id === r))
           <ul>
             {sources.map(({ label, url, vendor }) => (
               <li>
-                <a href={url}>{label}</a>
+                <a class="arrow" href={url}>
+                  {label}
+                </a>
                 {vendor && <> ({ui.vendor})</>}
               </li>
             ))}
@@ -112,7 +114,7 @@ const next = related.flatMap((r) => guides.filter((g) => g.id === r))
   }
   .siblings ul {
     position: sticky;
-    top: 1.5rem;
+    top: calc(var(--stuck) + 1.5rem);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -128,11 +130,6 @@ const next = related.flatMap((r) => guides.filter((g) => g.id === r))
     display: block;
     position: relative;
     padding: 0.65rem 0.75rem;
-    color: var(--ink);
-    text-decoration: none;
-  }
-  .siblings a:hover {
-    background: var(--well);
   }
   .siblings a[aria-current] {
     background: var(--plate);
